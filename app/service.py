@@ -14,9 +14,11 @@ from app.domain import (
     DocumentMetadata,
     LeafCoverageStatus,
     PolicyClause,
+    ReportRollup,
 )
 from app.ingestion import IngestedDocument
 from app.mapping import MappingConfig, MappingResult, map_clauses_to_statute
+from app.reporting import build_report_rollup
 from app.statute import StatuteTree, get_dpdp_tree
 from app.store import AnalysisStore
 from app.structure import build_structure
@@ -43,6 +45,7 @@ def _build_report_summary(
     kind: DocumentKind,
     clauses: list[PolicyClause],
     mapping: MappingResult | None,
+    rollup: ReportRollup | None = None,
 ) -> str:
     if mapping is None or not mapping.leaf_assessments:
         return make_summary(kind, clauses)
@@ -53,11 +56,21 @@ def _build_report_summary(
         1 for a in mapping.leaf_assessments if a.status is not LeafCoverageStatus.NOT_FOUND
     )
     total_leaves = len(mapping.leaf_assessments)
+    mandatory_note = ""
+    if rollup is not None:
+        m = rollup.mandatory
+        mandatory_matched = m.total - m.not_found_in_document
+        mandatory_note = (
+            f" Across the {m.total} mandatory Data Fiduciary provisions, {mandatory_matched} had matched "
+            f"policy clauses ({m.addressed} addressed, {m.partially_addressed} partial, "
+            f"{m.potential_conflict} potential conflict, {m.unclear_abstain} unclear) and "
+            f"{m.not_found_in_document} had no matching clause detected."
+        )
     return (
         f"The document was classified as {label}. "
         f"Stage 3 formed {total_clauses} logical clauses ({applicable} marked applicable for review). "
         f"Stage 5 linked {len(mapping.clause_links)} clause-to-statute pins across "
-        f"{matched_leaves} of {total_leaves} DPDP Act 2023 statutory leaves. "
+        f"{matched_leaves} of {total_leaves} DPDP Act 2023 statutory leaves.{mandatory_note} "
         "Every clause quotes the analysed document verbatim; none is a legal verdict."
     )
 
@@ -91,10 +104,25 @@ def analyse_document(
         )
         clauses = mapping_result.clauses
 
+    rollup: ReportRollup | None = None
+    if mapping_result is not None and active_tree is not None and mapping_result.leaf_assessments:
+        rollup = build_report_rollup(
+            clauses,
+            mapping_result.clause_links,
+            mapping_result.leaf_assessments,
+            active_tree,
+        )
+
+    expires_at = (
+        store.expiry_for(created_at)
+        if store is not None
+        else (created_at + timedelta(hours=retention_hours)).isoformat()
+    )
+
     report = AnalysisReport(
         analysis_id=str(uuid.uuid4()),
         created_at=created_at.isoformat(),
-        expires_at=(created_at + timedelta(hours=retention_hours)).isoformat(),
+        expires_at=expires_at,
         metadata=DocumentMetadata(
             source_type=document.source_type,
             source_url=document.source_url,
@@ -107,13 +135,14 @@ def analyse_document(
             page_count=document.page_count,
             warnings=[*document.warnings, *structured.warnings],
         ),
-        summary=_build_report_summary(structured.document_kind, clauses, mapping_result),
+        summary=_build_report_summary(structured.document_kind, clauses, mapping_result, rollup),
         clauses=clauses,
         clause_counts_by_scope=count_by_scope(clauses),
         statute_slug=mapping_result.statute_slug if mapping_result else None,
         clause_links=mapping_result.clause_links if mapping_result else [],
         leaf_assessments=mapping_result.leaf_assessments if mapping_result else [],
         leaf_counts_by_status=mapping_result.leaf_counts_by_status if mapping_result else {},
+        rollup=rollup,
         limitations=LIMITATIONS,
     )
 

@@ -22,6 +22,7 @@ from dotenv import load_dotenv
 from app.corpus import list_entries, load_document
 from app.decision import DecisionClient, DecisionServiceUnavailableError, KevHttpClient
 from app.ingestion import fetch_url, ingest_pdf_bytes, ingest_plain_text
+from app.reporting import render_markdown_report
 from app.service import analyse_document
 from app.statute import DPDP_SLUG, load_statute_tree
 from app.store import AnalysisStore
@@ -46,6 +47,12 @@ def _parser() -> argparse.ArgumentParser:
         "--skip-mapping",
         action="store_true",
         help="Run Stages 1-3 only and skip Stage 5 DPDP statutory mapping",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("json", "markdown"),
+        default="json",
+        help="Output format for analysis reports (default: json)",
     )
     parser.add_argument("--db", default="./legal_analysis.sqlite3", help="Analysis store path")
     parser.add_argument("--no-store", action="store_true", help="Analyse without persisting the report")
@@ -121,7 +128,10 @@ def main(
         print(str(exc), file=sys.stderr)
         return 3
 
-    print(json.dumps(json.loads(report.model_dump_json()), indent=2))
+    if args.format == "markdown":
+        print(render_markdown_report(report))
+    else:
+        print(json.dumps(json.loads(report.model_dump_json()), indent=2))
     return 0
 
 

@@ -47,6 +47,18 @@ class LeafCoverageStatus(StrEnum):
     NOT_FOUND = "not_found_in_document"
 
 
+class SectionRollupStatus(StrEnum):
+    """Deterministic section-level roll-up posture across a DPDP section's leaves."""
+
+    ADDRESSED = "addressed"
+    PARTIALLY_ADDRESSED = "partially_addressed"
+    POTENTIAL_CONFLICT = "potential_conflict"
+    UNCLEAR_ABSTAIN = "unclear_abstain"
+    NOT_FOUND = "not_found_in_document"
+    REFERENCED = "referenced"
+    NOT_REFERENCED = "not_referenced"
+
+
 class SourceSpan(BaseModel):
     """A verbatim slice of the analysed document and where it came from."""
 
@@ -107,6 +119,105 @@ class StatuteLeafAssessment(BaseModel):
     is_residual_penalty: bool = False
 
 
+class MatchedClauseEvidence(BaseModel):
+    """Hydrated verbatim policy quote linked to a statutory leaf in Stage 6."""
+
+    model_config = ConfigDict(frozen=True)
+
+    clause_id: str
+    section: str | None = None
+    section_path: list[str] = Field(default_factory=list)
+    page: int | None = Field(default=None, ge=1)
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    quote: str = Field(min_length=1)
+    verified_confidence: float = Field(ge=0.0, le=1.0)
+
+
+class LeafEvidenceItem(BaseModel):
+    """One DPDP statutory leaf hydrated with its verbatim statutory excerpt and matched policy quotes."""
+
+    node_id: str
+    citation: str
+    section_title: str | None = None
+    obligation_kind: str
+    status: LeafCoverageStatus
+    status_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    statute_excerpt: str
+    depends_on_rules: bool = False
+    rule_authority_ids: list[str] = Field(default_factory=list)
+    max_penalty_inr: int | None = None
+    penalty_citation: str | None = None
+    is_residual_penalty: bool = False
+    matched_clauses: list[MatchedClauseEvidence] = Field(default_factory=list)
+
+
+class SectionRollup(BaseModel):
+    """Rolled-up statutory section node containing its hydrated leaves."""
+
+    section_id: str
+    citation: str
+    title: str | None = None
+    status: SectionRollupStatus
+    is_mandatory_section: bool = True
+    counts_by_status: dict[str, int] = Field(default_factory=dict)
+    max_penalty_inr: int | None = None
+    leaves: list[LeafEvidenceItem] = Field(default_factory=list)
+
+
+class ChapterRollup(BaseModel):
+    """Rolled-up statutory chapter node (Chapters II, III, or IV)."""
+
+    chapter_id: str
+    citation: str
+    title: str | None = None
+    counts_by_status: dict[str, int] = Field(default_factory=dict)
+    sections: list[SectionRollup] = Field(default_factory=list)
+
+
+class PolarityBucketSummary(BaseModel):
+    """Status counts scoped to one statutory obligation polarity (never blended into one score)."""
+
+    obligation_kind: str
+    total: int = Field(ge=0)
+    addressed: int = Field(default=0, ge=0)
+    partially_addressed: int = Field(default=0, ge=0)
+    potential_conflict: int = Field(default=0, ge=0)
+    unclear_abstain: int = Field(default=0, ge=0)
+    not_found_in_document: int = Field(default=0, ge=0)
+
+
+class ReviewHighlight(BaseModel):
+    """One prioritised item for human review ranked by posture urgency and official Schedule weight."""
+
+    priority_rank: int = Field(ge=1)
+    category: str
+    node_id: str
+    citation: str
+    section_title: str | None = None
+    obligation_kind: str
+    status: LeafCoverageStatus
+    status_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    max_penalty_inr: int | None = None
+    penalty_citation: str | None = None
+    depends_on_rules: bool = False
+    reason: str
+    matched_clauses: list[MatchedClauseEvidence] = Field(default_factory=list)
+
+
+class ReportRollup(BaseModel):
+    """Stage 6 deterministic statutory tree roll-up, polarity summaries, and review highlights."""
+
+    statute_slug: str
+    statute_title: str
+    mandatory: PolarityBucketSummary
+    conditional_sdf: PolarityBucketSummary
+    permissive_or_exemption: PolarityBucketSummary
+    user_duty: PolarityBucketSummary
+    chapters: list[ChapterRollup] = Field(default_factory=list)
+    review_highlights: list[ReviewHighlight] = Field(default_factory=list)
+
+
 class DocumentMetadata(BaseModel):
     source_type: str
     source_url: str | None = None
@@ -132,4 +243,5 @@ class AnalysisReport(BaseModel):
     clause_links: list[ClauseStatuteLink] = Field(default_factory=list)
     leaf_assessments: list[StatuteLeafAssessment] = Field(default_factory=list)
     leaf_counts_by_status: dict[str, int] = Field(default_factory=dict)
+    rollup: ReportRollup | None = None
     limitations: list[str]

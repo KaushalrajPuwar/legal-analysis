@@ -3,7 +3,8 @@
 The corpus stores one canonical text per source plus a structural index whose
 nodes carry character offsets into that text. This module turns a corpus entry
 into the same ``IngestedDocument`` the live ingestion path produces, so the
-extraction and severity stages do not care where a document came from.
+structure, clause, statutory mapping, and reporting stages do not care where a
+document came from.
 
 Paragraphs inside each indexed section are emitted as individual
 ``DocumentBlock`` values with exact offsets into ``content.md``, matching the
@@ -252,6 +253,11 @@ def load_document(slug: str, root: Path = DEFAULT_CORPUS_ROOT) -> IngestedDocume
         if body_start < end:
             _append_paragraph_blocks(blocks, text, body_start, end, section)
 
+    warnings: list[str] = []
+    scope_note = metadata.get("scope_note")
+    if isinstance(scope_note, str) and scope_note.strip():
+        warnings.append(scope_note.strip())
+
     return IngestedDocument(
         text=text,
         blocks=blocks,
@@ -263,5 +269,5 @@ def load_document(slug: str, root: Path = DEFAULT_CORPUS_ROOT) -> IngestedDocume
         effective_date=extract_effective_date(text),
         content_sha256=(metadata.get("files") or {}).get("text_sha256", ""),
         page_count=None,
-        warnings=[],
+        warnings=warnings,
     )
