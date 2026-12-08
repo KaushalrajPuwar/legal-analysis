@@ -31,6 +31,11 @@ CORPUS = ROOT / "corpus"
 
 ROMAN = r"[IVXLC]+"
 HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
+EMPTY_HEADING = re.compile(r"^#{1,6}\s*$")
+BULLET_LINE = re.compile(r"^\s*[-*+]\s+(.*)$")
+SCRAPE_CHROME_LINE = re.compile(r"^(?:skip to (?:main )?content|on this page)$", re.IGNORECASE)
+ZERO_WIDTH = re.compile(r"[\u200b-\u200f\ufeff\u00ad]")
+BOILERPLATE_HEADINGS = {"privacy & terms", "contents", "table of contents"}
 CHAPTER = re.compile(rf"^CHAPTER\s+({ROMAN})$", re.IGNORECASE)
 SECTION = re.compile(r"^(\d{1,2})\.\s")
 
@@ -64,20 +69,22 @@ def sha256(path: Path) -> str:
 def canonicalise(raw: str) -> str:
     """Produce readable markdown with stable offsets.
 
-    Removes scrape artefacts: hard-break backslashes, link targets, image
-    syntax, emphasis markers, inline code fences and table pipes. Heading
-    markers are kept because they carry the document structure.
+    Removes scrape artefacts: zero-width characters, hard-break backslashes,
+    link targets, image syntax, emphasis markers, inline code fences and table
+    pipes. Heading markers and bullet boundaries are preserved for the line
+    joiner so consecutive list items stay separate blocks.
     """
     text = raw.replace("\r\n", "\n")
+    text = ZERO_WIDTH.sub("", text).replace("\u00a0", " ")
     text = re.sub(r"\\\n", "\n", text)
-    text = re.sub(r"\\([.\[\]()*_`#>+\-])", r"\1", text)
+    text = re.sub(r"\\([.\[\]()*_`#>+\-|])", r"\1", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"\[\]\([^)]*\)", "", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\*\*|__", "", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])", r"\1", text)
+    text = re.sub(r"(?<![\w_])_(?!\s)([^_\n]+?)(?<!\s)_(?![\w_])", r"\1", text)
     text = re.sub(r"`{1,3}", "", text)
-    text = re.sub(r"^\s*[-*+]\s+", "", text, flags=re.MULTILINE)
     text = re.sub(r"^\s*\|(.*)\|\s*$", lambda m: " ".join(m.group(1).split("|")).strip(), text, flags=re.MULTILINE)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
@@ -85,7 +92,7 @@ def canonicalise(raw: str) -> str:
 
 
 def join_wrapped_lines(text: str) -> str:
-    """Join wrapped lines inside a block while preserving headings and blanks."""
+    """Join wrapped lines inside a block while preserving headings, bullets and blanks."""
     output: list[str] = []
     buffer: list[str] = []
 
@@ -96,16 +103,24 @@ def join_wrapped_lines(text: str) -> str:
 
     for line in text.splitlines():
         stripped = line.strip()
-        if not stripped:
+        if not stripped or EMPTY_HEADING.match(stripped) or SCRAPE_CHROME_LINE.match(stripped):
             flush()
             output.append("")
         elif HEADING.match(stripped):
             flush()
-            plain = HEADING.match(stripped).group(2)
+            output.append("")
+            plain = HEADING.match(stripped).group(2).strip()
             if re.match(r"^\d{1,2}\.\s", plain):
                 output.append(plain)
             else:
-                output.append(stripped)
+                output.append(f"{HEADING.match(stripped).group(1)} {plain}")
+            output.append("")
+        elif bullet := BULLET_LINE.match(line):
+            flush()
+            output.append("")
+            item_text = bullet.group(1).strip()
+            if item_text:
+                buffer.append(item_text)
         else:
             buffer.append(stripped)
     flush()
@@ -205,7 +220,7 @@ def build_policy_structure(text: str) -> dict:
         title = heading.group(2).strip()
         if not title or len(title) > 200:
             continue
-        if title.lower().startswith(("skip to", "on this page")):
+        if title.lower().startswith(("skip to", "on this page")) or title.lower() in BOILERPLATE_HEADINGS:
             continue
         if nodes and nodes[-1].title == title:
             continue

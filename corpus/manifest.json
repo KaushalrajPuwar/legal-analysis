@@ -1,6 +1,6 @@
 {
   "corpus_version": "0.1.0",
-  "generated_at": "2026-11-10T04:09:49+00:00",
+  "generated_at": "2026-12-08T04:33:56+00:00",
   "builder": "scripts/build_corpus.py",
   "sources": [
     {
@@ -21,7 +21,7 @@
       "source_url": "https://policies.google.com/privacy?hl=en&gl=IN",
       "text": "corpus/policies/google-privacy/text/content.md",
       "structure": "corpus/policies/google-privacy/structure/index.json",
-      "words": 9231
+      "words": 9225
     },
     {
       "slug": "zomato-privacy",
@@ -31,7 +31,7 @@
       "source_url": "https://www.zomato.com/privacy",
       "text": "corpus/policies/zomato-privacy/text/content.md",
       "structure": "corpus/policies/zomato-privacy/structure/index.json",
-      "words": 7056
+      "words": 7033
     },
     {
       "slug": "tiktok-privacy",

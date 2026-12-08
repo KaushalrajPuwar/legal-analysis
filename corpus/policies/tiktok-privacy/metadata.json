@@ -4,19 +4,19 @@
   "title": "TikTok Privacy Policy (rest of world)",
   "publisher": "TikTok Technology Limited",
   "source_url": "https://www.tiktok.com/legal/page/row/privacy-policy/en",
-  "retrieved_at": "2026-11-10T04:09:49+00:00",
+  "retrieved_at": "2026-12-08T04:33:56+00:00",
   "files": {
     "raw": null,
     "raw_sha256": null,
     "markdown": "corpus/policies/tiktok-privacy/text/privacy-policy.md",
     "text": "corpus/policies/tiktok-privacy/text/content.md",
-    "text_sha256": "46f43e41babd7f08661bb15ce2a6ab190def76475cf6b6b76e1b0a42a405ac5f",
+    "text_sha256": "80db82e3c5511065c5067b2aedc80e0f229b79bd001f2e60526957504cfee48b",
     "structure": "corpus/policies/tiktok-privacy/structure/index.json"
   },
   "stats": {
-    "characters": 53944,
+    "characters": 53995,
     "words": 8698,
-    "lines": 317
+    "lines": 535
   },
   "profile": "platform blocked in India",
   "selection_rationale": "TikTok is item 1 of 59 applications blocked by the Ministry of Electronics and Information Technology on 29 June 2020 under section 69A of the Information Technology Act, 2000. It is retained as a comparison case for a service that does not lawfully operate in India.",

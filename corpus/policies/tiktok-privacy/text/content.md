@@ -1,32 +1,162 @@
-What information we collect How we use your information How we share your information Where we store your information Your rights and choices The security of your information How long we keep your information Information relating to children and teens Privacy Policy update Contact Supplemental Terms – Jurisdiction-Specific
+What information we collect
+
+How we use your information
+
+How we share your information
+
+Where we store your information
+
+Your rights and choices
+
+The security of your information
+
+How long we keep your information
+
+Information relating to children and teens
+
+Privacy Policy update
+
+Contact
+
+Supplemental Terms – Jurisdiction-Specific
 
 Other regions
 
 Privacy Policy
 
-_Last updated: July 8, 2025_
+Last updated: July 8, 2025
 
 Welcome to TikTok. This Privacy Policy applies to TikTok services, which include TikTok apps, websites, software and related services (the “Platform”). The Platform is provided and controlled by TikTok Pte. Ltd., with its registered address at 1 Raffles Quay, #26-10, South Tower, Singapore 048583 (“TikTok”, “we” or “us”).
 
-We are committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, share, and otherwise process the personal information of users, and other individuals. If you do not agree with this policy, you should not use the Platform. What information we collect How we use your information How we share your information Where we store your information Your rights and choices The security of your information How long we keep your information Information relating to children and teens Privacy Policy update Contact Supplemental Terms – Jurisdiction-Specific
+We are committed to protecting and respecting your privacy. This Privacy Policy explains how we collect, use, share, and otherwise process the personal information of users, and other individuals. If you do not agree with this policy, you should not use the Platform.
+
+What information we collect
+
+How we use your information
+
+How we share your information
+
+Where we store your information
+
+Your rights and choices
+
+The security of your information
+
+How long we keep your information
+
+Information relating to children and teens
+
+Privacy Policy update
+
+Contact
+
+Supplemental Terms – Jurisdiction-Specific
 
 ## What information we collect
 
 We may collect the following information about you:
 
 ### Information You Provide
-Your account information. You give us information when you register on the Platform, including your username, password, date of birth (where applicable), email address and/or telephone number, information you disclose in your user account, and your photograph or profile video. User content. We process the content you generate on the Platform, including photographs, audios and videos you upload or create, comments, hashtags, feedback, reviews, and livestreams you make, and the associated metadata, such as when, where, and by whom the content was created (“User Content”). Even if you are not a user, information about you may appear in User Content created or published by users on the Platform. We collect User Content through pre-loading at the time of creation, import, or upload, regardless of whether you choose to save or upload that User Content, in order to recommend audio options and provide other personalized recommendations. If you apply an effect to your User Content, we may collect a version of your User Content that does not include the effect. Messages. We collect information you provide when you compose, send, or receive messages through the Platform’s messaging functionalities and the associated metadata, subject to applicable laws. They include messages you send or receive through our chat functionality when communicating with sellers who sell goods to you, and your use of virtual assistants when purchasing items through the Platform. That information includes the content of the message and information about the message, such as when it was sent, received, or read, and message participants. Please be aware that messages you choose to send to other users of the Platform will be accessible by those users and that we are not responsible for the manner in which those users use or share the messages. We may access content, including text, images, and video, found in your device’s clipboard, with your permission. For example, if you choose to initiate content sharing with a third-party platform, or choose to paste content from the clipboard into the Platform, we access this information stored in your clipboard in order to fulfill your request. Purchase information. When you make a purchase or payment on or through the Platform, including when you buy TikTok Coins or purchase goods through our shopping features, we collect information about the purchase or payment transaction, such as payment card information, billing, delivery, and contact information, and items you purchased. Your phone and social network contacts. If you choose to sync your phone contacts, we will access and collect information such as names, phone numbers, and email addresses, and match that information against existing users of the Platform. If you choose to share your social network contacts, we will collect your public profile information as well as names and profiles of your social network contacts. Proof of your identity or age. We sometimes ask you to provide proof of identity or age in order to use certain features, such as livestream or verified accounts, or when you apply for a Business Account, ensure that you are old enough to use the Platform, or in other instances where verification may be required. Information in correspondence you send to us, including when you contact us for support or feedback. Information through surveys, research, promotion, contests, marketing campaigns, challenges, competitions or events conducted or sponsored by us, in which you participate.
+
+Your account information. You give us information when you register on the Platform, including your username, password, date of birth (where applicable), email address and/or telephone number, information you disclose in your user account, and your photograph or profile video.
+
+User content. We process the content you generate on the Platform, including photographs, audios and videos you upload or create, comments, hashtags, feedback, reviews, and livestreams you make, and the associated metadata, such as when, where, and by whom the content was created (“User Content”). Even if you are not a user, information about you may appear in User Content created or published by users on the Platform. We collect User Content through pre-loading at the time of creation, import, or upload, regardless of whether you choose to save or upload that User Content, in order to recommend audio options and provide other personalized recommendations. If you apply an effect to your User Content, we may collect a version of your User Content that does not include the effect.
+
+Messages. We collect information you provide when you compose, send, or receive messages through the Platform’s messaging functionalities and the associated metadata, subject to applicable laws. They include messages you send or receive through our chat functionality when communicating with sellers who sell goods to you, and your use of virtual assistants when purchasing items through the Platform. That information includes the content of the message and information about the message, such as when it was sent, received, or read, and message participants. Please be aware that messages you choose to send to other users of the Platform will be accessible by those users and that we are not responsible for the manner in which those users use or share the messages.
+
+We may access content, including text, images, and video, found in your device’s clipboard, with your permission. For example, if you choose to initiate content sharing with a third-party platform, or choose to paste content from the clipboard into the Platform, we access this information stored in your clipboard in order to fulfill your request.
+
+Purchase information. When you make a purchase or payment on or through the Platform, including when you buy TikTok Coins or purchase goods through our shopping features, we collect information about the purchase or payment transaction, such as payment card information, billing, delivery, and contact information, and items you purchased.
+
+Your phone and social network contacts. If you choose to sync your phone contacts, we will access and collect information such as names, phone numbers, and email addresses, and match that information against existing users of the Platform. If you choose to share your social network contacts, we will collect your public profile information as well as names and profiles of your social network contacts.
+
+Proof of your identity or age. We sometimes ask you to provide proof of identity or age in order to use certain features, such as livestream or verified accounts, or when you apply for a Business Account, ensure that you are old enough to use the Platform, or in other instances where verification may be required.
+
+Information in correspondence you send to us, including when you contact us for support or feedback.
+
+Information through surveys, research, promotion, contests, marketing campaigns, challenges, competitions or events conducted or sponsored by us, in which you participate.
 
 ### Automatically Collected Information
-Usage Information. We collect information regarding your use of the Platform, _e.g._, how you engage with the Platform, including how you interact with content we show to you, the advertisements you view, videos you watch and problems encountered, browsing and search history, the content you like, the content you save to ‘My Favourites’, the users you follow and how you engage with mutual followers. Inferred Information. We also infer your attributes, including your interests, gender and age range for the purpose of personalising content. Technical Information we collect about you. We collect certain information about the device you use to access the Platform, such as your IP address, user agent, mobile carrier, time zone settings, identifiers for advertising purposes, model of your device, the device system, network type, your screen resolution and operating system, app and file names and types, keystroke patterns or rhythms, battery state, audio settings and connected audio devices. We automatically assign user IDs and device IDs. Where you log-in from multiple devices, we use your information such as your device IDs and user ID to identify your activity across devices. We may also associate you with information collected from devices other than those you use to log-in to the Platform. Location Information. We collect information about your approximate location, including location information based on your SIM card and/or IP address. With your permission, we may also collect precise location data (such as GPS). In addition, we collect location information (such as tourist attractions, shops, or other points of interest) if you choose to add location information to your User Content. Click <HERE> to learn more. Image and Audio Information. We may collect information about the videos, images and audio that are a part of your User Content, such as identifying the objects and scenery that appear, the existence and location within an image of face and body features and attributes, the nature of the audio, and the text of the words spoken in your User Content. We may collect this information to enable special video effects, for content moderation, for demographic classification, for content and ad recommendations, and for other non-personally-identifying operations. Click <HERE> to learn more. Cookies. We and our service providers and business partners use cookies and other similar technologies (e.g., web beacons, flash cookies, etc.) (“Cookies”) to automatically collect information, measure and analyze how you use the Platform, including which pages you view most often and how you interact with content, enhance your experience using the Platform, improve the Platform, provide you with advertising on and off the Platform, and measure the effectiveness of advertisements and other content. We and our partners also use Cookies to promote the Platform on other platforms and websites. Cookies enable the Platform to provide certain features and functionality. Web beacons are very small images or small pieces of data embedded in images, also known as “pixel tags” or “clear GIFs,” that can recognize Cookies, the time and date a page is viewed, a description of the page where the pixel tag is placed, and similar information from your computer or device. To learn how to disable certain Cookies, see the “ Your rights and choices” section below.
+
+Usage Information. We collect information regarding your use of the Platform, e.g., how you engage with the Platform, including how you interact with content we show to you, the advertisements you view, videos you watch and problems encountered, browsing and search history, the content you like, the content you save to ‘My Favourites’, the users you follow and how you engage with mutual followers.
+
+Inferred Information. We also infer your attributes, including your interests, gender and age range for the purpose of personalising content.
+
+Technical Information we collect about you. We collect certain information about the device you use to access the Platform, such as your IP address, user agent, mobile carrier, time zone settings, identifiers for advertising purposes, model of your device, the device system, network type, your screen resolution and operating system, app and file names and types, keystroke patterns or rhythms, battery state, audio settings and connected audio devices. We automatically assign user IDs and device IDs. Where you log-in from multiple devices, we use your information such as your device IDs and user ID to identify your activity across devices. We may also associate you with information collected from devices other than those you use to log-in to the Platform.
+
+Location Information. We collect information about your approximate location, including location information based on your SIM card and/or IP address. With your permission, we may also collect precise location data (such as GPS). In addition, we collect location information (such as tourist attractions, shops, or other points of interest) if you choose to add location information to your User Content. Click <HERE> to learn more.
+
+Image and Audio Information. We may collect information about the videos, images and audio that are a part of your User Content, such as identifying the objects and scenery that appear, the existence and location within an image of face and body features and attributes, the nature of the audio, and the text of the words spoken in your User Content. We may collect this information to enable special video effects, for content moderation, for demographic classification, for content and ad recommendations, and for other non-personally-identifying operations. Click <HERE> to learn more.
+
+Cookies. We and our service providers and business partners use cookies and other similar technologies (e.g., web beacons, flash cookies, etc.) (“Cookies”) to automatically collect information, measure and analyze how you use the Platform, including which pages you view most often and how you interact with content, enhance your experience using the Platform, improve the Platform, provide you with advertising on and off the Platform, and measure the effectiveness of advertisements and other content. We and our partners also use Cookies to promote the Platform on other platforms and websites. Cookies enable the Platform to provide certain features and functionality. Web beacons are very small images or small pieces of data embedded in images, also known as “pixel tags” or “clear GIFs,” that can recognize Cookies, the time and date a page is viewed, a description of the page where the pixel tag is placed, and similar information from your computer or device. To learn how to disable certain Cookies, see the “ Your rights and choices” section below.
 
 ### Information From Other Sources
 
-We may receive the information described in this Privacy Policy from other sources, such as: If you choose to register or use the Platform using a third-party social network account details ( _e.g._, Apple, Facebook, or Google) or login service, you will provide us or allow to provide us with your username, public profile, and other possible information related to such account. We will likewise share certain information with your social network such as your app ID, access token and the referring URL. If you link your TikTok account to another service, we may receive information about your use of that service. Advertisers, publishers, and measurement and other partners share information with us about you and the actions you have taken outside of the Platform, such as your activities on other websites and apps or in stores, including the products or services you purchased, online or in person. These partners also share information with us, such as mobile identifiers for advertising, device information, hashed email addresses and phone numbers, cookie identifiers, information regarding your interaction with ads and conversion events, and inferences related to preferences and characteristics, which we use to help match you and your actions outside of the Platform with your TikTok account and to personalise the ads you see on and off the Platform. Some of our advertisers and other partners enable us to collect similar information directly from their websites or apps by integrating our TikTok Advertiser Tools. We may obtain information about you from certain affiliated entities within our corporate group, including about your activities on their platforms. We may receive information about you from others, including where you are included or mentioned in User Content, direct messages, in a complaint, appeal, request or feedback submitted to us, or if your contact information is provided to us. We may collect information about you from other publicly available sources. We may receive information from sellers and payment and transaction fulfillment providers about you, such as payment confirmation details, and information about the delivery of products you have purchased through our shopping features.
+We may receive the information described in this Privacy Policy from other sources, such as:
+
+If you choose to register or use the Platform using a third-party social network account details ( e.g., Apple, Facebook, or Google) or login service, you will provide us or allow to provide us with your username, public profile, and other possible information related to such account. We will likewise share certain information with your social network such as your app ID, access token and the referring URL. If you link your TikTok account to another service, we may receive information about your use of that service.
+
+Advertisers, publishers, and measurement and other partners share information with us about you and the actions you have taken outside of the Platform, such as your activities on other websites and apps or in stores, including the products or services you purchased, online or in person. These partners also share information with us, such as mobile identifiers for advertising, device information, hashed email addresses and phone numbers, cookie identifiers, information regarding your interaction with ads and conversion events, and inferences related to preferences and characteristics, which we use to help match you and your actions outside of the Platform with your TikTok account and to personalise the ads you see on and off the Platform. Some of our advertisers and other partners enable us to collect similar information directly from their websites or apps by integrating our TikTok Advertiser Tools.
+
+We may obtain information about you from certain affiliated entities within our corporate group, including about your activities on their platforms.
+
+We may receive information about you from others, including where you are included or mentioned in User Content, direct messages, in a complaint, appeal, request or feedback submitted to us, or if your contact information is provided to us. We may collect information about you from other publicly available sources.
+
+We may receive information from sellers and payment and transaction fulfillment providers about you, such as payment confirmation details, and information about the delivery of products you have purchased through our shopping features.
 
 ## How we use your information
 
-As explained below, we use your information to improve, support and administer the Platform, to allow you to use its functionalities, and to fulfill and enforce our Terms of Service. We may also use your information to, among other things, personalise content you see on the Platform, promote the Platform, and personalise your ad experience on and off the Platform. We generally use the information we collect in the following ways: To fulfill requests for products, services, Platform functionality, support and information for internal operations, including troubleshooting, data analysis, testing, research, statistical, and survey purposes and to solicit your feedback. To provide our shopping features and facilitate the purchase and delivery of products, goods and services, including sharing your information with sellers, payment and transaction fulfillment providers, and other service providers in order to process your orders. To personalise the content you see when you use the Platform. For example, we may provide you with services based on the country settings you have chosen or show you content that is similar to content that you have liked or interacted with. Click <HERE> to learn more about recommendation systems. To send promotional materials, including by instant messaging or email, from us or on behalf of our affiliates and trusted third parties. To improve and develop our Platform and conduct product development. To measure and understand the effectiveness of the advertisements and other content we serve to you and others, and to deliver advertising, including personalised advertising, to you on and off the Platform. To perform analytics so that our creators, advertisers, partners, and sellers can see how their content, ads, or products are performing and to better understand their audience and buyers. To support the social functions of the Platform, including to permit you and others to connect with each other (for example, through our Find Friends function) and to share whether you are active on the Platform (and other information which you choose to share) with your friends, to provide our messaging service if you choose to use this function, to suggest accounts to you and suggest your account to others, and for you and others to share, download, and otherwise interact with User Content posted through the Platform. To enable you to participate in the virtual items program. To allow you to participate in interactive features of the Platform, such as enabling your content to be used in other users’ videos. To use User Content as part of our advertising and marketing campaigns to promote the Platform, to invite you to participate in an event, and to promote popular topics, hashtags and campaigns on the Platform. To understand how you use the Platform, including across your devices. To infer additional information about you, such as your age range, gender, and interests. To help us detect and combat abuse, harmful activity, fraud, spam, and illegal activity on the Platform. To ensure content is presented in the most effective manner for you and your device. To promote the safety, security of the Platform, including by scanning, analyzing, and reviewing User Content, messages and associated metadata for violations of our Terms of Service, Community Guidelines, or other conditions and policies. Click <HERE> to learn more about our approach to keeping our community safe. To facilitate research conducted by independent researchers that meets certain criteria. To verify your identity or age. To communicate with you, including to notify you about changes in our services. To announce you as a winner of our contests or promotions if permitted by the promotion rule, and to send you any applicable prizes. To enforce our Terms of Service, Community Guidelines, and other conditions and policies. Consistent with your permissions, to provide you with location-based services, such as advertising and other personalized content. To train and improve our technology, such as our machine learning models and algorithms. To facilitate and fulfill sales, promotion, and purchases of goods and services and to provide user support. To protect the Platform and defend our legal rights and commercial interests, and those of our affiliates, users, and the public.
+As explained below, we use your information to improve, support and administer the Platform, to allow you to use its functionalities, and to fulfill and enforce our Terms of Service. We may also use your information to, among other things, personalise content you see on the Platform, promote the Platform, and personalise your ad experience on and off the Platform. We generally use the information we collect in the following ways:
+
+To fulfill requests for products, services, Platform functionality, support and information for internal operations, including troubleshooting, data analysis, testing, research, statistical, and survey purposes and to solicit your feedback.
+
+To provide our shopping features and facilitate the purchase and delivery of products, goods and services, including sharing your information with sellers, payment and transaction fulfillment providers, and other service providers in order to process your orders.
+
+To personalise the content you see when you use the Platform. For example, we may provide you with services based on the country settings you have chosen or show you content that is similar to content that you have liked or interacted with. Click <HERE> to learn more about recommendation systems.
+
+To send promotional materials, including by instant messaging or email, from us or on behalf of our affiliates and trusted third parties.
+
+To improve and develop our Platform and conduct product development.
+
+To measure and understand the effectiveness of the advertisements and other content we serve to you and others, and to deliver advertising, including personalised advertising, to you on and off the Platform.
+
+To perform analytics so that our creators, advertisers, partners, and sellers can see how their content, ads, or products are performing and to better understand their audience and buyers.
+
+To support the social functions of the Platform, including to permit you and others to connect with each other (for example, through our Find Friends function) and to share whether you are active on the Platform (and other information which you choose to share) with your friends, to provide our messaging service if you choose to use this function, to suggest accounts to you and suggest your account to others, and for you and others to share, download, and otherwise interact with User Content posted through the Platform.
+
+To enable you to participate in the virtual items program.
+
+To allow you to participate in interactive features of the Platform, such as enabling your content to be used in other users’ videos.
+
+To use User Content as part of our advertising and marketing campaigns to promote the Platform, to invite you to participate in an event, and to promote popular topics, hashtags and campaigns on the Platform.
+
+To understand how you use the Platform, including across your devices.
+
+To infer additional information about you, such as your age range, gender, and interests.
+
+To help us detect and combat abuse, harmful activity, fraud, spam, and illegal activity on the Platform.
+
+To ensure content is presented in the most effective manner for you and your device.
+
+To promote the safety, security of the Platform, including by scanning, analyzing, and reviewing User Content, messages and associated metadata for violations of our Terms of Service, Community Guidelines, or other conditions and policies. Click <HERE> to learn more about our approach to keeping our community safe.
+
+To facilitate research conducted by independent researchers that meets certain criteria.
+
+To verify your identity or age.
+
+To communicate with you, including to notify you about changes in our services.
+
+To announce you as a winner of our contests or promotions if permitted by the promotion rule, and to send you any applicable prizes.
+
+To enforce our Terms of Service, Community Guidelines, and other conditions and policies.
+
+Consistent with your permissions, to provide you with location-based services, such as advertising and other personalized content.
+
+To train and improve our technology, such as our machine learning models and algorithms.
+
+To facilitate and fulfill sales, promotion, and purchases of goods and services and to provide user support.
+
+To protect the Platform and defend our legal rights and commercial interests, and those of our affiliates, users, and the public.
 
 ## How we share your information
 
@@ -34,7 +164,7 @@ We share your information with the following parties:
 
 ### Business Partners
 
-If you choose to register to use the Platform using your social network account details ( _e.g._, Apple, Facebook, or Google), you will provide us or allow your social network to provide us with your phone number, email address, username and public profile. We will likewise share certain information with the relevant social network such as your app ID, access token and the referring URL. If you choose to allow a third-party service to access your account, we will share certain information about you with the third party, such as allowing sellers to view and manage your orders through our shopping features, and enabling third-party platforms and partners to better authenticate users. Depending on the permissions you grant, the third party may be able to obtain your account information and other information you choose to provide.
+If you choose to register to use the Platform using your social network account details ( e.g., Apple, Facebook, or Google), you will provide us or allow your social network to provide us with your phone number, email address, username and public profile. We will likewise share certain information with the relevant social network such as your app ID, access token and the referring URL. If you choose to allow a third-party service to access your account, we will share certain information about you with the third party, such as allowing sellers to view and manage your orders through our shopping features, and enabling third-party platforms and partners to better authenticate users. Depending on the permissions you grant, the third party may be able to obtain your account information and other information you choose to provide.
 
 Where you opt to share content on social media platforms, the video, username and accompanying text will be shared on that platform or, in the case of sharing via instant messaging platforms, a link to the content will be shared.
 
@@ -42,7 +172,11 @@ We share aggregated statistics and insights with users of our analytics services
 
 ### Service Providers
 
-We provide information and content to service providers who support our business, such as cloud service providers and providers of content moderation services to ensure that the Platform is a safe and enjoyable place and service providers that assist us in marketing the Platform. Payment processors and transaction fulfillment providers: If you choose to buy Coins or conduct other payment related transactions, we will share data with the relevant payment provider to facilitate this transaction. For Coin transactions, we share a transaction ID to enable us to identify you and credit your account with the correct value in coins once you have made the payment. Analytics providers: We use analytics providers to help us in the optimisation and improvement of the Platform. Our third-party analytics providers also help us serve personalised advertisements.
+We provide information and content to service providers who support our business, such as cloud service providers and providers of content moderation services to ensure that the Platform is a safe and enjoyable place and service providers that assist us in marketing the Platform.
+
+Payment processors and transaction fulfillment providers: If you choose to buy Coins or conduct other payment related transactions, we will share data with the relevant payment provider to facilitate this transaction. For Coin transactions, we share a transaction ID to enable us to identify you and credit your account with the correct value in coins once you have made the payment.
+
+Analytics providers: We use analytics providers to help us in the optimisation and improvement of the Platform. Our third-party analytics providers also help us serve personalised advertisements.
 
 ### Advertisers, Advertising Networks, Publishers, and Measurement Partners
 
@@ -58,7 +192,15 @@ We may also share your information with other members, subsidiaries, or affiliat
 
 ### For Legal Reasons
 
-We will share your information with law enforcement agencies, public authorities or other organisations if legally required to do so, or if such use is reasonably necessary to: comply with legal obligation, process or request; enforce our Terms of Service and other agreements, policies, and standards, including investigation of any potential violation thereof; detect, prevent or otherwise address security, fraud or technical issues; or protect the rights, property or safety of us, our users, a third party or the public as required or permitted by law (including exchanging information with other companies and organisations for the purposes of fraud protection and credit risk reduction).
+We will share your information with law enforcement agencies, public authorities or other organisations if legally required to do so, or if such use is reasonably necessary to:
+
+comply with legal obligation, process or request;
+
+enforce our Terms of Service and other agreements, policies, and standards, including investigation of any potential violation thereof;
+
+detect, prevent or otherwise address security, fraud or technical issues; or
+
+protect the rights, property or safety of us, our users, a third party or the public as required or permitted by law (including exchanging information with other companies and organisations for the purposes of fraud protection and credit risk reduction).
 
 ### Public Profiles
 
@@ -66,7 +208,11 @@ Please note that if your profile is public, your content will be visible to anyo
 
 ### Sale, Merger or Other Business Transactions
 
-We may also disclose your information to third parties: in the event that we sell or buy any business or assets (whether a result of liquidation, bankruptcy or otherwise), in which case we will disclose your data to the prospective seller or buyer of such business or assets; or if we sell, buy, merge, are acquired by, or partner with other companies or businesses, or sell some or all of our assets. In such transactions, user information may be among the transferred assets.
+We may also disclose your information to third parties:
+
+in the event that we sell or buy any business or assets (whether a result of liquidation, bankruptcy or otherwise), in which case we will disclose your data to the prospective seller or buyer of such business or assets; or
+
+if we sell, buy, merge, are acquired by, or partner with other companies or businesses, or sell some or all of our assets. In such transactions, user information may be among the transferred assets.
 
 ### Sellers, Payment and Transaction Fulfillment Providers, and Other Service Providers
 
@@ -136,7 +282,9 @@ Phone: 1300 363 992
 
 ### Egypt
 
-If you are using our services in Egypt, the following additional terms apply. You declare that you are over the age of 18. If you are under the age of 18, please have your parent or legal guardian read this with you. If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 18, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account.
+If you are using our services in Egypt, the following additional terms apply.
+
+You declare that you are over the age of 18. If you are under the age of 18, please have your parent or legal guardian read this with you. If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 18, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account.
 
 ### India
 
@@ -146,31 +294,43 @@ If you are using our services in India, the Platform is provided and controlled 
 
 If you are using our services in Indonesia, the following additional terms apply. In the event of any conflict between the following additional terms and the provisions of the main body of this policy, the following terms shall apply.
 
-_Age, Parental and Guardian Consent._ By accessing and/or using this Platform, you represent that you are at least 18 years of age. If you are below 18 years old and you are not married, or under guardianship: you must obtain approval from your parent(s) or legal guardian(s); and your parent(s) or legal guardian(s) are responsible for: (i) all your actions in connection with your access to and use of the Platform; (ii) your compliance with this policy; and (iii) ensuring that any of your participation in the Platform will not, in any event, result in any violation of applicable laws and regulations relating to child protections.
+Age, Parental and Guardian Consent. By accessing and/or using this Platform, you represent that you are at least 18 years of age. If you are below 18 years old and you are not married, or under guardianship:
+
+you must obtain approval from your parent(s) or legal guardian(s); and
+
+your parent(s) or legal guardian(s) are responsible for: (i) all your actions in connection with your access to and use of the Platform; (ii) your compliance with this policy; and (iii) ensuring that any of your participation in the Platform will not, in any event, result in any violation of applicable laws and regulations relating to child protections.
 
 If you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or guardian(s) is not willing to open the account under their name, you must cease accessing the Platform.
 
-_How We Share Your Personal Data._ In addition to the purposes described in “ How we share your information”, we may share certain of your personal data with other members, subsidiaries, or affiliates of our corporate group for the purpose of delivering an integrated, seamless, and personalized user experience across related services.
+How We Share Your Personal Data. In addition to the purposes described in “ How we share your information”, we may share certain of your personal data with other members, subsidiaries, or affiliates of our corporate group for the purpose of delivering an integrated, seamless, and personalized user experience across related services.
 
-_Your Choices_. You may withdraw your consent to TikTok's disclosure of personal data to third parties. Upon your request, we will cease to display, publish, transmit, disseminate, and/or open the access to your personal data to third parties. Please note that by withdrawing your consent to the disclosure and/or collection of your personal data, we may not be able to fulfill your requests and you may not be able to use some of TikTok features and functionality.
+Your Choices. You may withdraw your consent to TikTok's disclosure of personal data to third parties. Upon your request, we will cease to display, publish, transmit, disseminate, and/or open the access to your personal data to third parties. Please note that by withdrawing your consent to the disclosure and/or collection of your personal data, we may not be able to fulfill your requests and you may not be able to use some of TikTok features and functionality.
 
 You may request TikTok to (i) disclose the history of personal data that we have collected; and/or (ii) erase and dispose of your personal data that we have collected on our server. Please note that by requesting us to erase and dispose of your personal data, you may not be able to use some of TikTok’s features and functionality.
 
 To exercise any of your rights, contact us at: https://www.tiktok.com/legal/report/privacy.
 
-_Notification._ In the event of any breach of personal data, we will notify you and provide you with information regarding such breach of personal data.
+Notification. In the event of any breach of personal data, we will notify you and provide you with information regarding such breach of personal data.
 
-_Data retention_. We retain your information for as long as it is necessary to provide you with the service. Where we do not need your information in order to provide the service to you, we retain it only for so long as we have a legitimate business purpose in keeping such data. However, there are occasions where we are likely to keep this data for five (5) years (or longer if required) in accordance with our legal obligations or where it is necessary for the establishment, exercise or defence of legal claims.
+Data retention. We retain your information for as long as it is necessary to provide you with the service. Where we do not need your information in order to provide the service to you, we retain it only for so long as we have a legitimate business purpose in keeping such data. However, there are occasions where we are likely to keep this data for five (5) years (or longer if required) in accordance with our legal obligations or where it is necessary for the establishment, exercise or defence of legal claims.
 
 After you have terminated your use of our Platform and the five (5) years retention period has lapsed, we store your information in an aggregated and anonymised format. Non-personally identifiable information may be retained indefinitely for analytics.
 
 ### Israel
 
-If you are using our services in Israel, the following additional terms apply. You declare that you are over the age of 18. If you are under the age of 18, please have your parent or legal guardian read this with you. If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 18, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account.
+If you are using our services in Israel, the following additional terms apply.
+
+You declare that you are over the age of 18. If you are under the age of 18, please have your parent or legal guardian read this with you. If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 18, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account.
 
 ### Japan
 
-If you are using our services in Japan, the following additional terms and our Japanese language Privacy Policy apply: If you are under the age of 15, please have your parent or legal guardian read this with you. If you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or guardian(s) is not willing to open the account under their name, you must cease accessing the Platform. If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 15, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account, as well as TikTok's processing of your child's personal data in accordance with TikTok's Privacy Policy. If you are using our shopping features in Japan, the data controller responsible for the processing of your personal data is Bytedance KK., whose address is at Shibuya Hikarie, 2-21-1 Shibuya, Shibuya-ku, Tokyo, 150-8510, Japan. However, certain activities relating to the operation of our shopping features may be performed by TikTok Pte. Ltd., which will be the data controller for these processing activities. For example, TikTok Pte. Ltd. may be responsible for the development and improvement of our shopping features and will be a data controller for such purposes. When we refer to “TikTok”, “we” or “us” in this Privacy Policy, we mean TikTok Pte. Ltd. and Bytedance KK.
+If you are using our services in Japan, the following additional terms and our Japanese language Privacy Policy apply:
+
+If you are under the age of 15, please have your parent or legal guardian read this with you. If you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or guardian(s) is not willing to open the account under their name, you must cease accessing the Platform.
+
+If you are reviewing these terms as the parent/legal guardian of a user who is under the age of 15, you hereby declare that such user is above the age of 13 and that you have read and acknowledged TikTok's Privacy Policy and Terms of Use and agree to the use by your child of the Platform and registration for an account, as well as TikTok's processing of your child's personal data in accordance with TikTok's Privacy Policy.
+
+If you are using our shopping features in Japan, the data controller responsible for the processing of your personal data is Bytedance KK., whose address is at Shibuya Hikarie, 2-21-1 Shibuya, Shibuya-ku, Tokyo, 150-8510, Japan. However, certain activities relating to the operation of our shopping features may be performed by TikTok Pte. Ltd., which will be the data controller for these processing activities. For example, TikTok Pte. Ltd. may be responsible for the development and improvement of our shopping features and will be a data controller for such purposes. When we refer to “TikTok”, “we” or “us” in this Privacy Policy, we mean TikTok Pte. Ltd. and Bytedance KK.
 
 ### Kenya
 
@@ -178,7 +338,11 @@ If you are using our services in Kenya, the following additional terms apply. In
 
 The legal bases we rely on to process data: We collect and use personal data to offer the Platform as described above. We do so under the lawful basis that the processing is necessary for the performance of a contract in which you are entering or have entered. In some circumstances, we may have to process data for other purposes that are not necessary for the performance of the contract. In such cases, the processing may be based upon (i) our legitimate interests; (ii) compliance with our legal obligations; and/or (iii) consent you may have provided to us.
 
-Age, Parental and Guardian Consent: You declare that you are over the age of 18. If you are below 18 years old: you must obtain consent from your parent(s) or legal guardian(s); and your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Policy.
+Age, Parental and Guardian Consent: You declare that you are over the age of 18. If you are below 18 years old:
+
+you must obtain consent from your parent(s) or legal guardian(s); and
+
+your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Policy.
 
 If you are not at least 18 years of age and you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or legal guardian(s) are not willing to open an account under their name(s), you must cease accessing the Platform.
 
@@ -188,7 +352,15 @@ Consequences for Failing to Provide Certain Personal Data: You will be asked to 
 
 If you are using our services in Spanish-speaking Latin America, the following additional terms apply and shall prevail in the event of any conflict with the main body of the Privacy Policy.
 
-_How we use your personal data_.Most purposes of processing described in the “ How we use your information” section of this Privacy Policy are necessary purposes. The following are secondary purposes for which we hereby request your consent as required by applicable laws: To provide you with personalized advertising. To send promotional materials from us or on behalf of our affiliates, sellers, and trusted third parties. To measure and understand the effectiveness of the advertisements we serve to you and others, and to deliver advertising, including personalized advertising, to you on the Platform and elsewhere online. To facilitate the sending of marketing communications by sellers to you on our Platform.
+How we use your personal data.Most purposes of processing described in the “ How we use your information” section of this Privacy Policy are necessary purposes. The following are secondary purposes for which we hereby request your consent as required by applicable laws:
+
+To provide you with personalized advertising.
+
+To send promotional materials from us or on behalf of our affiliates, sellers, and trusted third parties.
+
+To measure and understand the effectiveness of the advertisements we serve to you and others, and to deliver advertising, including personalized advertising, to you on the Platform and elsewhere online.
+
+To facilitate the sending of marketing communications by sellers to you on our Platform.
 
 The above purposes allow us to provide you with a better experience. By using our Platform, you consent to the processing of your personal data for these purposes. You can always exercise your rights, as stipulated under “Your rights” below.
 
@@ -196,13 +368,13 @@ We also offer you choices regarding how we use and disclose your personal data, 
 
 Providing wrong or inaccurate data can affect the efficiency, purpose, objective or any other aspect of the Platform. In some cases, if you refuse to provide your data, you may be restricted from the use of certain Services.
 
-_How we share your personal data._ We may share your personal data with a third party for purposes other than processing on our behalf. Your personal data may also be transferred/transmitted to servers or data centers outside the country where you live, such as in Singapore, Malaysia, Ireland and the United States, for storage and/or processing.
+How we share your personal data. We may share your personal data with a third party for purposes other than processing on our behalf. Your personal data may also be transferred/transmitted to servers or data centers outside the country where you live, such as in Singapore, Malaysia, Ireland and the United States, for storage and/or processing.
 
 The categories of the recipients of your personal data and its purposes are described in the section “ How we share your information” of the main body of the Privacy Policy. For information about how we, our business partners, or our service providers (including members, subsidiaries, or affiliates of our corporate group, including those outside the country where you live) may process personal data, please use the " Contact" section set out above.
 
 By providing us with your personal data and using our Platform, you consent to those data sharing and transfer activities described in the “ How we share your information" and " Where we store your information" sections of this Privacy Policy that require your consent. You can always exercise your rights as outlined below.
 
-_Your rights._ You may have rights and choices when it comes to your personal data. Depending on the jurisdiction in which you reside, your rights under applicable laws may include the following: to know, access, delete, update, or correct/rectify your personal data; to be informed of the ways in which we process your personal data; to limit the use and disclosure of your data; to transfer and data portability; to revoke your consent and to request evidence of your consent; to object to certain processing activities; to not be affected by a decision based solely on automated processing; and to file complaints before the competent data protection authority, where applicable, but especially if we reject your request or do not respond in a timely manner.
+Your rights. You may have rights and choices when it comes to your personal data. Depending on the jurisdiction in which you reside, your rights under applicable laws may include the following: to know, access, delete, update, or correct/rectify your personal data; to be informed of the ways in which we process your personal data; to limit the use and disclosure of your data; to transfer and data portability; to revoke your consent and to request evidence of your consent; to object to certain processing activities; to not be affected by a decision based solely on automated processing; and to file complaints before the competent data protection authority, where applicable, but especially if we reject your request or do not respond in a timely manner.
 
 Revoking your consent does not affect the lawfulness of our use or processing of your data undertaken prior to such revocation. Some of your rights apply generally, while others will only apply in certain circumstances and jurisdictions, and, depending on the scenario, these rights may be subject to some limitations by law.
 
@@ -214,43 +386,47 @@ If you wish to reach TikTok’s Data Protection office, contact us at: https://w
 
 If you are using our services in Nigeria, the following additional terms apply. In the event of any conflict between the following additional terms and the provisions of the main body of this Privacy Policy, the following terms shall prevail.
 
-_Legal bases for processing._ We abide by the relevant principles for the processing of personal data as stipulated under Nigerian law. We collect and use personal data to offer the Platform as described in this Privacy Policy. By signing up to and/or using the Platform, you agree to the processing and use of your personal data in accordance with this Privacy Policy. We process your personal data on the basis that the processing is necessary for the performance of a contract which you are entering or have entered. In some circumstances, we may have to process data for other purposes that are not necessary for the performance of the contract. In such cases, the processing may be based upon (i) our legitimate interests; (ii) compliance with our legal obligations; (iii) consent you may have provided to us; (iv) for the performance of a task in public interest; and/or (v) to protect vital interests.
+Legal bases for processing. We abide by the relevant principles for the processing of personal data as stipulated under Nigerian law. We collect and use personal data to offer the Platform as described in this Privacy Policy. By signing up to and/or using the Platform, you agree to the processing and use of your personal data in accordance with this Privacy Policy. We process your personal data on the basis that the processing is necessary for the performance of a contract which you are entering or have entered. In some circumstances, we may have to process data for other purposes that are not necessary for the performance of the contract. In such cases, the processing may be based upon (i) our legitimate interests; (ii) compliance with our legal obligations; (iii) consent you may have provided to us; (iv) for the performance of a task in public interest; and/or (v) to protect vital interests.
 
-_International Transfers._ International data transfers are necessary for us to provide our services. If you are located in Nigeria, we rely on the performance of contract or where necessary, any other legal bases for international data transfer under the applicable data protection laws and regulations.
+International Transfers. International data transfers are necessary for us to provide our services. If you are located in Nigeria, we rely on the performance of contract or where necessary, any other legal bases for international data transfer under the applicable data protection laws and regulations.
 
-_Age, Parental and Guardian Consent._ You declare that you are 18 or over the age of 18.
+Age, Parental and Guardian Consent. You declare that you are 18 or over the age of 18.
 
-If you are below 18 years of age: you must obtain consent from your parent(s) or legal guardian(s); and your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Privacy Policy.
+If you are below 18 years of age:
+
+you must obtain consent from your parent(s) or legal guardian(s); and
+
+your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Privacy Policy.
 
 If you are not at least 18 years of age and you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or legal guardian(s) are not willing to open an account under their name(s), you must cease accessing the Platform.
 
-_Your Rights._ To the extent that the relevant laws, rules and regulations on data privacy recognize your rights and freedoms as data subjects, in addition to the rights listed above, you shall have the right to: withdraw your consent at any time where the legal basis of our processing is consent; object to the processing of your personal data; request the restriction of processing in specific circumstances; and data portability.
+Your Rights. To the extent that the relevant laws, rules and regulations on data privacy recognize your rights and freedoms as data subjects, in addition to the rights listed above, you shall have the right to: withdraw your consent at any time where the legal basis of our processing is consent; object to the processing of your personal data; request the restriction of processing in specific circumstances; and data portability.
 
-_Processing._ We may process your personal data through manual and automated methods. We use your information to enforce our Terms, Guidelines, and policies (through a mix of technology including (a) automated means and (b) human moderation). This may include removing content or suspending or banning your account if we determine that you are violating our Terms or Guidelines. You have the right not to be subject to decisions based solely on automated processing which produces legal or similar significant effect concerning you. However, you may not be entitled to this right, where the decision becomes necessary for the performance of the contract between us, or where you have given us your consent, or as authorised by law.
+Processing. We may process your personal data through manual and automated methods. We use your information to enforce our Terms, Guidelines, and policies (through a mix of technology including (a) automated means and (b) human moderation). This may include removing content or suspending or banning your account if we determine that you are violating our Terms or Guidelines. You have the right not to be subject to decisions based solely on automated processing which produces legal or similar significant effect concerning you. However, you may not be entitled to this right, where the decision becomes necessary for the performance of the contract between us, or where you have given us your consent, or as authorised by law.
 
-_Complaints and Remedies._ You may raise complaints, exercise your rights or seek any remedies or reach our Data Protection Officer/Privacy Team at https://www.tiktok.com/legal/report/privacy. Before we can respond to a request to exercise one or more of the rights listed above, you may be required to verify your identity or your account details. You also have the right to lodge a complaint with the Nigeria Data Protection Commission via email at info@ndpc.gov.ng or through platforms available for complaints via its website at https://ndpc.gov.ng/.
+Complaints and Remedies. You may raise complaints, exercise your rights or seek any remedies or reach our Data Protection Officer/Privacy Team at https://www.tiktok.com/legal/report/privacy. Before we can respond to a request to exercise one or more of the rights listed above, you may be required to verify your identity or your account details. You also have the right to lodge a complaint with the Nigeria Data Protection Commission via email at info@ndpc.gov.ng or through platforms available for complaints via its website at https://ndpc.gov.ng/.
 
 ### Philippines
 
 If you are using our services in the Philippines, the following additional terms shall apply pursuant to the relevant laws, rules and regulations and issuances by the Philippines National Privacy Commission (“NPC”) on data privacy.
 
-_Your Rights._ To the extent that the relevant laws, rules and regulations on data privacy recognize your rights and freedoms as data subjects, you shall have the right to information, object, access, rectification, erasure or blocking, lodge complaints before the NPC, damages and data portability. Before we can respond to a request to exercise one or more of the rights listed above, you may be required to verify your identity or your account details.
+Your Rights. To the extent that the relevant laws, rules and regulations on data privacy recognize your rights and freedoms as data subjects, you shall have the right to information, object, access, rectification, erasure or blocking, lodge complaints before the NPC, damages and data portability. Before we can respond to a request to exercise one or more of the rights listed above, you may be required to verify your identity or your account details.
 
 ### Russia
 
-_What are legal grounds for data processing._ When we process your personal data, we rely on the grounds of your consent, performance of a contract, our legitimate interest and obligations to process personal data, or when we are so required by law.
+What are legal grounds for data processing. When we process your personal data, we rely on the grounds of your consent, performance of a contract, our legitimate interest and obligations to process personal data, or when we are so required by law.
 
 By signing up and using the Platform, you consent to the processing of personal data in accordance with this Privacy Policy.
 
-_Where we store your personal data._ Your personal data may be transferred from Russia to Singapore and stored in that location, outside of the country where you live.
+Where we store your personal data. Your personal data may be transferred from Russia to Singapore and stored in that location, outside of the country where you live.
 
-_Public profiles._ We rely on your consent to public distribution of personal data, when your account settings are 'Public Profile'. You can change your profile to private by changing your settings to 'Private Account' in “Manage my account” settings.
+Public profiles. We rely on your consent to public distribution of personal data, when your account settings are 'Public Profile'. You can change your profile to private by changing your settings to 'Private Account' in “Manage my account” settings.
 
 ### Singapore
 
 If you are using our services in Singapore, the following additional terms apply:
 
-_Data Protection Officer_: If you wish to reach TikTok’s Data Protection Officer, please contact us at: Contact the Data Protection Officer \| TikTok
+Data Protection Officer: If you wish to reach TikTok’s Data Protection Officer, please contact us at: Contact the Data Protection Officer | TikTok
 
 ### South Africa
 
@@ -270,11 +446,15 @@ If you are using our services in Türkiye, please refer to the Turkish language 
 
 If you are using our services in Uganda the following additional terms apply.
 
-_The legal bases we rely on to process data:_ We collect and use personal data to offer the Platform as described above. We do so under the lawful basis that the processing is necessary for the performance of a contract in which you are entering or have entered. In some circumstances, we may have to process data for other purposes that are not necessary for the performance of the contract. In such cases, the processing may be based upon (i) compliance with our legal obligations; and/or (ii) consent you may have provided to us.
+The legal bases we rely on to process data: We collect and use personal data to offer the Platform as described above. We do so under the lawful basis that the processing is necessary for the performance of a contract in which you are entering or have entered. In some circumstances, we may have to process data for other purposes that are not necessary for the performance of the contract. In such cases, the processing may be based upon (i) compliance with our legal obligations; and/or (ii) consent you may have provided to us.
 
-_Consequences for Failing to Provide Certain Personal Data:_ You will be asked to provide certain information (as described above under the 'What information we collect' section) before using the Platform or certain functions. Failure to provide all or any part of such information may limit your access to the Platform or some of its features and functionalities.
+Consequences for Failing to Provide Certain Personal Data: You will be asked to provide certain information (as described above under the 'What information we collect' section) before using the Platform or certain functions. Failure to provide all or any part of such information may limit your access to the Platform or some of its features and functionalities.
 
-_Age, Parental and Guardian Consent:_ You declare that you are over the age of 18. If you are below 18 years old: you must obtain consent from your parent(s) or legal guardian(s); and your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Policy.
+Age, Parental and Guardian Consent: You declare that you are over the age of 18. If you are below 18 years old:
+
+you must obtain consent from your parent(s) or legal guardian(s); and
+
+your parent(s) or legal guardian(s) shall be responsible for: (i) all your actions in connection with your access to and use of the Platform; and (ii) your compliance with this Policy.
 
 If you are not at least 18 years of age and you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or legal guardian(s) are not willing to open an account under their name(s), you must cease accessing the Platform.
 
@@ -290,21 +470,59 @@ In addition to the main text of this policy, by using the Platform in the UAE yo
 
 Governing law and dispute resolution
 
-By using our Platform in the UAE, this Privacy Policy will be governed by and interpreted in accordance with the laws of the UAE. In the event of a dispute arising between the parties in connection with this Privacy Policy: where the dispute relates to a claim for a sum within the limits specified by the DIFC Small Claims Tribunal from time to time, then the dispute shall be referred by either party to the said Tribunal; and for all other disputes, the parties shall seek settlement of that dispute by mediation in accordance with the Mediation Rules of the DIFC-LCIA Arbitration Centre, which Rules are deemed to be incorporated by reference to this clause. If the dispute is not settled by mediation within 30 days of the commencement of the mediation, or such further period as the parties shall agree in writing, the dispute shall be referred to and finally resolved by arbitration under the Arbitration Rules of the DIFC-LCIA Arbitration Centre, which Rules are deemed to be incorporated by reference to this clause. The language to be used in the mediation and in the arbitration, shall be English. In any arbitration commenced pursuant to this clause the number of arbitrators shall be one and the arbitration shall be conducted in Dubai.
+By using our Platform in the UAE, this Privacy Policy will be governed by and interpreted in accordance with the laws of the UAE. In the event of a dispute arising between the parties in connection with this Privacy Policy:
+
+where the dispute relates to a claim for a sum within the limits specified by the DIFC Small Claims Tribunal from time to time, then the dispute shall be referred by either party to the said Tribunal; and
+
+for all other disputes, the parties shall seek settlement of that dispute by mediation in accordance with the Mediation Rules of the DIFC-LCIA Arbitration Centre, which Rules are deemed to be incorporated by reference to this clause. If the dispute is not settled by mediation within 30 days of the commencement of the mediation, or such further period as the parties shall agree in writing, the dispute shall be referred to and finally resolved by arbitration under the Arbitration Rules of the DIFC-LCIA Arbitration Centre, which Rules are deemed to be incorporated by reference to this clause. The language to be used in the mediation and in the arbitration, shall be English. In any arbitration commenced pursuant to this clause the number of arbitrators shall be one and the arbitration shall be conducted in Dubai.
 
 ### Vietnam
 
 If you are using our services in Vietnam, the following additional terms apply. In the event of any conflict between the following additional terms and the provisions of the main body of this policy, the following terms shall prevail.
 
-_Methods of processing your personal data_. We may process your personal data by manual or automated methods.
+Methods of processing your personal data. We may process your personal data by manual or automated methods.
 
-_Data subject's rights and obligations._ Subject to certain exceptions, you have statutory rights and obligations under applicable laws. In particular, you have the following statutory rights: Right to know; Right to consent and withdraw consent; Right to access; Right to delete data; Right to restrict data processing; Right to be provided with data; Right to object data processing; Right to complain, denounce or initiate lawsuits; Right to claim for damages; and Right to self-protection.
+Data subject's rights and obligations. Subject to certain exceptions, you have statutory rights and obligations under applicable laws. In particular, you have the following statutory rights:
+
+Right to know;
+
+Right to consent and withdraw consent;
+
+Right to access;
+
+Right to delete data;
+
+Right to restrict data processing;
+
+Right to be provided with data;
+
+Right to object data processing;
+
+Right to complain, denounce or initiate lawsuits;
+
+Right to claim for damages; and
+
+Right to self-protection.
 
 You may exercise these rights by contacting us through the details in the Contact section, and we will respond to your requests regardless of the location in which your data is stored.
 
-You have the following statutory obligations: Protect your own personal data; Request other relevant organizations and individuals to protect your personal data; Respect and protect personal data of others; Provide complete and accurate personal data upon giving consent to the processing of your personal data; and Other obligations under applicable laws.
+You have the following statutory obligations:
 
-_Age, Parental and Guardian Consent._ If you are below 16 years old or under guardianship: you must obtain approval from your parent(s) or legal guardian(s); and your parent(s) or legal guardian(s) are responsible for: (i) all your actions in connection with your access to and use of the Platform; (ii) your compliance with this policy; and (iii) ensuring that any of your participation in the Platform will not, in any event, result in any violation of applicable laws and regulations relating to child protections.
+Protect your own personal data;
+
+Request other relevant organizations and individuals to protect your personal data;
+
+Respect and protect personal data of others;
+
+Provide complete and accurate personal data upon giving consent to the processing of your personal data; and
+
+Other obligations under applicable laws.
+
+Age, Parental and Guardian Consent. If you are below 16 years old or under guardianship:
+
+you must obtain approval from your parent(s) or legal guardian(s); and
+
+your parent(s) or legal guardian(s) are responsible for: (i) all your actions in connection with your access to and use of the Platform; (ii) your compliance with this policy; and (iii) ensuring that any of your participation in the Platform will not, in any event, result in any violation of applicable laws and regulations relating to child protections.
 
 If you do not have consent from your parent(s) or legal guardian(s) and your parent(s) or legal guardian(s) is not willing to open the account under their name, you must cease accessing the Platform if you are not at least 16 years of age.
 

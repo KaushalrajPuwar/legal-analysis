@@ -4,19 +4,19 @@
   "title": "Eternal (formerly Zomato) Privacy Policy",
   "publisher": "Eternal Limited",
   "source_url": "https://www.zomato.com/privacy",
-  "retrieved_at": "2026-11-10T04:09:49+00:00",
+  "retrieved_at": "2026-12-08T04:33:56+00:00",
   "files": {
     "raw": null,
     "raw_sha256": null,
     "markdown": "corpus/policies/zomato-privacy/text/privacy-policy.md",
     "text": "corpus/policies/zomato-privacy/text/content.md",
-    "text_sha256": "310c1902c77aca0a51cdc008e2cb07a91c74c6a643afe0f578f9ca81bd30b737",
+    "text_sha256": "320db9cbcdd113cd34b64e3be8811b0d510d9c0bd0b677a1a347a3ed03349a42",
     "structure": "corpus/policies/zomato-privacy/structure/index.json"
   },
   "stats": {
-    "characters": 47886,
-    "words": 7056,
-    "lines": 111
+    "characters": 47906,
+    "words": 7033,
+    "lines": 295
   },
   "profile": "Indian consumer internet platform",
   "selection_rationale": "Indian-origin consumer platform handling identity, contact, location, payment and delivery-partner data under Indian law."

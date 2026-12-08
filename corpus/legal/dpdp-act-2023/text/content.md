@@ -18,13 +18,13 @@ bl Hkkx esa fHkUu i"B la[;k nh tkrh gS ftlls fd ;g vyx ladyu ds :i esa j[kk tk l
 
 ## MINISTRY OF LAW AND JUSTICE (Legislative Department)
 
-_New Delhi, the 11th August, 2023/Sravana_ 20, 1945 _(Saka)_
+New Delhi, the 11th August, 2023/Sravana 20, 1945 (Saka)
 
 The following Act of Parliament received the assent of the President on the 11th August, 2023 and is hereby published for general information:—
 
 THE DIGITAL PERSONAL DATA PROTECTION ACT, 2023 (NO. 22 OF 2023)
 
-[11th _August,_ 2023.]
+[11th August, 2023.]
 
 An Act to provide for the processing of digital personal data in a manner that recognises both the right of individuals to protect their personal data and the need to process such personal data for lawful purposes and for matters connected therewith or incidental thereto.
 
@@ -38,7 +38,9 @@ BE it enacted by Parliament in the Seventy-fourth Year of the Republic of India 
 
 (2) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint and different dates may be appointed for different provisions of this Act and any reference in any such provision to the commencement of this Act shall be construed as a reference to the coming into force of that provision.
 
-Short title and commencement. * *
+Short title and commencement.
+
+* *
 
 Definitions.
 
@@ -66,7 +68,7 @@ Definitions.
 
 (i) a child, includes the parents or lawful guardian of such a child;
 
-_(ii)_ a person with disability, includes her lawful guardian, acting on her behalf;
+(ii) a person with disability, includes her lawful guardian, acting on her behalf;
 
 (k) “Data Processor” means any person who processes personal data on behalf of a Data Fiduciary;
 
@@ -80,15 +82,17 @@ _(ii)_ a person with disability, includes her lawful guardian, acting on her beh
 
 (i) a gain in property or supply of services, whether temporary or permanent; or
 
-_(ii)_ an opportunity to earn remuneration or greater remuneration or to gain a financial advantage otherwise than by way of legitimate remuneration;
+(ii) an opportunity to earn remuneration or greater remuneration or to gain a financial advantage otherwise than by way of legitimate remuneration;
 
 (p) “loss” means—
 
 (i) a loss in property or interruption in supply of services, whether temporary or permanent; or
 
-_(ii)_ a loss of opportunity to earn remuneration or greater remuneration or to gain a financial advantage otherwise than by way of legitimate remuneration;
+(ii) a loss of opportunity to earn remuneration or greater remuneration or to gain a financial advantage otherwise than by way of legitimate remuneration;
 
-24 of 1997. * *
+24 of 1997.
+
+* *
 
 (q) “Member” means a Member of the Board and includes the Chairperson;
 
@@ -98,17 +102,17 @@ _(ii)_ a loss of opportunity to earn remuneration or greater remuneration or to 
 
 (i) an individual;
 
-_(ii)_ a Hindu undivided family;
+(ii) a Hindu undivided family;
 
-_(iii)_ a company;
+(iii) a company;
 
-_(iv)_ a firm;
+(iv) a firm;
 
 (v) an association of persons or a body of individuals, whether incorporated or not;
 
-_(vi)_ the State; and
+(vi) the State; and
 
-_(vii)_ every artificial juristic person, not falling within any of the preceding sub-clauses;
+(vii) every artificial juristic person, not falling within any of the preceding sub-clauses;
 
 (t) “personal data” means any data about an individual who is identifiable by or in relation to such data;
 
@@ -124,9 +128,9 @@ _(vii)_ every artificial juristic person, not falling within any of the precedin
 
 (z) “Significant Data Fiduciary” means any Data Fiduciary or class of Data Fiduciaries as may be notified by the Central Government under section 10;
 
-_(za)_ “specified purpose” means the purpose mentioned in the notice given by the Data Fiduciary to the Data Principal in accordance with the provisions of this Act and the rules made thereunder; and
+(za) “specified purpose” means the purpose mentioned in the notice given by the Data Fiduciary to the Data Principal in accordance with the provisions of this Act and the rules made thereunder; and
 
-_(zb)_ “State” means the State as defined under article 12 of the Constitution.
+(zb) “State” means the State as defined under article 12 of the Constitution.
 
 3. Subject to the provisions of this Act, it shall—
 
@@ -134,11 +138,13 @@ _(zb)_ “State” means the State as defined under article 12 of the Constituti
 
 (i) in digital form; or
 
-_(ii)_ in non-digital form and digitised subsequently;
+(ii) in non-digital form and digitised subsequently;
 
 (b) also apply to processing of digital personal data outside the territory of India, if such processing is in connection with any activity related to offering of goods or services to Data Principals within the territory of India;
 
-Application of Act. * *
+Application of Act.
+
+* *
 
 (c) not apply to—
 
@@ -148,7 +154,7 @@ Grounds for processing personal data.
 
 Notice.
 
-_(ii)_ personal data that is made or caused to be made publicly available by—
+(ii) personal data that is made or caused to be made publicly available by—
 
 (A) the Data Principal to whom such personal data relates; or
 
@@ -174,9 +180,9 @@ X, an individual, while blogging her views, has publicly made available her pers
 
 (i) the personal data and the purpose for which the same is proposed to be processed;
 
-_(ii)_ the manner in which she may exercise her rights under sub-section (4) of section 6 and section 13; and
+(ii) the manner in which she may exercise her rights under sub-section (4) of section 6 and section 13; and
 
-_(iii)_ the manner in which the Data Principal may make a complaint to the Board, in such manner and as may be prescribed.
+(iii) the manner in which the Data Principal may make a complaint to the Board, in such manner and as may be prescribed.
 
 ### Illustration.
 
@@ -188,11 +194,13 @@ X, an individual, opens a bank account using the mobile app or website of Y, a b
 
 (i) the personal data and the purpose for which the same has been processed;
 
-_(ii)_ the manner in which she may exercise her rights under sub-section (4) of section 6 and section 13; and
+(ii) the manner in which she may exercise her rights under sub-section (4) of section 6 and section 13; and
 
-_(iii)_ the manner in which the Data Principal may make a complaint to the Board,
+(iii) the manner in which the Data Principal may make a complaint to the Board,
 
-in such manner and as may be prescribed. * *
+in such manner and as may be prescribed.
+
+* *
 
 (b) the Data Fiduciary may continue to process the personal data until and unless the Data Principal withdraws her consent.
 
@@ -206,13 +214,13 @@ X, an individual, gave her consent to the processing of her personal data for an
 
 ### Illustration.
 
-X, an individual, downloads Y, a telemedicine app. Y requests the consent of X for (i) the processing of her personal data for making available telemedicine services, and _(ii)_ accessing her mobile phone contact list, and X signifies her consent to both. Since phone contact list is not necessary for making available telemedicine services, her consent shall be limited to the processing of her personal data for making available telemedicine services.
+X, an individual, downloads Y, a telemedicine app. Y requests the consent of X for (i) the processing of her personal data for making available telemedicine services, and (ii) accessing her mobile phone contact list, and X signifies her consent to both. Since phone contact list is not necessary for making available telemedicine services, her consent shall be limited to the processing of her personal data for making available telemedicine services.
 
 (2) Any part of consent referred in sub-section (1) which constitutes an infringement of the provisions of this Act or the rules made thereunder or any other law for the time being in force shall be invalid to the extent of such infringement.
 
 ### Illustration.
 
-X, an individual, buys an insurance policy using the mobile app or website of Y, an insurer. She gives to Y her consent for (i) the processing of her personal data by Y for the purpose of issuing the policy, and _(ii)_ waiving her right to file a complaint to the Data Protection Board of India. Part _(ii)_ of the consent, relating to waiver of her right to file a complaint, shall be invalid.
+X, an individual, buys an insurance policy using the mobile app or website of Y, an insurer. She gives to Y her consent for (i) the processing of her personal data by Y for the purpose of issuing the policy, and (ii) waiving her right to file a complaint to the Data Protection Board of India. Part (ii) of the consent, relating to waiver of her right to file a complaint, shall be invalid.
 
 (3) Every request for consent under the provisions of this Act or the rules made thereunder shall be presented to the Data Principal in a clear and plain language, giving her the option to access such request in English or any language specified in the Eighth Schedule to the Constitution and providing the contact details of a Data Protection Officer, where applicable, or of any other person authorised by the Data Fiduciary to respond to any communication from the Data Principal for the purpose of exercise of her rights under the provisions of this Act.
 
@@ -226,7 +234,9 @@ X, an individual, is the user of an online shopping app or website operated by Y
 
 (6) If a Data Principal withdraws her consent to the processing of personal data under sub-section (5), the Data Fiduciary shall, within a reasonable time, cease and cause its Data Processors to cease processing the personal data of such Data Principal unless such processing without her consent is required or authorised under the provisions of this Act or the rules made thereunder or any other law for the time being in force in India.
 
-Consent. * *
+Consent.
+
+* *
 
 Certain legitimate uses.
 
@@ -240,7 +250,7 @@ X, a telecom service provider, enters into a contract with Y, a Data Processor, 
 
 (9) Every Consent Manager shall be registered with the Board in such manner and subject to such technical, operational, financial and other conditions as may be prescribed.
 
-_(10)_ Where a consent given by the Data Principal is the basis of processing of personal data and a question arises in this regard in a proceeding, the Data Fiduciary shall be obliged to prove that a notice was given by her to the Data Principal and consent was given by such Data Principal to the Data Fiduciary in accordance with the provisions of this Act and the rules made thereunder.
+(10) Where a consent given by the Data Principal is the basis of processing of personal data and a question arises in this regard in a proceeding, the Data Fiduciary shall be obliged to prove that a notice was given by her to the Data Principal and consent was given by such Data Principal to the Data Fiduciary in accordance with the provisions of this Act and the rules made thereunder.
 
 7. A Data Fiduciary may process personal data of a Data Principal for any of following uses, namely:—
 
@@ -250,19 +260,21 @@ _(10)_ Where a consent given by the Data Principal is the basis of processing of
 
 (I) X, an individual, makes a purchase at Y, a pharmacy. She voluntarily provides Y her personal data and requests Y to acknowledge receipt of the payment made for the purchase by sending a message to her mobile phone. Y may process the personal data of X for the purpose of sending the receipt.
 
-_(II)_ X, an individual, electronically messages Y, a real estate broker, requesting Y to help identify a suitable rented accommodation for her and shares her personal data for this purpose. Y may process her personal data to identify and intimate to her the details of accommodation available on rent. Subsequently, X informs Y that X no longer needs help from Y. Y shall cease to process the personal data of X;
+(II) X, an individual, electronically messages Y, a real estate broker, requesting Y to help identify a suitable rented accommodation for her and shares her personal data for this purpose. Y may process her personal data to identify and intimate to her the details of accommodation available on rent. Subsequently, X informs Y that X no longer needs help from Y. Y shall cease to process the personal data of X;
 
 (b) for the State and any of its instrumentalities to provide or issue to the Data Principal such subsidy, benefit, service, certificate, licence or permit as may be prescribed, where––
 
 (i) she has previously consented to the processing of her personal data by the State or any of its instrumentalities for any subsidy, benefit, service, certificate, licence or permit; or
 
-_(ii)_ such personal data is available in digital form in, or in non-digital form and digitised subsequently from, any database, register, book or other document which is maintained by the State or any of its instrumentalities and is notified by the Central Government,
+(ii) such personal data is available in digital form in, or in non-digital form and digitised subsequently from, any database, register, book or other document which is maintained by the State or any of its instrumentalities and is notified by the Central Government,
 
 subject to standards followed for processing being in accordance with the policy issued by the Central Government or any law for the time being in force for governance of personal data.
 
 ### Illustration.
 
-X. a pregnant woman, enrols herself on an app or website to avail of government’s maternity benefits programme, while consenting to provide her personal data for the purpose of availing of such benefits. Government may process the personal data of X processing to determine her eligibility to receive any other prescribed benefit from the government; * *
+X. a pregnant woman, enrols herself on an app or website to avail of government’s maternity benefits programme, while consenting to provide her personal data for the purpose of availing of such benefits. Government may process the personal data of X processing to determine her eligibility to receive any other prescribed benefit from the government;
+
+* *
 
 53 of 2005.
 
@@ -278,7 +290,7 @@ X. a pregnant woman, enrols herself on an app or website to avail of government�
 
 (h) for taking measures to ensure safety of, or provide assistance or services to, any individual during any disaster, or any breakdown of public order.
 
-_Explanation._—For the purposes of this clause, the expression “disaster” shall have the same meaning as assigned to it in clause (d) of section 2 of the Disaster Management Act, 2005; or
+Explanation.—For the purposes of this clause, the expression “disaster” shall have the same meaning as assigned to it in clause (d) of section 2 of the Disaster Management Act, 2005; or
 
 (i) for the purposes of employment or those related to safeguarding the employer from loss or liability, such as prevention of corporate espionage, maintenance of confidentiality of trade secrets, intellectual property, classified information or provision of any service or benefit sought by a Data Principal who is an employee.
 
@@ -304,7 +316,9 @@ the Data Fiduciary processing such personal data shall ensure its completeness, 
 
 (a) erase personal data, upon the Data Principal withdrawing her consent or as
 
-General obligations of Data Fiduciary. * *
+General obligations of Data Fiduciary.
+
+* *
 
 soon as it is reasonable to assume that the specified purpose is no longer being served, whichever is earlier; and
 
@@ -318,7 +332,7 @@ Additional obligations of Significant Data Fiduciary.
 
 (I) X, an individual, registers herself on an online marketplace operated by Y, an e-commerce service provider. X gives her consent to Y for the processing of her personal data for selling her used car. The online marketplace helps conclude the sale. Y shall no longer retain her personal data.
 
-_(II)_ X, an individual, decides to close her savings account with Y, a bank. Y is required by law applicable to banks to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts. Since retention is necessary for compliance with law, Y shall retain X’s personal data for the said period.
+(II) X, an individual, decides to close her savings account with Y, a bank. Y is required by law applicable to banks to maintain the record of the identity of its clients for a period of ten years beyond closing of accounts. Since retention is necessary for compliance with law, Y shall retain X’s personal data for the said period.
 
 (8) The purpose referred to in clause (a) of sub-section (7) shall be deemed to no longer be served, if the Data Principal does not––
 
@@ -330,13 +344,13 @@ for such time period as may be prescribed, and different time periods may be pre
 
 (9) A Data Fiduciary shall publish, in such manner as may be prescribed, the business contact information of a Data Protection Officer, if applicable, or a person who is able to answer on behalf of the Data Fiduciary, the questions, if any, raised by the Data Principal about the processing of her personal data.
 
-_(10)_ A Data Fiduciary shall establish an effective mechanism to redress the grievances of Data Principals.
+(10) A Data Fiduciary shall establish an effective mechanism to redress the grievances of Data Principals.
 
-_(11)_ For the purposes of this section, it is hereby clarified that a Data Principal shall be considered as not having approached the Data Fiduciary for the performance of the specified purpose, in any period during which she has not initiated contact with the Data Fiduciary for such performance, in person or by way of communication in electronic or physical form.
+(11) For the purposes of this section, it is hereby clarified that a Data Principal shall be considered as not having approached the Data Fiduciary for the performance of the specified purpose, in any period during which she has not initiated contact with the Data Fiduciary for such performance, in person or by way of communication in electronic or physical form.
 
 9. (1) The Data Fiduciary shall, before processing any personal data of a child or a person with disability who has a lawful guardian obtain verifiable consent of the parent of such child or the lawful guardian, as the case may be, in such manner as may be prescribed.
 
-_Explanation._—For the purpose of this sub-section, the expression “consent of the parent” includes the consent of lawful guardian, wherever applicable.
+Explanation.—For the purpose of this sub-section, the expression “consent of the parent” includes the consent of lawful guardian, wherever applicable.
 
 (2) A Data Fiduciary shall not undertake such processing of personal data that is likely to cause any detrimental effect on the well-being of a child.
 
@@ -346,7 +360,9 @@ _Explanation._—For the purpose of this sub-section, the expression “consent 
 
 (5) The Central Government may, if satisfied that a Data Fiduciary has ensured that its processing of personal data of children is done in a manner that is verifiably safe, notify for such processing by such Data Fiduciary the age above which that Data Fiduciary shall be exempt from the applicability of all or any of the obligations under sub-sections (1) and (3) in respect of processing by that Data Fiduciary as the notification may specify.
 
-10. (1) The Central Government may notify any Data Fiduciary or class of Data Fiduciaries as Significant Data Fiduciary, on the basis of an assessment of such relevant factors as it may determine, including— * *
+10. (1) The Central Government may notify any Data Fiduciary or class of Data Fiduciaries as Significant Data Fiduciary, on the basis of an assessment of such relevant factors as it may determine, including—
+
+* *
 
 (a) the volume and sensitivity of personal data processed;
 
@@ -366,11 +382,11 @@ _Explanation._—For the purpose of this sub-section, the expression “consent 
 
 (i) represent the Significant Data Fiduciary under the provisions of this Act;
 
-_(ii)_ be based in India;
+(ii) be based in India;
 
-_(iii)_ be an individual responsible to the Board of Directors or similar governing body of the Significant Data Fiduciary; and
+(iii) be an individual responsible to the Board of Directors or similar governing body of the Significant Data Fiduciary; and
 
-_(iv)_ be the point of contact for the grievance redressal mechanism under the provisions of this Act;
+(iv) be the point of contact for the grievance redressal mechanism under the provisions of this Act;
 
 (b) appoint an independent data auditor to carry out data audit, who shall evaluate the compliance of the Significant Data Fiduciary in accordance with the provisions of this Act; and
 
@@ -378,9 +394,9 @@ _(iv)_ be the point of contact for the grievance redressal mechanism under the p
 
 (i) periodic Data Protection Impact Assessment, which shall be a process comprising a description of the rights of Data Principals and the purpose of processing of their personal data, assessment and management of the risk to the rights of the Data Principals, and such other matters regarding such process as may be prescribed;
 
-_(ii)_ periodic audit; and
+(ii) periodic audit; and
 
-_(iii)_ such other measures, consistent with the provisions of this Act, as may be prescribed.
+(iii) such other measures, consistent with the provisions of this Act, as may be prescribed.
 
 ### CHAPTER III
 
@@ -396,7 +412,9 @@ _(iii)_ such other measures, consistent with the provisions of this Act, as may 
 
 (2) Nothing contained in clause (b) or clause (c) of sub-section (1) shall apply in respect of the sharing of any personal data by the said Data Fiduciary with any other Data Fiduciary authorised by law to obtain such personal data, where such sharing is pursuant
 
-Right to access information about personal data. * *
+Right to access information about personal data.
+
+* *
 
 Right to correction and erasure of personal data.
 
@@ -440,7 +458,9 @@ to a request made in writing by such other Data Fiduciary for the purpose of pre
 
 (d) to ensure not to register a false or frivolous grievance or complaint with a Data Fiduciary or the Board; and
 
-(e) to furnish only such information as is verifiably authentic, while exercising the right to correction or erasure under the provisions of this Act or the rules made thereunder. * *
+(e) to furnish only such information as is verifiably authentic, while exercising the right to correction or erasure under the provisions of this Act or the rules made thereunder.
+
+* *
 
 31 of 2016.
 
@@ -466,7 +486,7 @@ to a request made in writing by such other Data Fiduciary for the purpose of pre
 
 (f) the processing is for the purpose of ascertaining the financial information and assets and liabilities of any person who has defaulted in payment due on account of a loan or advance taken from a financial institution, subject to such processing being in accordance with the provisions regarding disclosure of information or data in any other law for the time being in force.
 
-_Explanation._—For the purposes of this clause, the expressions “default” and “financial institution” shall have the meanings respectively assigned to them in sub-sections _(12)_ and _(14)_ of section 3 of the Insolvency and Bankruptcy Code, 2016.
+Explanation.—For the purposes of this clause, the expressions “default” and “financial institution” shall have the meanings respectively assigned to them in sub-sections (12) and (14) of section 3 of the Insolvency and Bankruptcy Code, 2016.
 
 ### Illustration.
 
@@ -478,7 +498,9 @@ X, an individual, takes a loan from Y, a bank. X defaults in paying her monthly 
 
 Processing of personal data outside India.
 
-Exemptions. * *
+Exemptions.
+
+* *
 
 Establishment of Board.
 
@@ -490,7 +512,7 @@ Salary, allowances payable to and term of office.
 
 (3) The Central Government may, having regard to the volume and nature of personal data processed, notify certain Data Fiduciaries or class of Data Fiduciaries, including startups, as Data Fiduciaries to whom the provisions of section 5, sub-sections (3) and (7) of section 8 and sections 10 and 11 shall not apply.
 
-_Explanation._—For the purposes of this sub-section, the term “startup” means a private limited company or a partnership firm or a limited liability partnership incorporated in India, which is eligible to be and is recognised as such in accordance with the criteria and process notified by the department to which matters relating to startups are allocated in the Central Government.
+Explanation.—For the purposes of this sub-section, the term “startup” means a private limited company or a partnership firm or a limited liability partnership incorporated in India, which is eligible to be and is recognised as such in accordance with the criteria and process notified by the department to which matters relating to startups are allocated in the Central Government.
 
 (4) In respect of processing by the State or any instrumentality of the State, the provisions of sub-section (7) of section 8 and sub-section (3) of section 12 and, where such processing is for a purpose that does not include making of a decision that affects the Data Principal, sub-section (2) of section 12 shall not apply.
 
@@ -514,7 +536,9 @@ _Explanation._—For the purposes of this sub-section, the term “startup” me
 
 20. (1) The salary, allowances and other terms and conditions of service of the Chairperson and other Members shall be such as may be prescribed, and shall not be varied to their disadvantage after their appointment.
 
-(2) The Chairperson and other Members shall hold office for a term of two years and shall be eligible for re-appointment. * *
+(2) The Chairperson and other Members shall hold office for a term of two years and shall be eligible for re-appointment.
+
+* *
 
 21. (1) A person shall be disqualified for being appointed and continued as the Chairperson or a Member, if she—
 
@@ -562,7 +586,9 @@ Proceedings of Board.
 
 Officers and employees of Board.
 
-Members and officers to be public servants. * *
+Members and officers to be public servants.
+
+* *
 
 Powers of Chairperson.
 
@@ -600,7 +626,9 @@ Procedure to be followed by Board.
 
 28. (1) The Board shall function as an independent body and shall, as far as practicable, function as a digital office, with the receipt of complaints and the allocation, hearing and pronouncement of decisions in respect of the same being digital by design, and adopt such techno-legal measures as may be prescribed.
 
-(2) The Board may, on receipt of an intimation or complaint or reference or directions as referred to in sub-section (1) of section 27, take action in accordance with the provisions of this Act and the rules made thereunder. * *
+(2) The Board may, on receipt of an intimation or complaint or reference or directions as referred to in sub-section (1) of section 27, take action in accordance with the provisions of this Act and the rules made thereunder.
+
+* *
 
 5 of 1908.
 
@@ -626,11 +654,11 @@ Procedure to be followed by Board.
 
 (9) The Board may require the services of any police officer or any officer of the Central Government or a State Government to assist it for the purposes of this section and it shall be the duty of every such officer to comply with such requisition.
 
-_(10)_ During the course of the inquiry, if the Board considers it necessary, it may for reasons to be recorded in writing, issue interim orders after giving the person concerned an opportunity of being heard.
+(10) During the course of the inquiry, if the Board considers it necessary, it may for reasons to be recorded in writing, issue interim orders after giving the person concerned an opportunity of being heard.
 
-_(11)_ On completion of the inquiry and after giving the person concerned an opportunity of being heard, the Board may for reasons to be recorded in writing, either close the proceedings or proceed in accordance with section 33.
+(11) On completion of the inquiry and after giving the person concerned an opportunity of being heard, the Board may for reasons to be recorded in writing, either close the proceedings or proceed in accordance with section 33.
 
-_(12)_ At any stage after receipt of a complaint, if the Board is of the opinion that the complaint is false or frivolous, it may issue a warning or impose costs on the complainant.
+(12) At any stage after receipt of a complaint, if the Board is of the opinion that the complaint is false or frivolous, it may issue a warning or impose costs on the complainant.
 
 ### CHAPTER VII
 
@@ -644,7 +672,9 @@ _(12)_ At any stage after receipt of a complaint, if the Board is of the opinion
 
 (4) On receipt of an appeal under sub-section (1), the Appellate Tribunal may, after giving the parties to the appeal, an opportunity of being heard, pass such orders thereon as it thinks fit, confirming, modifying or setting aside the order appealed against.
 
-Appeal to Appellate Tribunal. * *
+Appeal to Appellate Tribunal.
+
+* *
 
 Orders passed by Appellate Tribunal to be executable as decree.
 
@@ -664,7 +694,7 @@ Penalties.
 
 (9) Where an appeal is filed against the orders of the Appellate Tribunal under this Act, the provisions of section 18 of the Telecom Regulatory Authority of India Act, 1997 shall apply.
 
-_(10)_ In respect of appeals filed under the provisions of this Act, the Appellate Tribunal shall, as far as practicable, function as a digital office, with the receipt of appeal, hearing and pronouncement of decisions in respect of the same being digital by design.
+(10) In respect of appeals filed under the provisions of this Act, the Appellate Tribunal shall, as far as practicable, function as a digital office, with the receipt of appeal, hearing and pronouncement of decisions in respect of the same being digital by design.
 
 30. (1) An order passed by the Appellate Tribunal under this Act shall be executable by it as a decree of civil court, and for this purpose, the Appellate Tribunal shall have all the powers of a civil court.
 
@@ -690,7 +720,9 @@ _(10)_ In respect of appeals filed under the provisions of this Act, the Appella
 
 24 of 1997.
 
-24 of 1997. * *
+24 of 1997.
+
+* *
 
 person an opportunity of being heard, impose such monetary penalty specified in the Schedule.
 
@@ -740,7 +772,9 @@ Protection of action taken in good faith.
 
 Power to call for information.
 
-Power of Central Government to issue directions. * *
+Power of Central Government to issue directions.
+
+* *
 
 Consistency with other laws.
 
@@ -780,13 +814,15 @@ Power to make rules.
 
 (k) the other matters comprising the process of Data Protection Impact Assessment under sub-clause (i) of clause (c) of sub-section (2) of section 10;
 
-(l) the other measures that the Significant Data Fiduciary shall undertake under sub-clause _(iii)_ of clause (c) of sub-section (2) of section 10;
+(l) the other measures that the Significant Data Fiduciary shall undertake under sub-clause (iii) of clause (c) of sub-section (2) of section 10;
 
 (m) the manner in which a Data Principal shall make a request to the Data Fiduciary to obtain information and any other information related to the personal data of such Data Principal and its processing, under sub-section (1) of section 11;
 
 (n) the manner in which a Data Principal shall make a request to the Data Fiduciary for erasure of her personal data under sub-section (3) of section 12;
 
-(o) the period within which the Data Fiduciary shall respond to any grievances under sub-section (2) of section 13; * *
+(o) the period within which the Data Fiduciary shall respond to any grievances under sub-section (2) of section 13;
+
+* *
 
 (p) the manner of nomination of any other individual by the Data Principal under sub-section (1) of section 14;
 
@@ -832,13 +868,15 @@ Power to amend Schedule.
 
 Power to remove difficulties.
 
-Amendments to certain Acts. * *
+Amendments to certain Acts.
+
+* *
 
 “(i) the Appellate Tribunal under the Information Technology Act, 2000;
 
-_(ii)_ the Appellate Tribunal under the Airports Economic Regulatory Authority of India Act, 2008; and
+(ii) the Appellate Tribunal under the Airports Economic Regulatory Authority of India Act, 2008; and
 
-_(iii)_ the Appellate Tribunal under the Digital Personal Data Protection Act, 2023.”.
+(iii) the Appellate Tribunal under the Digital Personal Data Protection Act, 2023.”.
 
 (2) The Information Technology Act, 2000 shall be amended in the following manner,21 of 2000. namely:—
 
@@ -846,7 +884,7 @@ _(iii)_ the Appellate Tribunal under the Digital Personal Data Protection Act, 2
 
 (b) in section 81, in the proviso, after the words and figures “the Patents Act, 1970”, the words and figures “or the Digital Personal Data Protection Act, 2023” 39 of 1970. shall be inserted; and
 
-(c) in section 87, in sub-section (2), clause _(ob)_ shall be omitted.
+(c) in section 87, in sub-section (2), clause (ob) shall be omitted.
 
 (3) In section 8 of the Right to Information Act, 2005, in sub-section (1), for clause (j), 22 of 2005. the following clause shall be substituted, namely:—
 
@@ -854,8 +892,10 @@ _(iii)_ the Appellate Tribunal under the Digital Personal Data Protection Act, 2
 
 21 of 2000.
 
-27 of 2008. * *
+27 of 2008.
+
+* *
 
 THE SCHEDULE
 
-[ _See_ section 33 (1)] Sl. No. Breach of provisions of this Act or rules made thereunder Penalty --- --- --- (1) (2) (3) 1. Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8. May extend to two hundred and fifty crore rupees. 2. Breach in observing the obligation to give the Board or affected Data Principal notice of a personal data breach under sub-section (6) of section 8. May extend to two hundred crore rupees. 3. Breach in observance of additional obligations in relation to children under section 9. May extend to two hundred crore rupees. 4. Breach in observance of additional obligations of Significant Data Fiduciary under section 10. May extend to one hundred and fifty crore rupees. 5. Breach in observance of the duties under section 15. May extend to ten thousand rupees. 6. Breach of any term of voluntary undertaking accepted by the Board under section 32. Up to the extent applicable for the breach in respect of which the proceedings under section 28 were instituted. 7. Breach of any other provision of this Act or the rules made thereunder. May extend to fifty crore rupees. DR. REETA VASISHTA, _Secretary to the Govt. of India._
+[ See section 33 (1)] Sl. No. Breach of provisions of this Act or rules made thereunder Penalty --- --- --- (1) (2) (3) 1. Breach in observing the obligation of Data Fiduciary to take reasonable security safeguards to prevent personal data breach under sub-section (5) of section 8. May extend to two hundred and fifty crore rupees. 2. Breach in observing the obligation to give the Board or affected Data Principal notice of a personal data breach under sub-section (6) of section 8. May extend to two hundred crore rupees. 3. Breach in observance of additional obligations in relation to children under section 9. May extend to two hundred crore rupees. 4. Breach in observance of additional obligations of Significant Data Fiduciary under section 10. May extend to one hundred and fifty crore rupees. 5. Breach in observance of the duties under section 15. May extend to ten thousand rupees. 6. Breach of any term of voluntary undertaking accepted by the Board under section 32. Up to the extent applicable for the breach in respect of which the proceedings under section 28 were instituted. 7. Breach of any other provision of this Act or the rules made thereunder. May extend to fifty crore rupees. DR. REETA VASISHTA, Secretary to the Govt. of India.

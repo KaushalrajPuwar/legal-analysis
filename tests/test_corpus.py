@@ -103,3 +103,24 @@ def test_tiktok_carries_its_blocking_provenance() -> None:
     assert metadata["blocking_order"]["date"] == "2020-06-29"
     assert "69A" in metadata["blocking_order"]["instrument"]
     assert Path(CORPUS / "sources" / "pib-1635206-59-apps-blocked.md").is_file()
+
+
+def test_corpus_sources_are_clean_and_extract_effective_dates() -> None:
+    expected_dates = {
+        "google-privacy": "October 16, 2026",
+        "zomato-privacy": "July 25, 2025",
+        "tiktok-privacy": "July 8, 2025",
+    }
+    for slug, expected_date in expected_dates.items():
+        document = load_document(slug, CORPUS)
+        assert "\u200b" not in document.text, slug
+        assert document.effective_date == expected_date, slug
+        assert all(document.text[b.start : b.end] == b.text for b in document.blocks)
+
+    google = load_document("google-privacy", CORPUS)
+    sections = {b.section for b in google.blocks}
+    assert "Privacy & Terms" not in sections
+    assert "Contents" not in sections
+
+    tiktok = load_document("tiktok-privacy", CORPUS)
+    assert any("TikTok Pte. Ltd." in b.text for b in tiktok.blocks)

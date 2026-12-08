@@ -1,15 +1,80 @@
-Skip to main content
-
-#
-
 ## Privacy & Terms
-Overview Privacy Policy Terms of Service Technologies FAQ Google Account Overview Privacy Policy Terms of Service Technologies FAQ
 
-#
+Overview
+
+Privacy Policy
+
+Terms of Service
+
+Technologies
+
+FAQ
+
+Google Account
+
+Overview
+
+Privacy Policy
+
+Terms of Service
+
+Technologies
+
+FAQ
 
 # Privacy & Terms
 
-_close_ Overview Privacy Policy Data transfer frameworks Key terms Partners Updates Terms of Service Technologies FAQ Privacy Policy Introduction Information Google collects Why Google collects data Your privacy controls Sharing your information Keeping your information secure Exporting & deleting your information Retaining your information Compliance & cooperation with regulators About this policy Related privacy practices Data transfer frameworks Key terms Partners Updates
+close
+
+Overview
+
+Privacy Policy
+
+Data transfer frameworks
+
+Key terms
+
+Partners
+
+Updates
+
+Terms of Service
+
+Technologies
+
+FAQ
+
+Privacy Policy
+
+Introduction
+
+Information Google collects
+
+Why Google collects data
+
+Your privacy controls
+
+Sharing your information
+
+Keeping your information secure
+
+Exporting & deleting your information
+
+Retaining your information
+
+Compliance & cooperation with regulators
+
+About this policy
+
+Related privacy practices
+
+Data transfer frameworks
+
+Key terms
+
+Partners
+
+Updates
 
 # Google Privacy Policy
 
@@ -23,7 +88,7 @@ Looking to change your privacy settings?
 
 Take the Privacy Checkup
 
-Effective October 16, 2026 \| Archived versions\| Download PDF
+Effective October 16, 2026 | Archived versions| Download PDF
 
 ## Contents
 
@@ -49,7 +114,13 @@ About this policy
 
 Related privacy practices
 
-We build a range of services that help millions of people daily to explore and interact with the world in new ways. Our services include: Google apps, sites, and devices, like Search, YouTube, and Google Home Platforms like the Chrome browser and Android operating system Products that are integrated into third-party apps and sites, like ads, analytics, and embedded Google Maps
+We build a range of services that help millions of people daily to explore and interact with the world in new ways. Our services include:
+
+Google apps, sites, and devices, like Search, YouTube, and Google Home
+
+Platforms like the Chrome browser and Android operating system
+
+Products that are integrated into third-party apps and sites, like ads, analytics, and embedded Google Maps
 
 You can use our services in a variety of ways to manage your privacy. For example, you can sign up for a Google Account if you want to create and manage content like emails and photos, or see more relevant search results. And you can use many Google services when you’re signed out or without creating an account at all, like searching on Google or watching YouTube videos. You can also choose to browse the web in a private mode, like Chrome Incognito mode, which helps keep your browsing private from other people who use your device. And across our services, you can adjust your privacy settings (like history and personalization controls) to make choices about whether we save some types of data to your Google account and how we use it.
 
@@ -83,7 +154,23 @@ We collect this information when a Google service on your device contacts our se
 
 ### Your activity
 
-We collect information about your activity in our services, which we use to do things like recommend a YouTube video you might like. The activity information we collect may include: Terms you search for Videos you watch Views and interactions with content and ads Media (like images, files, audio and video) from your interactions Purchase activity People with whom you communicate or share content Activity on third-party sites and apps that use our services Chrome browsing history you’ve synced with your Google Account
+We collect information about your activity in our services, which we use to do things like recommend a YouTube video you might like. The activity information we collect may include:
+
+Terms you search for
+
+Videos you watch
+
+Views and interactions with content and ads
+
+Media (like images, files, audio and video) from your interactions
+
+Purchase activity
+
+People with whom you communicate or share content
+
+Activity on third-party sites and apps that use our services
+
+Chrome browsing history you’ve synced with your Google Account
 
 If you use our services to make and receive calls or send and receive messages, we may collect call and message log information like your phone number, calling-party number, receiving-party number, forwarding numbers, sender and recipient email address, time and date of calls and messages, duration of calls, routing information, and types and volumes of calls and messages.
 
@@ -95,9 +182,19 @@ Go to Google Account
 
 We collect location information when you use our services, which helps us offer features like driving directions, search results for things near you, and ads based on your location.
 
-Depending on the products you’re using and settings you choose, Google may use different types of location information to help make some services and products you use more helpful. These include: GPS and other sensor data from your device IP address Activity on Google services, such as from your searches or places you label like home or work Information about things near your device, such as Wi-Fi access points, cell towers, and Bluetooth-enabled devices
+Depending on the products you’re using and settings you choose, Google may use different types of location information to help make some services and products you use more helpful. These include:
 
-The types of location data we collect and how long we store it depend in part on your device and account settings. For example, you can turn your Android device’s location on or off using the device’s settings app. You can also turn on Timeline if you want to create a private map of where you go with your signed-in devices. Depending on your settings, your searches and other activity from Google services, which may also include location information, are saved as history to your Google Account. For example, activity from services like Search, Maps, and Shopping is saved to Search Services History, and your activity on some other Google sites and apps is saved to Web & App Activity. Learn more about how we use location information. * *
+GPS and other sensor data from your device
+
+IP address
+
+Activity on Google services, such as from your searches or places you label like home or work
+
+Information about things near your device, such as Wi-Fi access points, cell towers, and Bluetooth-enabled devices
+
+The types of location data we collect and how long we store it depend in part on your device and account settings. For example, you can turn your Android device’s location on or off using the device’s settings app. You can also turn on Timeline if you want to create a private map of where you go with your signed-in devices. Depending on your settings, your searches and other activity from Google services, which may also include location information, are saved as history to your Google Account. For example, activity from services like Search, Maps, and Shopping is saved to Search Services History, and your activity on some other Google sites and apps is saved to Web & App Activity. Learn more about how we use location information.
+
+* *
 
 In some circumstances, Google also collects information about you from publicly accessible sources. For example, if your name appears in your local newspaper, Google’s Search engine may index that article and display it to other people if they search for your name. We may also collect information about you from trusted partners, such as directory services who provide us with business information to be displayed on Google’s services, marketing partners who provide us with information about potential customers of our business services, and security partners who provide us with information to protect against abuse. We also receive information from partners to provide advertising and research services on their behalf.
 
@@ -125,7 +222,13 @@ We use the information we collect in existing services to help us develop new on
 
 We use the information we collect to tailor our services for you, including providing customized and personalized experiences and recommendations, including things like content, and search results. For example, Security Checkup provides security tips adapted to how you use Google products. And, depending on your available settings, Google Play could use information like apps you’ve already installed and videos you’ve watched on YouTube to suggest new apps you might like. You may choose to allow certain Google services, including services like Search or Gemini Apps, to access data from other Google services you use, such as Google Photos and Workspace apps like Gmail and Drive, in order to provide you with a more personalized experience, subject to the policies and settings of the accessing service. For example, Search may process some of the data that you allow Search to access to personalize content, including ads.
 
-Depending on your settings, we may also show you personalized ads based on your interests, activity, or personalized content from Google services. For example, if you search for “mountain bikes,” in Search you may see ads for sports equipment on YouTube. You can control what information we use to show you ads by visiting your ad settings in My Ad Center. We don’t show you personalized ads based on sensitive categories, such as race, religion, sexual orientation, or health. We don’t show you personalized ads based on your content from Drive, Gmail, or Google Photos, unless you choose to make data from these services available to other Google services that support personalized ads. We don’t share information that personally identifies you with advertisers, such as your name or email, unless you ask us to. For example, if you see an ad for a nearby flower shop and select the “tap to call” button, we’ll connect your call and may share your phone number with the flower shop.
+Depending on your settings, we may also show you personalized ads based on your interests, activity, or personalized content from Google services. For example, if you search for “mountain bikes,” in Search you may see ads for sports equipment on YouTube. You can control what information we use to show you ads by visiting your ad settings in My Ad Center.
+
+We don’t show you personalized ads based on sensitive categories, such as race, religion, sexual orientation, or health.
+
+We don’t show you personalized ads based on your content from Drive, Gmail, or Google Photos, unless you choose to make data from these services available to other Google services that support personalized ads.
+
+We don’t share information that personally identifies you with advertisers, such as your name or email, unless you ask us to. For example, if you see an ad for a nearby flower shop and select the “tap to call” button, we’ll connect your call and may share your phone number with the flower shop.
 
 Go to My Ad Center
 
@@ -139,7 +242,9 @@ We use information we collect, like your email address, to interact with you dir
 
 ### Protect Google, our users, and the public
 
-We use information to help improve the safety and reliability of our services. This includes detecting, preventing, and responding to fraud, abuse, security risks, and technical issues that could harm Google, our users, or the public. * *
+We use information to help improve the safety and reliability of our services. This includes detecting, preventing, and responding to fraud, abuse, security risks, and technical issues that could harm Google, our users, or the public.
+
+* *
 
 We use different technologies to process your information for these purposes. We use automated systems that analyze your content to provide you with things like tailored search results, personalized ads, or other features tailored to how you use our services. And we analyze your content to help us detect abuse such as spam, malware, and illegal content. We also use algorithms to recognize patterns in data. For example, Google Translate helps people communicate across languages by detecting common language patterns in phrases you ask it to translate.
 
@@ -215,7 +320,13 @@ Manage your contact information, such as your name, email, and phone number.
 
 Go to Personal Info
 
-When you’re signed out, you can manage information associated with your browser or device, including: Signed-out search customization: Choose whether your search activity is used to offer you more relevant results and recommendations. YouTube settings: Pause and delete your YouTube Search History and your YouTube Watch History. Ad Settings: Manage your preferences about the ads shown to you on Google and on sites and apps that partner with Google to show ads.
+When you’re signed out, you can manage information associated with your browser or device, including:
+
+Signed-out search customization: Choose whether your search activity is used to offer you more relevant results and recommendations.
+
+YouTube settings: Pause and delete your YouTube Search History and your YouTube Watch History.
+
+Ad Settings: Manage your preferences about the ads shown to you on Google and on sites and apps that partner with Google to show ads.
 
 ## Exporting, removing & deleting your information
 
@@ -223,15 +334,29 @@ You can export a copy of content in your Google Account if you want to back it u
 
 Export your data
 
-To delete your information, you can: Delete your content from specific Google services Search for and then delete specific items from your account using My Activity Delete specific Google products, including your information associated with those products Delete your entire Google Account
+To delete your information, you can:
+
+Delete your content from specific Google services
+
+Search for and then delete specific items from your account using My Activity
+
+Delete specific Google products, including your information associated with those products
+
+Delete your entire Google Account
 
 Delete your information
 
 Inactive Account Manager allows you to give someone else access to parts of your Google Account in case you’re unexpectedly unable to use your account.
 
-And finally, you can also request to remove content from specific Google services based on applicable law and our policies. * *
+And finally, you can also request to remove content from specific Google services based on applicable law and our policies.
 
-There are other ways to control the information Google collects whether or not you’re signed in to a Google Account, including: Browser settings: For example, you can configure your browser to indicate when Google has set a cookie in your browser. You can also configure your browser to block all cookies from a specific domain or all domains. But remember that our services rely on cookies to function properly, for things like remembering your language preferences. Device-level settings: Your device may have controls that determine what information we collect. For example, you can modify location settings on your Android device.
+* *
+
+There are other ways to control the information Google collects whether or not you’re signed in to a Google Account, including:
+
+Browser settings: For example, you can configure your browser to indicate when Google has set a cookie in your browser. You can also configure your browser to block all cookies from a specific domain or all domains. But remember that our services rely on cookies to function properly, for things like remembering your language preferences.
+
+Device-level settings: Your device may have controls that determine what information we collect. For example, you can modify location settings on your Android device.
 
 # Sharing your information
 
@@ -251,7 +376,19 @@ We’ll share personal information outside of Google when we have your consent. 
 
 ### With domain administrators
 
-If you’re a student or work for an organization that uses Google services, your domain administrator and resellers who manage your account will have access to your Google Account. They may be able to: Access and retain information stored in your account, like your email View statistics regarding your account, like how many apps you install Change your account password Suspend or terminate your account access Receive your account information in order to satisfy applicable law, regulation, legal process, or enforceable governmental request Restrict your ability to delete or edit your information or your privacy settings
+If you’re a student or work for an organization that uses Google services, your domain administrator and resellers who manage your account will have access to your Google Account. They may be able to:
+
+Access and retain information stored in your account, like your email
+
+View statistics regarding your account, like how many apps you install
+
+Change your account password
+
+Suspend or terminate your account access
+
+Receive your account information in order to satisfy applicable law, regulation, legal process, or enforceable governmental request
+
+Restrict your ability to delete or edit your information or your privacy settings
 
 ### For external processing
 
@@ -259,7 +396,15 @@ We provide personal information to our affiliates and other trusted businesses o
 
 ### For legal reasons
 
-We will share personal information outside of Google if we have a good-faith belief that disclosure of the information is reasonably necessary to: Respond to any applicable law, regulation, legal process, or enforceable governmental request. We share information about the number and type of requests we receive from governments in our Transparency Report. Enforce applicable Terms of Service, including investigation of potential violations. Detect, prevent, or otherwise address fraud, security, or technical issues. Protect against harm to the rights, property or safety of Google, our users, or the public.
+We will share personal information outside of Google if we have a good-faith belief that disclosure of the information is reasonably necessary to:
+
+Respond to any applicable law, regulation, legal process, or enforceable governmental request. We share information about the number and type of requests we receive from governments in our Transparency Report.
+
+Enforce applicable Terms of Service, including investigation of potential violations.
+
+Detect, prevent, or otherwise address fraud, security, or technical issues.
+
+Protect against harm to the rights, property or safety of Google, our users, or the public.
 
 We may share non-personally identifiable information publicly and with our partners — like publishers, advertisers, developers, or rights holders. For example, we share information publicly to show trends about the general use of our services. We also allow specific partners to collect information from your browser or device for advertising and measurement purposes using their own cookies or similar technologies.
 
@@ -271,7 +416,15 @@ If Google is involved in a merger, acquisition, or sale of assets, we’ll conti
 
 All Google products are built with strong security features that continuously protect your information. The insights we gain from maintaining our services help us detect and automatically block security threats from ever reaching you. And if we do detect something risky that we think you should know about, we’ll notify you and help guide you through steps to stay better protected.
 
-We work hard to protect you and Google from unauthorized access, alteration, disclosure, or destruction of information we hold, including: We use encryption to keep your data private while in transit We offer a range of security features, like Safe Browsing, Security Checkup, and 2 Step Verification to help you protect your account We review our information collection, storage, and processing practices, including physical security measures, to prevent unauthorized access to our systems We restrict access to personal information to Google employees, contractors, and agents who need that information in order to process it. Anyone with this access is subject to strict contractual confidentiality obligations and may be disciplined or terminated if they fail to meet these obligations.
+We work hard to protect you and Google from unauthorized access, alteration, disclosure, or destruction of information we hold, including:
+
+We use encryption to keep your data private while in transit
+
+We offer a range of security features, like Safe Browsing, Security Checkup, and 2 Step Verification to help you protect your account
+
+We review our information collection, storage, and processing practices, including physical security measures, to prevent unauthorized access to our systems
+
+We restrict access to personal information to Google employees, contractors, and agents who need that information in order to process it. Anyone with this access is subject to strict contractual confidentiality obligations and may be disciplined or terminated if they fail to meet these obligations.
 
 # Exporting & deleting your information
 
@@ -281,13 +434,29 @@ You can export a copy of content in your Google Account if you want to back it u
 
 Export your data
 
-To delete your information, you can: Delete your content from specific Google services Search for and then delete specific items from your account using My Activity Delete specific Google products, including your information associated with those products Delete your entire Google Account
+To delete your information, you can:
+
+Delete your content from specific Google services
+
+Search for and then delete specific items from your account using My Activity
+
+Delete specific Google products, including your information associated with those products
+
+Delete your entire Google Account
 
 Delete your information
 
 # Retaining your information
 
-We retain the data we collect for different periods of time depending on what it is, how we use it, and how you configure your settings: Some data you can delete whenever you like, such as your personal info or the content you create or upload, like photos and documents. You can also delete activity information saved in your account, or choose to have it deleted automatically after a set period of time. We’ll keep this data in your Google Account until you remove it or choose to have it removed. Other data is deleted or anonymized automatically after a set period of time, such as advertising data in server logs. We keep some data until you delete your Google Account, such as information about how often you use our services. And some data we retain for longer periods of time when necessary for legitimate business or legal purposes, such as security, fraud and abuse prevention, or financial record-keeping.
+We retain the data we collect for different periods of time depending on what it is, how we use it, and how you configure your settings:
+
+Some data you can delete whenever you like, such as your personal info or the content you create or upload, like photos and documents. You can also delete activity information saved in your account, or choose to have it deleted automatically after a set period of time. We’ll keep this data in your Google Account until you remove it or choose to have it removed.
+
+Other data is deleted or anonymized automatically after a set period of time, such as advertising data in server logs.
+
+We keep some data until you delete your Google Account, such as information about how often you use our services.
+
+And some data we retain for longer periods of time when necessary for legitimate business or legal purposes, such as security, fraud and abuse prevention, or financial record-keeping.
 
 When you delete data, we follow a deletion process to make sure that your data is safely and completely removed from our servers or retained only in anonymized form. We try to ensure that our services protect information from accidental or malicious deletion. Because of this, there may be delays between when you delete something and when copies are deleted from our active and backup systems.
 
@@ -309,7 +478,11 @@ When we receive formal written complaints, we respond by contacting the person w
 
 This Privacy Policy applies to all of the services offered by Google LLC and its affiliates, including YouTube, Android, and services offered on third-party sites, such as advertising services. This Privacy Policy doesn’t apply to services that have separate privacy policies that do not incorporate this Privacy Policy.
 
-This Privacy Policy doesn’t apply to: The information practices of other companies and organizations that advertise our services Services offered by other companies or individuals, including products or sites they offer that may include Google services to which the policy applies, or products or sites displayed to you in search results, or linked from our services
+This Privacy Policy doesn’t apply to:
+
+The information practices of other companies and organizations that advertise our services
+
+Services offered by other companies or individuals, including products or sites they offer that may include Google services to which the policy applies, or products or sites displayed to you in search results, or linked from our services
 
 ## Changes to this policy
 
@@ -319,13 +492,51 @@ We change this Privacy Policy from time to time. We will not reduce your rights 
 
 ## Specific Google services
 
-The following privacy notices provide additional information about some Google services: Payments Fiber Gemini Apps Google Fi Google Workspace for Education Read Along YouTube Kids Google Accounts Managed with Family Link, for Children under 13 (or applicable age in your country) Family Link privacy guide for children & teens Voice and Audio Collection from Children’s Features on the Google Assistant
+The following privacy notices provide additional information about some Google services:
+
+Payments
+
+Fiber
+
+Gemini Apps
+
+Google Fi
+
+Google Workspace for Education
+
+Read Along
+
+YouTube Kids
+
+Google Accounts Managed with Family Link, for Children under 13 (or applicable age in your country)
+
+Family Link privacy guide for children & teens
+
+Voice and Audio Collection from Children’s Features on the Google Assistant
 
 If you’re a member of an organization that uses Google Workspace or Google Cloud Platform, learn how these services collect and use your personal information in the Google Cloud Privacy Notice.
 
 ## Other useful resources
 
-The following links highlight useful resources for you to learn more about our practices and privacy settings. Your Google Account is home to many of the settings you can use to manage your account Privacy Checkup guides you through key privacy settings for your Google Account Google’s safety center helps you learn more about our built-in security, privacy controls, and tools to help set digital ground rules for your family online Google’s Teen Privacy Guide provides answers to some of the top questions we get asked about privacy Privacy & Terms provides more context regarding this Privacy Policy and our Terms of Service Technologiesincludes more information about: How Google uses cookies Technologies used for Advertising How Google uses information from sites or apps that use our services
+The following links highlight useful resources for you to learn more about our practices and privacy settings.
+
+Your Google Account is home to many of the settings you can use to manage your account
+
+Privacy Checkup guides you through key privacy settings for your Google Account
+
+Google’s safety center helps you learn more about our built-in security, privacy controls, and tools to help set digital ground rules for your family online
+
+Google’s Teen Privacy Guide provides answers to some of the top questions we get asked about privacy
+
+Privacy & Terms provides more context regarding this Privacy Policy and our Terms of Service
+
+Technologiesincludes more information about:
+
+How Google uses cookies
+
+Technologies used for Advertising
+
+How Google uses information from sites or apps that use our services
 
 ## Key terms
 
@@ -387,7 +598,17 @@ Like most websites, our servers automatically record the page requests made when
 
 A typical log entry for a search for “cars” looks like this:
 
-123.45.67.89 - 25/Mar/2003 10:15:32 - http://www.google.com/search?q=cars - Chrome 112; OS X 10.15.7 - 740674ce2123e969 123.45.67.89 is the Internet Protocol address assigned to the user by the user’s ISP. Depending on the user’s service, a different address may be assigned to the user by their service provider each time they connect to the Internet. 25/Mar/2003 10:15:32 is the date and time of the query. http://www.google.com/search?q=cars is the requested URL, including the search query. Chrome 112; OS X 10.15.7 is the browser and operating system being used. 740674ce2123a969 is the unique cookie ID assigned to this particular computer the first time it visited Google. (Cookies can be deleted by users. If the user has deleted the cookie from the computer since the last time they’ve visited Google, then it will be the unique cookie ID assigned to their device the next time they visit Google from that particular device).
+123.45.67.89 - 25/Mar/2003 10:15:32 - http://www.google.com/search?q=cars - Chrome 112; OS X 10.15.7 - 740674ce2123e969
+
+123.45.67.89 is the Internet Protocol address assigned to the user by the user’s ISP. Depending on the user’s service, a different address may be assigned to the user by their service provider each time they connect to the Internet.
+
+25/Mar/2003 10:15:32 is the date and time of the query.
+
+http://www.google.com/search?q=cars is the requested URL, including the search query.
+
+Chrome 112; OS X 10.15.7 is the browser and operating system being used.
+
+740674ce2123a969 is the unique cookie ID assigned to this particular computer the first time it visited Google. (Cookies can be deleted by users. If the user has deleted the cookie from the computer since the last time they’ve visited Google, then it will be the unique cookie ID assigned to their device the next time they visit Google from that particular device).
 
 ### Unique identifiers
 
@@ -429,7 +650,17 @@ Android devices with Google apps include devices sold by Google or one of our pa
 
 ### deliver our services
 
-Examples of how we use your information to deliver our services include: We use the IP address assigned to your device to send you the data you requested, such as loading a YouTube video We use unique identifiers stored in cookies on your device to help us authenticate you as the person who should have access to your Google Account Photos and videos you upload to Google Photos are used to help you create albums, collages, and other creations that you can share. A flight confirmation email you receive may be used to create a “check-in” button that appears in your Gmail When you purchase services or physical goods from us, you may provide us information like your shipping address or delivery instructions. We use this information for things like processing, fulfilling, and delivering your order, and to provide support in connection with the product or service you purchase.
+Examples of how we use your information to deliver our services include:
+
+We use the IP address assigned to your device to send you the data you requested, such as loading a YouTube video
+
+We use unique identifiers stored in cookies on your device to help us authenticate you as the person who should have access to your Google Account
+
+Photos and videos you upload to Google Photos are used to help you create albums, collages, and other creations that you can share.
+
+A flight confirmation email you receive may be used to create a “check-in” button that appears in your Gmail
+
+When you purchase services or physical goods from us, you may provide us information like your shipping address or delivery instructions. We use this information for things like processing, fulfilling, and delivering your order, and to provide support in connection with the product or service you purchase.
 
 ### detect abuse
 
@@ -517,7 +748,11 @@ For example, we use a cookie called ‘lbcs’ that makes it possible for you to
 
 ### safety and reliability
 
-Some examples of how we use your information to help keep our services safe and reliable include: Collecting and analyzing IP addresses and cookie data to protect against automated abuse. This abuse takes many forms, such as sending spam to Gmail users, stealing money from advertisers by fraudulently clicking on ads, or censoring content by launching a Distributed Denial of Service (DDoS) attack. The “last account activity” feature in Gmail can help you find out if and when someone accessed your email without your knowledge. This feature shows you information about recent activity in Gmail, such as the IP addresses that accessed your mail, the associated location, and the date and time of access. Learn more
+Some examples of how we use your information to help keep our services safe and reliable include:
+
+Collecting and analyzing IP addresses and cookie data to protect against automated abuse. This abuse takes many forms, such as sending spam to Gmail users, stealing money from advertisers by fraudulently clicking on ads, or censoring content by launching a Distributed Denial of Service (DDoS) attack.
+
+The “last account activity” feature in Gmail can help you find out if and when someone accessed your email without your knowledge. This feature shows you information about recent activity in Gmail, such as the IP addresses that accessed your mail, the associated location, and the date and time of access. Learn more
 
 ### search results
 
@@ -537,7 +772,19 @@ For example, we operate data centers located around the world to help keep our p
 
 ### services to make and receive calls or send and receive messages
 
-Examples of these services include: Google Voice, for making and receiving calls, sending text messages, and managing voicemail Google Meet, for making and receiving video calls Gmail, for sending and receiving emails Google Chat, for sending and receiving messages Google Duo, for making and receiving video calls and sending and receiving messages Google Fi, for a phone plan
+Examples of these services include:
+
+Google Voice, for making and receiving calls, sending text messages, and managing voicemail
+
+Google Meet, for making and receiving video calls
+
+Gmail, for sending and receiving emails
+
+Google Chat, for sending and receiving messages
+
+Google Duo, for making and receiving video calls and sending and receiving messages
+
+Google Fi, for a phone plan
 
 ### show trends
 
@@ -573,7 +820,17 @@ For example, we process your information to report use statistics to rights hold
 
 ### use the information we collect across our services
 
-Depending on your available settings, some examples of how we use the information we collect across our services include: When you’re signed in to your Google Account and search on Google, you can see search results from the public web, along with relevant information from the content you have in other Google products, like Gmail or Google Calendar. This can include things like the status of your upcoming flights, restaurant, and hotel reservations, or your photos. If you have communicated with someone via Gmail and want to add them to a Google Doc or an event in Google Calendar, Google makes it easy to do so by autocompleting their email address when you start to type in their name. This feature makes it easier to share things with people you know. Learn more The Google app can use data that you have stored in other Google products to show you personalized content, depending on your settings. For example, if you have searches stored in your Search Services History and have turned on your Personalized Recommendations in Search services setting, the Google app can show you news articles and other information about your interests, like sports scores, based on your activity. If you connect your Google Account to your Google Home, you can manage your information and get things done through the Google Assistant. For example, you can add events to your Google Calendar or get your schedule for the day, ask for status updates on your upcoming flight, or send information like driving directions to your phone. Learn more If you’re a user in the EU, the decisions you make on linking services will affect how certain Google services can use the data across our services.
+Depending on your available settings, some examples of how we use the information we collect across our services include:
+
+When you’re signed in to your Google Account and search on Google, you can see search results from the public web, along with relevant information from the content you have in other Google products, like Gmail or Google Calendar. This can include things like the status of your upcoming flights, restaurant, and hotel reservations, or your photos.
+
+If you have communicated with someone via Gmail and want to add them to a Google Doc or an event in Google Calendar, Google makes it easy to do so by autocompleting their email address when you start to type in their name. This feature makes it easier to share things with people you know. Learn more
+
+The Google app can use data that you have stored in other Google products to show you personalized content, depending on your settings. For example, if you have searches stored in your Search Services History and have turned on your Personalized Recommendations in Search services setting, the Google app can show you news articles and other information about your interests, like sports scores, based on your activity.
+
+If you connect your Google Account to your Google Home, you can manage your information and get things done through the Google Assistant. For example, you can add events to your Google Calendar or get your schedule for the day, ask for status updates on your upcoming flight, or send information like driving directions to your phone. Learn more
+
+If you’re a user in the EU, the decisions you make on linking services will affect how certain Google services can use the data across our services.
 
 ### Views and interactions with content and ads
 
@@ -585,13 +842,157 @@ This activity might come from your use of Google services, like from syncing you
 
 Learn more about how Google uses data when you use our partners' sites or apps.
 
-_close_
+close
 
-_close_
+close
 
-Opens in a new tab(opens a footnote) Google About Google Privacy Terms Transparency Center
+Opens in a new tab(opens a footnote)
 
-English Afrikaans Bahasa Indonesia Bahasa Melayu Català Čeština Dansk Deutsch Eesti English English (India) English (United Kingdom) Español Español (Latinoamérica) Euskara Filipino Français Français (Canada) Gaeilge Galego Hrvatski Isizulu Íslenska Italiano Kiswahili Latviešu Lietuvių Magyar Malti Nederlands Norsk Polski Português (Brasil) Português (Portugal) Română Slovenčina Slovenščina Srpski Suomi Svenska Tiếng Việt Türkçe অসমীয়া Ελληνικά Български ଓଡିଆ Русский Српски Українська ‫עברית‬ ‫اردو‬ ‫العربية‬ ‫فارسی‬ አማርኛ मराठी हिन्दी বাংলা ગુજરાતી தமிழ் తెలుగు ಕನ್ನಡ മലയാളം ไทย 한국어 中文 (香港) 中文（简体中文） 中文（繁體中文） 日本語
+Google
+
+About Google
+
+Privacy
+
+Terms
+
+Transparency Center
+
+English
+
+Afrikaans
+
+Bahasa Indonesia
+
+Bahasa Melayu
+
+Català
+
+Čeština
+
+Dansk
+
+Deutsch
+
+Eesti
+
+English
+
+English (India)
+
+English (United Kingdom)
+
+Español
+
+Español (Latinoamérica)
+
+Euskara
+
+Filipino
+
+Français
+
+Français (Canada)
+
+Gaeilge
+
+Galego
+
+Hrvatski
+
+Isizulu
+
+Íslenska
+
+Italiano
+
+Kiswahili
+
+Latviešu
+
+Lietuvių
+
+Magyar
+
+Malti
+
+Nederlands
+
+Norsk
+
+Polski
+
+Português (Brasil)
+
+Português (Portugal)
+
+Română
+
+Slovenčina
+
+Slovenščina
+
+Srpski
+
+Suomi
+
+Svenska
+
+Tiếng Việt
+
+Türkçe
+
+অসমীয়া
+
+Ελληνικά
+
+Български
+
+ଓଡିଆ
+
+Русский
+
+Српски
+
+Українська
+
+‫עברית‬
+
+‫اردو‬
+
+‫العربية‬
+
+‫فارسی‬
+
+አማርኛ
+
+मराठी
+
+हिन्दी
+
+বাংলা
+
+ગુજરાતી
+
+தமிழ்
+
+తెలుగు
+
+ಕನ್ನಡ
+
+മലയാളം
+
+ไทย
+
+한국어
+
+中文 (香港)
+
+中文（简体中文）
+
+中文（繁體中文）
+
+日本語
 
 Privacy & Terms
 
