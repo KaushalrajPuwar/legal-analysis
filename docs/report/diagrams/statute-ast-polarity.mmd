@@ -1,0 +1,15 @@
+flowchart LR
+    PDF["Official Gazette PDF\n21 pages, 3 column bands"] --> GEO["Line-Geometry Extractor\nBody x in [114, 482]\nMargins -> 44 official titles"]
+    GEO --> AST["Recursive Parliamentary AST\n366 verified nodes\nChapters I to IX + Schedule"]
+
+    AST --> ENR1["Inherited resolved_text\nAncestral stems + tails"]
+    AST --> ENR2["28 Section 2 Definitions\nLinked per leaf"]
+    AST --> ENR3["196 Cross-References\n+ 25 Sec. 40(2) back-links"]
+    AST --> ENR4["Page 21 Schedule Caps\nINR 250 Cr down to 10,000"]
+
+    AST --> POL["62 Mappable Leaves\n(Chapters II to IV)"]
+
+    POL --> B1["Mandatory Fiduciary\n30 leaves (Ch. II, III)"]
+    POL --> B2["Conditional SDF\n3 leaves (Sec. 10)"]
+    POL --> B3["Permissive & Exemptions\n24 leaves (Sec. 7, 16, 17)"]
+    POL --> B4["Data Principal Duties\n5 leaves (Sec. 15)"]

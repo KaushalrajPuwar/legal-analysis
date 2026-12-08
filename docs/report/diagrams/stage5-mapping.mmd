@@ -1,0 +1,26 @@
+flowchart LR
+    C["Stage 3 Clauses\n+ Scope Tags"] --> G{"Scope Gate\nSkip STATUTE /\nout-of-scope"}
+    G -->|"Skipped"| SK["skipped_out_of_scope"]
+    G -->|"Applicable"| P5A
+
+    subgraph ClausePass["Per-Clause (Shared KV PrefixCache)"]
+        direction TB
+        P5A["Pass 5A: Section Router\n1 packed noul call (14 sections)\nthreshold >= 0.40, top 4"]
+        P5B["Pass 5B: Leaf Pinning\nSame clause state (PrefixCache hit)\nLeaves in triggered sections\nthreshold >= 0.40, top 6"]
+        P5A --> P5B
+    end
+
+    P5B --> GRP["Group by Leaf\n(max 8 clauses/leaf)"]
+
+    GRP -->|"0 pins"| NF["not_found_in_document\n(0 Kev calls)"]
+    GRP -->|"1 to 8 pins"| P5C
+
+    subgraph LeafPass["Pass 5C: Leaf-Centric Joint Call"]
+        direction TB
+        P5C["State: resolved_text + Explanation\n+ Sec. 2 defs + Cross-refs\n+ All candidate clauses"]
+        VER["verify_i (noul >= 0.45)\n+ 4-way choice posture\n(abstain if p < 0.35)"]
+        P5C --> VER
+    end
+
+    VER -->|"0 survive"| NF
+    VER -->|"Verified"| OUT["ClauseStatuteLink +\nStatuteLeafAssessment"]

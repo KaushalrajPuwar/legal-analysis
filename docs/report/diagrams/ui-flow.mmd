@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor User
+    participant UI as React 19 Workbench (:5173)
+    participant API as FastAPI + Jobs (:8000)
+    participant Kev as Kev 0.8B MLX (:8009)
+    participant DB as SQLite WAL (24h TTL)
+
+    User->>UI: Submit Corpus / URL / PDF / Text
+    UI->>API: POST /v1/jobs/{source}
+    API-->>UI: 202 Accepted (job_id)
+
+    loop Every 600 ms
+        UI->>API: GET /v1/jobs/{job_id}
+        API-->>UI: Stage 1..6 label, detail, progress %
+    end
+
+    API->>Kev: Stage 3 (Pass 3A/3B) + Stage 5 (Pass 5A/5B/5C)
+    Kev-->>API: Calibrated noul & choice probabilities
+    API->>DB: Verify spans & links, save AnalysisReport
+    API-->>UI: status=completed, analysis_id
+
+    UI->>API: GET /v1/analyses/{id} + GET /v1/statutes/dpdp-act-2023
+    API-->>UI: Hydrated ReportRollup + Full 366-node StatuteTree
+    User->>UI: Explore Split-Pane Tree, Sec. 2 Drawers, Review Queue, Clauses, Export MD

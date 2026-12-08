@@ -1,0 +1,16 @@
+flowchart LR
+    UI["React 19 + Vite UI\n4 Views, Split-Pane"] --> API["FastAPI & Async Jobs\nmain.py, jobs.py"]
+    CLI["CLI Runner\ncli.py"] --> SVC["Orchestrator &\nIntegrity Gates"]
+    API --> SVC
+
+    SVC --> S1["Stage 1: Ingest\nURL, PDF, Text, Corpus"]
+    S1 --> S2["Stage 2: Structure\nSectionNode, Kind"]
+    S2 --> S3["Stage 3: Clauses\nKev 3A Merge, 3B Scope"]
+    S3 --> S5["Stage 5: Mapping\nKev 5A, 5B, 5C"]
+    S5 --> S6["Stage 6: Roll-Up\nPolarity, Schedule, MD"]
+
+    KEV["Kev 0.8B MLX\nPrefixCache"] -.-> S3
+    KEV -.-> S5
+    S4["Stage 4 (Offline)\nGazette AST: 366 nodes,\n62 leaves, Schedule"] --> S5
+    S4 --> S6
+    S6 --> DB[("SQLite WAL\n24h TTL")]

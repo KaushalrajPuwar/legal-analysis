@@ -1,0 +1,299 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[hidelinks,colorlinks=true,linkcolor=accentteal,urlcolor=accentteal,citecolor=accentteal]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+
+\newcommand{\code}[1]{{\ttfamily\small\nolinkurl{#1}}}
+
+\definecolor{accentteal}{HTML}{06525C}
+\definecolor{inkdark}{HTML}{111819}
+\definecolor{inkmuted}{HTML}{4B5E63}
+\definecolor{panelbg}{HTML}{F4F7F6}
+\definecolor{ruleline}{HTML}{CBD6D3}
+
+\color{inkdark}
+
+\titleformat{\section}
+  {\large\bfseries\color{accentteal}}
+  {\thesection.}{0.55em}{}
+  [\vspace{2pt}\color{ruleline}\titlerule]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{inkdark}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.35em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=accentteal},
+  skip=5pt
+}
+
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{inkmuted}DPDP Act, 2023 Policy Analysis Workbench}
+\fancyhead[R]{\footnotesize\color{inkmuted}Semester 1 Project Report}
+\fancyfoot[L]{\footnotesize\color{inkmuted}Kaushalraj Puwar, Harsh Gupta, Bhavya Jain}
+\fancyfoot[R]{\footnotesize\color{inkmuted}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Header Block
+% ------------------------------------------------------------------
+\begin{center}
+  {\footnotesize\sffamily\bfseries\color{accentteal} SEMESTER 1 COLLABORATIVE PROJECT REPORT}\\[5pt]
+  {\LARGE\bfseries\color{inkdark} Evidence-First Privacy Policy Analysis Grounded in India's DPDP Act, 2023}\\[8pt]
+  {\normalsize\bfseries Kaushalraj Puwar \quad $\cdot$ \quad Harsh Gupta \quad $\cdot$ \quad Bhavya Jain}\\[4pt]
+  {\small\color{inkmuted} Repository: \url{https://github.com/KaushalrajPuwar/legal-analysis}}
+\end{center}
+
+\vspace{2pt}
+\noindent\fcolorbox{ruleline}{panelbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \small
+    \textbf{Abstract.} Privacy policies written for Indian users are long, cross-linked, and rarely phrased in the vocabulary of India's Digital Personal Data Protection (DPDP) Act, 2023. Over Semester 1, we collaboratively designed, built, and verified an end-to-end policy analysis system covering six backend stages and a React web workbench. Every extracted policy clause and every statutory provision is pinned verbatim to its character offset (\texttt{text[start:end] == quote}). Rather than inventing an intermediate checklist or emitting automated legal verdicts, the system maps policy clauses many-to-many onto a 366-node statutory tree parsed deterministically from the official Gazette of India PDF. Mapping runs locally on Apple Silicon using a calibrated System One decision model (\texttt{jaredpalmer/kev-0.8b}) with prefix caching. Stage 6 rolls evidence up across four separate obligation polarities, ranks manual review items using Parliament's official Schedule penalty caps, and exports citizen-readable Markdown. The repository passes 118 automated tests at 93\% backend line coverage, compiles cleanly in strict TypeScript, and was verified live across desktop and mobile viewports.
+  }%
+}
+
+% ------------------------------------------------------------------
+% Section 1: Problem Statement and Epistemic Scope
+% ------------------------------------------------------------------
+\section{Problem Motivation and Scope Boundaries}
+
+Ordinary Indian users cannot realistically verify whether a service's privacy policy addresses notice, consent withdrawal, breach intimation, children's data restrictions, or grievance redressal under the DPDP Act, 2023. Generic LLM summarizers create a second problem: they paraphrase policy text loosely, invent compliance scores without legal authority, and confuse optional statutory exemptions with mandatory company duties.
+
+We designed this project around one central engineering rule: \textbf{evidence preservation without automated legal verdicts}. Every downstream decision, from the database schema to the user interface, obeys five invariants:
+\begin{enumerate}
+  \item \textbf{Verbatim source anchoring:} Every extracted \texttt{PolicyClause} and every \texttt{StatuteNode} stores exact character offsets verified against canonical document text before any report is returned or persisted.
+  \item \textbf{Referential integrity:} Every clause-to-statute pin and every leaf assessment is validated against existing clause identifiers and the 62 mappable DPDP leaves (\texttt{\_assert\_mapping\_integrity}).
+  \item \textbf{No compliance verdicts:} No field named \texttt{compliant}, \texttt{non-compliant}, or blended compliance percentage exists anywhere in the API, Markdown export, or web interface. Automated tests fail if verdict wording appears in a serialized report.
+  \item \textbf{Honest abstention and polarity separation:} Missing matches are labeled \texttt{not\_found\_in\_document} rather than violated. Low-confidence model outputs abstain as \texttt{unclear\_abstain}. Permissive exemptions (Sections 7, 16, 17), conditional Significant Data Fiduciary duties (Section 10), and user duties (Section 15) are reported separately from mandatory Data Fiduciary obligations.
+  \item \textbf{Ephemeral storage by default:} Reports live in a local SQLite WAL store with a 24-hour expiry window, purge automatically on startup, and support immediate deletion via HTTP \texttt{DELETE}.
+\end{enumerate}
+
+Table~\ref{tab:scope} states explicitly what our Semester 1 deliverable claims to do and what it deliberately refuses to claim.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Y Y}
+\toprule
+\textbf{What the system claims to do} & \textbf{What the system does not claim to do} \\
+\midrule
+Extract logical, verbatim-anchored policy clauses from public URLs, PDFs, plain text, or curated snapshots. & Issue legally binding compliance determinations, legal advice, or a pass/fail score. \\
+Map applicable clauses many-to-many onto 62 DPDP Act, 2023 Chapters II to IV statutory leaves with calibrated probabilities. & Prove that an unmatched leaf (\texttt{not\_found\_in\_document}) means the company omits or breaches that duty in practice. \\
+Separate mandatory obligations, conditional SDF duties, permissive grounds, and user duties cleanly. & Substitute for notified Section 40 rules (timelines, notice formats, or age verification mechanics are flagged as rule-dependent). \\
+Rank human review highlights using Parliament's official Schedule penalty caps (up to INR 250 crore). & Perform OCR on scanned image-only PDFs or interpret non-English privacy policies yet. \\
+\bottomrule
+\end{tabularx}
+\caption{Explicit epistemic boundaries enforced across backend schemas, tests, and frontend copy.}
+\label{tab:scope}
+\end{table}
+
+% ------------------------------------------------------------------
+% Section 2: System Architecture
+% ------------------------------------------------------------------
+\section{End-to-End System Architecture}
+
+The codebase splits cleanly into an offline statutory build pipeline (Stage 4), a five-stage runtime policy analysis pipeline (Stages 1, 2, 3, 5, and 6), a local Kev decision sidecar, a FastAPI server with an asynchronous job manager, and a React 19 web workbench. Figure~\ref{fig:arch} shows the complete data flow, and Table~\ref{tab:stages} summarizes every stage and module.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/system-architecture.png}
+  \caption{End-to-end Semester 1 architecture connecting the React 19 workbench, FastAPI async job layer, six-stage pipeline, local Kev 0.8B sidecar, offline DPDP Gazette AST, and ephemeral SQLite store.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l l Y@{}}
+\toprule
+\textbf{Stage} & \textbf{Modules} & \textbf{Engine} & \textbf{Primary Input and Output} \\
+\midrule
+Stage 1 & \texttt{ingestion.py}, \texttt{security.py}, \texttt{corpus.py} & Deterministic (Trafilatura, BS4, PyMuPDF) & URL, PDF, text, or corpus entry to \texttt{IngestedDocument} with canonical text, typed blocks, effective date, SHA-256, and SSRF guard. \\
+Stage 2 & \texttt{structure.py} & Deterministic stack parser & \texttt{IngestedDocument} to \texttt{StructuredDocument} with nested \texttt{SectionNode} tree, \texttt{section\_path} breadcrumbs, and \texttt{DocumentKind}. \\
+Stage 3 & \texttt{clauses.py}, \texttt{decision.py} & Splitter + Kev (\texttt{/v1/systemone}) & \texttt{StructuredDocument} to verbatim \texttt{PolicyClause} list via Pass 3A boundary merging and Pass 3B 4-way scope tagging. \\
+Stage 4 & \texttt{statute.py}, \texttt{build\_corpus.py} & Deterministic Gazette geometry AST & Official Gazette PDF to \texttt{content.md} and verified \texttt{statute\_tree.json} (366 nodes, 62 mappable leaves, 28 definitions, Schedule). \\
+Stage 5 & \texttt{mapping.py}, \texttt{decision.py} & Kev Hierarchical Descent + PrefixCache & Applicable clauses + \texttt{StatuteTree} to \texttt{ClauseStatuteLink} pins and 62 \texttt{StatuteLeafAssessment} records (Pass 5A, 5B, 5C). \\
+Stage 6 & \texttt{reporting.py}, \texttt{service.py} & Deterministic (zero LLM calls) & Stage 5 records to \texttt{ReportRollup} (4 polarity buckets, Chapters II to IV roll-up, Schedule highlights) and Markdown export. \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the six implemented backend stages.}
+\label{tab:stages}
+\end{table}
+
+% ------------------------------------------------------------------
+% Section 3: Stages 1 to 3
+% ------------------------------------------------------------------
+\section{Stages 1 to 3: Ingestion, Structure, and Clause Formation}
+
+\subsection{Stage 1: Ingestion, SSRF Defence, and Curated Corpus}
+Real privacy policies arrive in inconsistent formats. \texttt{app/ingestion.py} normalizes all four input modes (public URLs, PDF uploads, plain text or Markdown, and curated local corpus snapshots) into a single \texttt{IngestedDocument} with double-newline canonical text and typed \texttt{DocumentBlock} spans (\texttt{HEADING}, \texttt{PARAGRAPH}, \texttt{LIST\_ITEM}, \texttt{TABLE\_CELL}, \texttt{DEFINITION}).
+
+\begin{itemize}
+  \item \textbf{URL extraction and SSRF guard (\texttt{app/security.py}):} Only \texttt{http} and \texttt{https} URLs on ports 80 and 443 are permitted. Embedded credentials, private or loopback IP ranges, and link-local addresses are rejected before connection and re-checked on the resolved peer IP across up to 4 redirects, with a 12 MB streaming limit and a 15-second timeout. HTML is extracted through Trafilatura with a BeautifulSoup fallback that preserves heading hierarchy.
+  \item \textbf{PDF ingestion:} Uploaded PDFs are validated for MIME type, \texttt{\%PDF-} magic bytes, 12 MB maximum size, and 250 maximum pages. PyMuPDF computes a character-weighted body font size mode to separate headings from body paragraphs, strips repeating header and footer chrome, preserves bullet and table cells, and emits explicit warnings for image-only pages instead of fabricating OCR text.
+  \item \textbf{Curated corpus (\texttt{app/corpus.py}):} We maintain reproducible snapshots of Google Privacy Policy, Eternal (formerly Zomato) Privacy Policy, TikTok Privacy Policy (rest of world), and the official DPDP Act, 2023. Provenance metadata such as TikTok's Section 69A India-block \texttt{scope\_note} automatically propagates into \texttt{IngestedDocument.warnings} so comparison caveats stay attached to every report.
+\end{itemize}
+
+\subsection{Stage 2: Publisher-Agnostic Structure and Document Classification}
+\texttt{app/structure.py} builds a nested \texttt{SectionNode} tree from typed heading levels using a monotonic stack, attaching a full \texttt{section\_path} breadcrumb to every body block. This prevents downstream clause splitting from ever merging text across heading boundaries. Stage 2 also classifies each document as \texttt{privacy\_policy}, \texttt{terms}, \texttt{combined}, \texttt{statute}, or \texttt{unknown} so that statutory texts (such as the DPDP Act itself) are never self-mapped against themselves in Stage 5.
+
+\subsection{Stage 3: Kev Clause Formation and Scope Tagging}
+Early in Semester 1, we prototyped a sentence-level regex extractor (\texttt{extraction.py}) paired with a 7-bucket practice taxonomy and hand-coded High/Medium/Low severity rules (\texttt{severity.py}). Auditing that prototype against real policies revealed two fatal flaws: legal rules routinely span multiple sentences or bullet lists, and arbitrary 7-bucket keywords lost statutory nuance before legal mapping even began. We deleted both legacy modules and replaced Stage 3 with a two-pass pipeline powered by Kev (\texttt{POST /v1/systemone}), a System One calibrated decision model:
+
+\begin{enumerate}
+  \item \textbf{Abbreviation-safe atomic splitting:} Each non-heading block splits into sentence and list units while ignoring common English and Indian-legal abbreviations (\texttt{Sec.}, \texttt{Pvt.}, \texttt{Ltd.}, \texttt{e.g.}, \texttt{Rs.}, \texttt{u.s.}) and never crossing section headings.
+  \item \textbf{Pass 3A (Clause boundary merging):} Sliding windows of up to 12 units ask Kev packed binary \texttt{noul} questions on whether unit $i+1$ continues the same legal rule as unit $i$ (default threshold 0.55, cap 8 units). Merged clauses follow strict verbatim slicing (\texttt{document.text[first.start : last.end]}), never string concatenation.
+  \item \textbf{Pass 3B (Four-way scope classification):} Each formed clause and its \code{section_path} breadcrumb are classified in a single 4-way \texttt{choice} call as \code{applicable_disclosure}, \code{definition_or_glossary}, \code{foreign_jurisdiction_only}, or \code{boilerplate_or_navigation}. During live calibration on Google's policy, we observed that mentioning ``Indian user'' inside the prompt biased glossary entries toward \code{applicable_disclosure}; rewriting \code{SCOPE_CRITERIA} into neutral, mutually exclusive definitions resolved the bias.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Section 4: Stage 4 Statutory Tree
+% ------------------------------------------------------------------
+\section{Stage 4: Official DPDP Act, 2023 Gazette Extraction and AST}
+
+A credible legal analysis tool cannot rely on an LLM to remember statutory wording. In Stage 4 (\texttt{app/statute.py}), we built a 100\% deterministic extractor over the official Gazette of India PDF (\texttt{dpdp-act-2023.pdf}, Act No. 22 of 2023, 21 pages).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{diagrams/statute-ast-polarity.png}
+  \caption{Stage 4 offline pipeline turning the official Gazette of India PDF into a 366-node statutory AST, linked definitions, cross-references, Schedule caps, and 62 polarity-separated mappable leaves.}
+  \label{fig:statute}
+\end{figure}
+
+Standard block-level PDF text extraction fails on the Gazette of India because Parliament prints marginal section titles in the left and right outer columns alongside Act citations (such as \texttt{45 of 1860.}), and splits single sentences across page breaks. Using PyMuPDF's line-level geometry (\texttt{get\_text("dict")}), we partition each page into three horizontal bands: central statutory body ($x \in [114, 482]$ pt), left margin ($x \le 115$ pt), and right margin ($x \ge 480$ pt). Filtering running headers and splitting stacked margin notes recovers \textbf{44 out of 44 official section titles} verbatim and cleanly stitches cross-page broken sentences in Sections 8(7)(a), 11(2), and 33(1). On Page 21, sorting table lines by quantized vertical position and horizontal coordinate fixes multi-column word ordering across all 7 Schedule penalty entries.
+
+The parser emits a recursive parliamentary AST persisted at \code{corpus/legal/dpdp-act-2023/structure/statute_tree.json} with \textbf{366 verified nodes} across Chapters I to IX and The Schedule. An enrichment pass attaches five layers of legal structure:
+\begin{itemize}
+  \item \textbf{Grammatically complete} \code{resolved_text}\textbf{:} Sub-clauses inherit their ancestor stems and concluding legislative tails (for example, \emph{``in such manner and as may be prescribed''}) so every leaf reads as a standalone legal sentence.
+  \item \textbf{Section 2 definitions:} All 28 statutory definitions are extracted and linked onto every leaf that uses those terms, with negative lookahead guards preventing false matches such as \emph{``Board of Directors''} matching the Data Protection \emph{``Board''}.
+  \item \textbf{Internal cross-references and Section 40 back-links:} 196 internal Act references are resolved to target node IDs (excluding external statutes), and all 25 rulemaking clauses under Section 40(2)(a) to (y) are reverse-linked onto the leaves whose operational details depend on notified rules (\code{depends_on_rules} and \code{rule_authority_ids}).
+  \item \textbf{Official Schedule penalty caps:} Every leaf carries its exact statutory cap from Page 21: INR 250 crore for Section 8(5), INR 200 crore for Sections 8(6) and 9, INR 150 crore for Section 10, INR 10,000 for Section 15, and the INR 50 crore residual cap for other breaches.
+  \item \textbf{Polarity-separated mappable leaves (62 total):} Chapters II to IV are partitioned into four buckets: 30 \code{mandatory_fiduciary_obligation} leaves, 3 \code{conditional_sdf_obligation} leaves (Section 10), 24 \code{permissive_ground_or_exemption} leaves (Sections 5(2), 6(5), 6(7), 7, 8(8), 11(2), 16, 17), and 5 \code{user_duty} leaves (Section 15).
+\end{itemize}
+
+\textbf{Design note on explicit leaf curation.} In Stage 4, the 62-entry \code{MAPPABLE_LEAF_POLARITY} table is explicitly curated rather than derived from a purely syntactic AST rule. Purely syntactic leaf selection fails on legislation: Section 12(2) has three tiny 6-word child clauses (\code{correct}, \code{complete}, \code{update}) that belong together as one policy duty, whereas Section 5(1)(i) to (iii) represent three separate notice duties; Section 12(1) is an umbrella declaration operationalized by Sections 12(2) and 12(3); and Sections 9(4), 9(5), and 10(1) grant powers to the Central Government rather than imposing company policy duties. Every curated ID is asserted against the parsed AST at build time. Moving this specification out of Python into a declarative \code{spec.json} file alongside the statute PDF is a planned Semester 2 improvement.
+
+% ------------------------------------------------------------------
+% Section 5: Stage 5 Hierarchical Mapping
+% ------------------------------------------------------------------
+\section{Stage 5: Hierarchical DPDP Tree Mapping and Calibration}
+
+Real privacy policies exhibit a sharp lexical gap relative to Indian statutory language. In our audit of Eternal (Zomato)'s privacy policy, the words \emph{``child''}, \emph{``erasure''}, \emph{``withdraw''}, \emph{``Data Fiduciary''}, and \emph{``Data Principal''} appear zero times; the policy instead writes \emph{``minor''}, \emph{``delete''}, \emph{``opt out''}, \emph{``we''}, and \emph{``you''}. Keyword matching and BM25 miss these clauses, while a vector database (\texttt{pgvector}) with separate embedders and rerankers adds heavy infrastructure for a fixed statute of only 14 Chapters II to IV sections and 62 leaves (roughly 6,400 tokens). We also rejected stuffing an entire 14,000-token policy into one prompt state because local 8 GB Apple Silicon memory cannot hold long joint contexts without truncating clauses.
+
+Instead, \texttt{app/mapping.py} executes a three-pass hierarchical tree descent on a single calibrated decision model (\texttt{jaredpalmer/kev-0.8b} on Apple Silicon MLX, swappable via \texttt{.env} to \texttt{kev-4b} or \texttt{kev-9b} on a GPU with zero code changes), illustrated in Figure~\ref{fig:stage5}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/stage5-mapping.png}
+  \caption{Stage 5 hierarchical mapping pipeline: scope gate, Pass 5A section routing, PrefixCache-backed Pass 5B leaf pinning, and leaf-centric Pass 5C joint verification with abstention guardrails.}
+  \label{fig:stage5}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Scope gate:} Skips mapping entirely for \texttt{STATUTE} documents and filters out clauses confidently tagged in Stage 3B as foreign-only ($\ge 0.40$), definition, or boilerplate ($\ge 0.45$).
+  \item \textbf{Pass 5A (Coarse 14-section router):} Sends one packed \texttt{noul} call per applicable clause against all 14 Chapters II to IV sections using short topic glosses. Sections scoring $\ge 0.40$ advance (capped at top 4 sections per clause).
+  \item \textbf{Pass 5B (Prefix-cached leaf pinning):} Sends the \textbf{exact same clause \texttt{state}} so Kev's KV \texttt{PrefixCache} reuses the clause prefill with zero recomputation, querying only leaves inside the triggered sections ($\ge 0.40$, top 6 leaves per clause).
+  \item \textbf{Pass 5C (Leaf-centric joint verification and posture):} Flips perspective from clause-centric to leaf-centric. Leaves with zero pinned candidates immediately receive \texttt{not\_found\_in\_document} with zero model calls. For each active leaf, one Kev call combines up to 8 pinned clauses alongside the leaf's full \texttt{resolved\_text}, statutory \texttt{Explanation}, up to 4 priority Section 2 definitions (such as \texttt{child = under 18}), and resolved cross-references. In that single forward pass, \texttt{verify\_i} prunes false-positive clauses below 0.45 and \texttt{assessment} selects among \texttt{addressed}, \texttt{partially\_addressed}, \texttt{potential\_conflict}, or \texttt{unclear\_abstain}. If zero clauses survive verification, the leaf cleanly reverts to \texttt{not\_found\_in\_document}; if posture confidence falls below 0.35, it forces \texttt{unclear\_abstain}.
+\end{itemize}
+
+\textbf{Live calibration findings on \texttt{kev-0.8b}.} Initial live runs returned zero links because verbose 440-character statutory excerpts inside Pass 5B question instructions diluted \texttt{noul} scores to 0.32 to 0.37, and Zomato's \emph{Permissible Age} clause scored 0.4496 on Section 9 (just below an initial 0.45 cutoff). Tightening Pass 5B instructions to concise 240-character rule summaries raised true-leaf scores to 0.54 to 0.62, and calibrating thresholds to \texttt{0.40 / 0.40 / 0.45 / 0.35} produced accurate live links: Zomato's \emph{Permissible Age} clause pinned cleanly onto \texttt{dpdp:s9(1)} despite never using the word \emph{``child''}, and breach-notification disclosures verified onto \texttt{dpdp:s8(6)} at 0.81 confidence with confirmed \texttt{PrefixCache} hits.
+
+% ------------------------------------------------------------------
+% Section 6: Stage 6 and Frontend Workbench
+% ------------------------------------------------------------------
+\section{Stage 6 and Web Workbench: Roll-Up, API, and Citizen UI}
+
+\subsection{Stage 6: Deterministic Tree Roll-Up and Markdown Export}
+\texttt{app/reporting.py} requires zero LLM calls. It hydrates every statutory leaf with its matched verbatim policy quotes and rolls leaf assessments up into Chapters II to IV and Sections using explicit precedence rules:
+\begin{itemize}
+  \item \textbf{Mandatory and SDF sections:} Any \code{potential_conflict} escalates the section to \code{potential_conflict}; all \code{addressed} yields \code{addressed}; all \code{not_found_in_document} yields \code{not_found_in_document}; only \code{unclear_abstain} plus \code{not_found} yields \code{unclear_abstain}; mixed outcomes yield \code{partially_addressed}.
+  \item \textbf{Permissive and user-duty sections (Sections 7, 15, 16, 17):} Escalate on conflict; otherwise report \code{referenced} (one or more matched leaves) or \code{not_referenced} so uninvoked exemptions never look like missing obligations.
+  \item \textbf{Schedule-weighted review highlights:} Ranks human review items in three tiers: Tier 1 (\code{potential_conflict}), Tier 2 (mandatory \code{not_found_in_document}), and Tier 3 (mandatory \code{partially_addressed} or \code{unclear_abstain}), tie-broken by descending official Schedule INR penalty cap.
+\end{itemize}
+
+The same module renders a deterministic, citizen-readable Markdown document served at \texttt{GET} \code{/v1/analyses/{id}/markdown} and via the CLI.
+
+\subsection{Backend Support Additions and React 19 Workbench}
+Because running Stages 3 and 5 locally on an 8 GB M1 laptop takes 15 to 60 seconds depending on policy length, blocking browser requests would create a poor experience. We added a lightweight thread-safe job manager (\texttt{app/jobs.py}), optional Stage 1 to 6 progress callbacks in \texttt{analyse\_document}, CORS middleware, \texttt{GET /v1/system/status}, and \texttt{GET /v1/analyses} (backed by \texttt{AnalysisStore.list\_recent()}) while leaving synchronous \texttt{POST /v1/analyses/*} endpoints intact for CLI and script consumers. Figure~\ref{fig:ui} traces the runtime interaction.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/ui-flow.png}
+  \caption{Asynchronous browser execution flow: live Stage 1 to 6 polling during local Kev evaluation followed by hydrated report and cached 366-node statutory tree rendering.}
+  \label{fig:ui}
+\end{figure}
+
+The frontend (\texttt{frontend/}) is built with React 19, TypeScript (strict mode), Vite, Tailwind CSS v4, and Lucide icons. Rather than styling the interface with legal clichés (parchment textures, typewriter fonts, or gavel icons) or generic dark-mode neon cards, we adopted a restrained light-mode software palette (\texttt{\#f7f9f8} ground, \texttt{\#ffffff} panels, \texttt{\#06525c} deep teal accent) paired with a four-hue status palette validated for lightness, chroma, contrast ($\ge 3{:}1$), and protanopia/deuteranopia separation, always combined with icons, text labels, and diagonal hatching for \texttt{not\_found\_in\_document}. The web app exposes four routes:
+\begin{enumerate}
+  \item \textbf{Launch and Input Workbench (\texttt{/}):} Four input tabs (Curated Corpus with TikTok Section 69A badge, Public URL, PDF dropzone, and Paste Text with a one-click sample policy), live Stage 1 to 6 progress stepper, and quick links to recent runs.
+  \item \textbf{Split-Pane Analysis Workbench (\texttt{/analysis/:id}):} Report header with Markdown download, clipboard copy, and delete; four clickable polarity coverage strips; and three coordinated sub-views: (a) \emph{Statutory Tree Explorer} pairing the filterable Chapters II to IV tree with full Gazette text, clickable Section 2 definition drawers, clickable cross-reference jumps/previews, Schedule caps, Section 40 rule badges, verbatim policy quotes with character offsets, and the full Pass 5A/5B/5C confidence trace; (b) \emph{Priority Review Queue} with one-click jumps into the tree; and (c) \emph{Stage 3 Policy Clauses} with scope filters and bidirectional jumps back to pinned DPDP leaves.
+  \item \textbf{Standalone DPDP Act Tree (\texttt{/statute}):} Browsable 366-node Gazette AST, searchable 28 Section 2 definitions glossary, and Page 21 Schedule penalty table. Works immediately even when Kev is offline.
+  \item \textbf{Recent Runs (\texttt{/history}):} Ephemeral 24-hour SQLite history with mandatory coverage mini-bars, expiry countdowns, export, and deletion.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Section 7: Verification and Semester 2 Roadmap
+% ------------------------------------------------------------------
+\section{Verification, Trade-Offs, and Semester 2 Plan}
+
+\subsection{Automated Testing and Live Verification}
+Every stage is backed by unit and integration tests using an injected \texttt{StubDecisionClient} so the full suite runs offline in under three seconds, complemented by live verification against local \texttt{jaredpalmer/kev-0.8b}. Table~\ref{tab:verification} summarizes our final Semester 1 verification results.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{l l Y}
+\toprule
+\textbf{Check} & \textbf{Result} & \textbf{Details} \\
+\midrule
+Backend pytest suite & 118 passed & 93\% overall line coverage across 3,097 statements in \texttt{app/} (\texttt{domain.py} 100\%, \texttt{mapping.py} 99\%, \texttt{structure.py} 98\%, \texttt{store.py} 97\%, \texttt{statute.py} 96\%, \texttt{clauses.py} 95\%, \texttt{service.py} 94\%, \texttt{reporting.py} 93\%, \texttt{main.py} 93\%). \\
+Static lint and types & Clean & \texttt{uv run ruff check .} passes with zero issues; frontend passes strict \texttt{tsc} typechecking and builds cleanly (110 KB gzipped JS, 6.5 KB gzipped CSS). \\
+Live Kev 0.8B runs & Verified & Executed Stages 1 to 6 end-to-end on sample Indian policy text (8 clauses, 15 links, 14/62 leaves matched) and on real Zomato sections with confirmed \texttt{PrefixCache} hits. \\
+Browser UI/UX audit & 2 full passes & Tested all 4 routes at 1440 x 900 desktop and 390 x 844 mobile. Pass 1 caught 8 real issues (Pydantic-to-TypeScript field mismatches on definitions, Schedule rows, cross-refs, and AST stats; a React key warning; breadcrumb clipping; and mobile header/button overflow). Pass 2 confirmed 0 console errors, 0 failed network calls, and 0 px horizontal overflow across every route. \\
+\bottomrule
+\end{tabularx}
+\caption{Semester 1 verification summary across backend, model runtime, and browser frontend.}
+\label{tab:verification}
+\end{table}
+
+\subsection{Known Limitations and Semester 2 Priorities}
+With the complete end-to-end architecture and demo UI in place, Semester 2 work focuses on backend accuracy, evaluation rigor, and statutory extensibility:
+\begin{enumerate}
+  \item \textbf{Human-annotated evaluation suite:} Build a gold-standard dataset of Indian privacy policy clauses mapped to the 62 DPDP leaves to measure precision, recall, and abstention calibration quantitatively across Pass 5A, 5B, and 5C.
+  \item \textbf{Larger decision-model benchmarking:} Evaluate \texttt{jaredpalmer/kev-4b} and \texttt{jaredpalmer/kev-9b} on lab GPU hardware (requiring only a \texttt{.env} configuration change) and compare multi-clause conflict precision and latency against \texttt{kev-0.8b}.
+  \item \textbf{Declarative statute specification and DPDP Rules:} Move \texttt{MAPPABLE\_LEAF\_POLARITY}, Schedule caps, and routing glosses out of Python into a schema-validated \texttt{spec.json} per statute so notified DPDP Rules (Section 40) and complementary Indian regulations (such as IT Rules) can be attached without modifying parser code.
+  \item \textbf{Ingestion expansion:} Add optional OCR handling for scanned policy PDFs, multi-page policy bundle support (combining separate Privacy Policy, Cookie Notice, and Terms pages into one analysis), and support for Indian regional language policies.
+\end{enumerate}
+
+\end{document}
