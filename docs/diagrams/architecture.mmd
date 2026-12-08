@@ -1,77 +1,45 @@
-%% Core runtime architecture for Legal Analysis.
-%% Solid nodes are implemented in the current backend slice.
-%% Dashed nodes are designed but not yet built.
-%% The report is returned through the API; the return edge is omitted to keep
-%% the diagram acyclic and readable.
-
-flowchart LR
-    classDef implemented fill:#E8F1FB,stroke:#2E5F8A,stroke-width:1.6px,color:#16202B
-    classDef planned fill:#F5F6F8,stroke:#98A2B3,stroke-width:1.2px,stroke-dasharray:5 3,color:#475467
-    classDef store fill:#FFF7E0,stroke:#B58105,stroke-width:1.3px,color:#4A3600
-    classDef note fill:#FFFFFF,stroke:#C8D3E0,stroke-width:1px,color:#667085,stroke-dasharray:3 3
-    classDef source fill:#FFFFFF,stroke:#667085,stroke-width:1.2px,color:#344054
-
-    subgraph CLIENT["Client"]
-        direction LR
-        UI["Citizen web interface<br/>submit, read, inspect evidence"]:::planned
+flowchart TB
+    subgraph Client["Client & CLI"]
+        U["Citizen UI (planned)"]
+        CLI["CLI (app/cli.py)"]
     end
 
-    subgraph APP["Application"]
-        direction LR
-        API["FastAPI<br/>routes and validation"]:::implemented
-        ORCH["Orchestrator<br/>job state"]:::planned
+    API["FastAPI Application (app/main.py)"]
+    SVC["Analysis Service & Integrity Gates (app/service.py)"]
+
+    U --> API
+    CLI --> SVC
+    API --> SVC
+
+    subgraph PolicyPath["Runtime Policy Pipeline (Stages 1-3)"]
+        S1["Stage 1: Ingestion & SSRF Guard\n(app/ingestion.py, app/security.py, app/corpus.py)"]
+        S2["Stage 2: Section Tree & DocumentKind\n(app/structure.py)"]
+        S3["Stage 3: Clause Formation & Scope Tagging\n(app/clauses.py)"]
+        S1 --> S2 --> S3
     end
 
-    subgraph DOC["Document processing, implemented"]
-        direction LR
-        ING["Ingestion<br/>URL fetch, PDF parse"]:::implemented
-        STRUCT["Structure<br/>headings, pages, offsets"]:::implemented
-        EXTRACT["Extraction<br/>seven practice types"]:::implemented
+    subgraph StatutePath["Offline Official DPDP Pipeline (Stage 4)"]
+        PDF["Gazette PDF: dpdp-act-2023.pdf"]
+        S4["Stage 4: Gazette Geometry Extractor & AST\n(app/statute.py, scripts/build_corpus.py)"]
+        TREE[("statute_tree.json\n366 nodes · 62 leaves · 28 defs · Schedule")]
+        PDF --> S4 --> TREE
     end
 
-    subgraph EVID["Legal evidence, planned"]
-        direction LR
-        CORPUS["Corpus registry<br/>versioned official sources"]:::planned
-        RETRIEVE["Hybrid retrieval<br/>lexical, vector, rerank"]:::planned
-        LINK["Evidence linking<br/>validate or abstain"]:::planned
+    subgraph MappingReport["Mapping & Roll-Up (Stages 5-6)"]
+        S5["Stage 5: Hierarchical Tree Descent (5A -> 5B)\n& Leaf-Centric Assessment (5C)\n(app/mapping.py)"]
+        S6["Stage 6: Polarity Roll-Up, Schedule Weights\n& Markdown Renderer (app/reporting.py)"]
+        S5 --> S6
     end
 
-    subgraph ASSESS["Assessment and reporting, implemented"]
-        direction LR
-        SEV["Severity<br/>rules and factors"]:::implemented
-        REPORT["Report composer<br/>source-traceable"]:::implemented
-    end
+    KEV["Kev System One Sidecar\nPOST /v1/systemone + PrefixCache\n(app/decision.py)"]
+    DB[("SQLite WAL Ephemeral Store\n24h TTL (app/store.py)")]
 
-    subgraph DATA["Data and models"]
-        direction TB
-        DB[("SQLite analysis store<br/>24 hour expiry")]:::store
-        MODELS["Model gateway, planned<br/>extraction, embedding, rerank"]:::note
-        OBJECTS["Object storage, planned<br/>original documents"]:::note
-    end
-
-    SOURCES["DPDP Act, notified rules<br/>official guidance"]:::source
-
-    UI --> API
-    API --> ORCH
-    ORCH --> ING
-    ING --> STRUCT
-    STRUCT --> EXTRACT
-    EXTRACT --> RETRIEVE
-    RETRIEVE --> LINK
-    LINK --> SEV
-    EXTRACT --> SEV
-    SEV --> REPORT
-
-    EXTRACT --> DB
-    REPORT --> DB
-
-    SOURCES --> CORPUS
-    CORPUS --> RETRIEVE
-
-    subgraph LEGEND["Legend"]
-        direction LR
-        L1["Implemented"]:::implemented
-        L2["Planned"]:::planned
-        L3[("Store")]:::store
-        L4["External source"]:::source
-    end
+    SVC --> S1
+    S3 --> S5
+    TREE --> S5
+    TREE --> S6
+    KEV -.-> S3
+    KEV -.-> S5
+    S6 --> SVC
+    SVC --> DB
+    API --> TREE

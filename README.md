@@ -13,9 +13,10 @@ The corpus contains the DPDP Act 2023 and three real privacy policies: Google, E
 
 It deliberately does **not** issue legal verdicts. The DPDP Act 2023 is indexed into a
 verbatim-anchored statutory leaf tree (`corpus/legal/dpdp-act-2023/structure/statute_tree.json`),
-and Stage 5 pins applicable policy clauses many-to-many onto DPDP leaves with calibrated
-evidence-backed assessments (`addressed`, `partially_addressed`, `potential_conflict`,
-`unclear_abstain`, or `not_found_in_document`).
+Stage 5 pins applicable policy clauses many-to-many onto DPDP leaves with calibrated
+evidence-backed assessments, and Stage 6 rolls those assessments up by obligation polarity
+and official Parliament Schedule penalty caps into both JSON (`ReportRollup`) and
+citizen-readable Markdown reports.
 
 ## What is implemented
 
@@ -27,9 +28,10 @@ evidence-backed assessments (`addressed`, `partially_addressed`, `potential_conf
 | Stage 3 — Abbreviation-safe atomic unit splitter + Kev (`/v1/systemone`) clause formation & scope tagging | Implemented |
 | Stage 4 — Official DPDP Act 2023 Gazette PDF extractor & statutory AST tree (44 titles, 62 mappable leaves, 28 Sec 2 definitions, 196 cross-refs, Sec 40 rules links, Schedule penalties) | Implemented |
 | Stage 5 — Hierarchical Tree Descent (5A section routing → 5B prefix-cached leaf pinning) + 5C leaf-centric verification & posture assessment | Implemented |
+| Stage 6 — Deterministic polarity-separated tree roll-up (Chapters II–IV), Schedule-weighted `review_highlights`, and Markdown report renderer | Implemented |
 | Ephemeral analysis storage and expiry | Implemented, SQLite WAL |
-| Report & Statute API (`corpus`, `statutes`, `url`, `pdf`, `text`, `get`, `delete`) & CLI | Implemented |
-| Stage 6 — Tree roll-up, statutory impact summary & Frontend UI | Next |
+| Report & Statute API (`corpus`, `statutes`, `url`, `pdf`, `text`, `get`, `markdown`, `delete`) & CLI (`--format json\|markdown`) | Implemented |
+| Evaluation harness & Citizen Frontend UI | Next |
 | OCR for scanned PDFs | Deferred |
 
 ## Quickstart
@@ -87,7 +89,8 @@ uv run ruff check .
 | `POST` | `/v1/analyses/pdf` | Analyse an uploaded PDF |
 | `POST` | `/v1/analyses/url` | Analyse a public policy URL |
 | `POST` | `/v1/analyses/text` | Analyse pasted policy text or Markdown |
-| `GET` | `/v1/analyses/{id}` | Retrieve a report |
+| `GET` | `/v1/analyses/{id}` | Retrieve a report (JSON with `rollup`) |
+| `GET` | `/v1/analyses/{id}/markdown` | Retrieve a citizen-readable Markdown report |
 | `DELETE` | `/v1/analyses/{id}` | Delete a report immediately |
 
 Configuration (via `.env` or environment variables — see `.env.example`):
@@ -128,7 +131,8 @@ Stage 5 (mapping)     Pass 5A (14 DPDP sections) -> Pass 5B (prefix-cached leaf 
                       -> Pass 5C (leaf-centric verification + coverage posture across 62 Stage 4 leaves)
    |
    v
-report                verbatim-checked spans + referential link integrity, persisted, 24h expiry
+Stage 6 (reporting)   polarity-separated Chapters II-IV tree roll-up + Schedule-weighted highlights
+                      -> verbatim-checked JSON report & deterministic Markdown renderer (24h TTL)
 ```
 
 ## Layout
@@ -144,6 +148,7 @@ app/
   clauses.py      Stage 3 atomic unit splitter, Pass 3A clause formation, Pass 3B scope
   statute.py      Stage 4 Gazette PDF extractor, DPDP Act 2023 AST tree, enrichment & loader
   mapping.py      Stage 5 hierarchical tree descent (5A/5B) & leaf-centric assessment (5C)
+  reporting.py    Stage 6 statutory tree roll-up, Schedule highlights & Markdown renderer
   service.py      pipeline composition, span + link integrity gates, optional persistence
   store.py        SQLite WAL store with retention
   main.py         FastAPI application factory (returns 503 if Kev is unavailable)

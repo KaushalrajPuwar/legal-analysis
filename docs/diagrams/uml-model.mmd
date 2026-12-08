@@ -1,154 +1,123 @@
-%% UML class model for the implemented backend slice.
-%% Domain types are composed by the report; services depend on domain types.
-%% Classes marked planned are the extension points for the evidence layer.
-
 classDiagram
-    direction LR
-
     class IngestedDocument {
-        <<implemented>>
         +str text
         +list~DocumentBlock~ blocks
-        +str sourceType
-        +str sourceUrl
-        +str retrievedAt
-        +str title
-        +str publisher
-        +str contentSha256
-        +int pageCount
+        +str source_type
+        +str? source_url
+        +str? title
+        +str? publisher
+        +str? effective_date
+        +str content_sha256
         +list~str~ warnings
     }
 
-    class DocumentBlock {
-        <<implemented>>
-        +str text
-        +int start
-        +int end
-        +int page
-        +str section
-        +bool isHeading
-    }
-
-    class AnalysisReport {
-        <<implemented>>
-        +str analysisId
-        +str createdAt
-        +str expiresAt
-        +DocumentMetadata metadata
-        +str summary
-        +list~PracticeObservation~ observations
-        +list~str~ limitations
-    }
-
-    class DocumentMetadata {
-        <<implemented>>
-        +str sourceType
-        +str sourceUrl
-        +str contentSha256
-        +DocumentKind documentKind
-        +int pageCount
-        +list~str~ warnings
-    }
-
-    class PracticeObservation {
-        <<implemented>>
-        +PracticeType practiceType
-        +list~str~ dataCategories
-        +list~str~ recipients
-        +str retention
-        +list~str~ userControls
-        +list~SourceSpan~ sourceSpans
-        +Severity severity
-        +list~str~ severityFactors
-        +EvidenceStrength evidenceStrength
-        +str legalMappingStatus
+    class StructuredDocument {
+        +IngestedDocument document
+        +DocumentKind document_kind
+        +list~SectionNode~ sections
+        +dict block_paths
     }
 
     class SourceSpan {
-        <<implemented>>
-        +str section
-        +int page
+        +str? section
+        +list~str~ section_path
+        +int? page
         +int start
         +int end
         +str quote
-        +matches(documentText) bool
+        +matches(text) bool
     }
 
-    class AnalysisService {
-        <<implemented>>
-        +analyse(document, store, retentionHours) AnalysisReport
-        -assertSpansResolve(report, text)
+    class PolicyClause {
+        +str clause_id
+        +SourceSpan source_span
+        +int unit_count
+        +list~float~ merge_confidences
+        +ClauseScope scope
+        +float scope_confidence
+        +str legal_mapping_status
     }
 
-    class IngestionAdapter {
-        <<implemented>>
-        +fetchUrl(url, transport) IngestedDocument
-        +ingestPdfBytes(content, filename) IngestedDocument
-        +readPdfUpload(upload) IngestedDocument
+    class StatuteTree {
+        +str slug
+        +StatuteNode root
+        +dict~str, DefinedTerm~ definitions
+        +list~SchedulePenalty~ schedule
+        +list~str~ mappable_leaf_ids
+        +mappable_sections() list
+        +verify_spans(text) None
     }
 
-    class ExtractionService {
-        <<implemented>>
-        +extractObservations(document) list~PracticeObservation~
-        +classifyDocument(text) DocumentKind
+    class StatuteNode {
+        +str node_id
+        +StatuteNodeKind kind
+        +str citation
+        +str? title
+        +str quote
+        +str resolved_text
+        +ObligationKind obligation_kind
+        +bool is_mappable_leaf
+        +bool depends_on_rules
+        +list~str~ rule_authority_ids
+        +list~CrossReference~ cross_references
+        +list~str~ defined_terms
+        +SchedulePenalty? schedule_penalty
     }
 
-    class SeverityRubric {
-        <<implemented>>
-        +assessSeverity(practiceType, text) Severity
-        +assessEvidenceStrength(quote) EvidenceStrength
-        +detectCategories(text) list~str~
+    class ClauseStatuteLink {
+        +str clause_id
+        +str statute_node_id
+        +str statute_citation
+        +float section_confidence
+        +float leaf_confidence
+        +float verified_confidence
     }
 
-    class AnalysisStore {
-        <<implemented>>
-        +Path dbPath
-        +int retentionHours
-        +save(report)
-        +get(analysisId) AnalysisReport
-        +delete(analysisId) bool
-        +purgeExpired() int
-        +expiryFor(createdAt) str
+    class StatuteLeafAssessment {
+        +str node_id
+        +str citation
+        +str obligation_kind
+        +LeafCoverageStatus status
+        +float? status_confidence
+        +list~str~ matched_clause_ids
+        +int? max_penalty_inr
     }
 
-    class PolicyApi {
-        <<implemented>>
-        +analyseUrl(request) AnalysisReport
-        +analysePdf(file) AnalysisReport
-        +getAnalysis(analysisId) AnalysisReport
-        +deleteAnalysis(analysisId) None
+    class ReportRollup {
+        +PolarityBucketSummary mandatory
+        +PolarityBucketSummary conditional_sdf
+        +PolarityBucketSummary permissive_or_exemption
+        +PolarityBucketSummary user_duty
+        +list~ChapterRollup~ chapters
+        +list~ReviewHighlight~ review_highlights
     }
 
-    class LegalCorpus {
-        <<planned>>
-        +listSources() list~LegalSource~
-        +activate(sourceId)
+    class AnalysisReport {
+        +str analysis_id
+        +DocumentMetadata metadata
+        +str summary
+        +list~PolicyClause~ clauses
+        +list~ClauseStatuteLink~ clause_links
+        +list~StatuteLeafAssessment~ leaf_assessments
+        +ReportRollup? rollup
+        +list~str~ limitations
     }
 
-    class Retriever {
-        <<planned>>
-        +retrieve(query, filters) list~Provision~
+    class DecisionClient {
+        <<protocol>>
+        +decide(state, questions) DecisionResponse
     }
 
-    class EvidenceLinker {
-        <<planned>>
-        +link(observation, provision) EvidenceLink
-        +validate(link) bool
-    }
-
-    IngestedDocument "1" *-- "many" DocumentBlock : contains
-    AnalysisReport "1" *-- "1" DocumentMetadata : describes
-    AnalysisReport "1" *-- "many" PracticeObservation : reports
-    PracticeObservation "1" *-- "1..*" SourceSpan : supported by
-
-    PolicyApi ..> AnalysisService : delegates
-    PolicyApi ..> IngestionAdapter : fetches
-    AnalysisService ..> ExtractionService : uses
-    AnalysisService ..> SeverityRubric : uses
-    AnalysisService ..> AnalysisStore : persists
-    AnalysisStore ..> AnalysisReport : stores
-
-    Retriever ..> LegalCorpus : queries
-    EvidenceLinker ..> Retriever : uses
-    AnalysisService ..> Retriever : planned
-    AnalysisService ..> EvidenceLinker : planned
+    IngestedDocument --> StructuredDocument : build_structure
+    StructuredDocument --> PolicyClause : extract_clauses
+    PolicyClause *-- SourceSpan : verbatim quote
+    StatuteTree *-- StatuteNode : recursive AST
+    PolicyClause ..> ClauseStatuteLink : many-to-many
+    StatuteNode ..> ClauseStatuteLink : many-to-many
+    StatuteNode ..> StatuteLeafAssessment : assessed
+    AnalysisReport *-- PolicyClause
+    AnalysisReport *-- ClauseStatuteLink
+    AnalysisReport *-- StatuteLeafAssessment
+    AnalysisReport *-- ReportRollup
+    DecisionClient ..> PolicyClause : Stage 3
+    DecisionClient ..> ClauseStatuteLink : Stage 5
