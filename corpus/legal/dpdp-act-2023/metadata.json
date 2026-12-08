@@ -4,23 +4,34 @@
   "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
   "publisher": "Ministry of Law and Justice, Government of India",
   "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
-  "retrieved_at": "2026-12-08T05:09:55+00:00",
+  "retrieved_at": "2026-12-08T06:58:37+00:00",
   "files": {
     "raw": "corpus/legal/dpdp-act-2023/raw/dpdp-act-2023.pdf",
     "raw_sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
-    "markdown": "corpus/legal/dpdp-act-2023/text/dpdp-act-2023.md",
     "text": "corpus/legal/dpdp-act-2023/text/content.md",
-    "text_sha256": "9d4c7e0103abe5b847273cc1768060aac8e3252b2d51797bcc0d9ce476405369",
-    "structure": "corpus/legal/dpdp-act-2023/structure/index.json"
+    "text_sha256": "35490adc15f844b642d24971f9bca633db525851c97f2097c578c64b337ee0e5",
+    "structure": "corpus/legal/dpdp-act-2023/structure/index.json",
+    "statute_tree": "corpus/legal/dpdp-act-2023/structure/statute_tree.json"
   },
   "stats": {
-    "characters": 63143,
-    "words": 10570,
-    "lines": 901
+    "characters": 60309,
+    "words": 10109,
+    "lines": 741,
+    "chapters": 9,
+    "sections": 44,
+    "total_nodes": 366,
+    "mappable_leaves": 62,
+    "mandatory_leaves": 30,
+    "conditional_sdf_leaves": 3,
+    "permissive_leaves": 24,
+    "user_duty_leaves": 5,
+    "definitions": 28,
+    "schedule_entries": 7,
+    "cross_references": 196
   },
   "authority": "Parliament of India",
   "assent_date": "2023-08-11",
   "status": "in force, partly commenced",
   "official_gazette": true,
-  "notes": "Text obtained from the MeitY-hosted Gazette PDF. The Act is a statute and is not subject to copyright. Chapter and section offsets are derived from the canonical text; section titles require curation."
+  "notes": "Extracted directly from the official MeitY-hosted Gazette of India PDF using column geometry. All 44 official section titles are recovered from Gazette marginal notes; the full statutory tree with verbatim offsets, definitions, cross-references, and Schedule penalties lives in structure/statute_tree.json."
 }

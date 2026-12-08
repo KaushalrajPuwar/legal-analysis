@@ -10,29 +10,29 @@
       "kind": "chapter",
       "label": "I",
       "title": "Preliminary",
-      "start": 1262,
-      "end": 7611,
+      "start": 459,
+      "end": 6661,
       "children": [
         {
           "kind": "section",
           "label": "1",
-          "title": null,
-          "start": 1294,
-          "end": 1770
+          "title": "Short title and commencement",
+          "start": 491,
+          "end": 915
         },
         {
           "kind": "section",
           "label": "2",
-          "title": null,
-          "start": 1770,
-          "end": 6471
+          "title": "Definitions",
+          "start": 917,
+          "end": 5598
         },
         {
           "kind": "section",
           "label": "3",
-          "title": null,
-          "start": 6471,
-          "end": 7611
+          "title": "Application of Act",
+          "start": 5600,
+          "end": 6661
         }
       ]
     },
@@ -40,57 +40,57 @@
       "kind": "chapter",
       "label": "II",
       "title": "Obligations Of Data Fiduciary",
-      "start": 7611,
-      "end": 26146,
+      "start": 6663,
+      "end": 24945,
       "children": [
         {
           "kind": "section",
           "label": "4",
-          "title": null,
-          "start": 7662,
-          "end": 8031
+          "title": "Grounds for processing personal data",
+          "start": 6714,
+          "end": 7081
         },
         {
           "kind": "section",
           "label": "5",
-          "title": null,
-          "start": 8031,
-          "end": 10328
+          "title": "Notice",
+          "start": 7083,
+          "end": 9366
         },
         {
           "kind": "section",
           "label": "6",
-          "title": null,
-          "start": 10328,
-          "end": 15121
+          "title": "Consent",
+          "start": 9368,
+          "end": 14102
         },
         {
           "kind": "section",
           "label": "7",
-          "title": null,
-          "start": 15121,
-          "end": 19221
+          "title": "Certain legitimate uses",
+          "start": 14104,
+          "end": 18176
         },
         {
           "kind": "section",
           "label": "8",
-          "title": null,
-          "start": 19221,
-          "end": 23176
+          "title": "General obligations of Data Fiduciary",
+          "start": 18178,
+          "end": 21984
         },
         {
           "kind": "section",
           "label": "9",
-          "title": null,
-          "start": 23176,
-          "end": 24559
+          "title": "Processing of personal data of children",
+          "start": 21986,
+          "end": 23367
         },
         {
           "kind": "section",
           "label": "10",
-          "title": null,
-          "start": 24559,
-          "end": 26146
+          "title": "Additional obligations of Significant Data Fiduciary",
+          "start": 23369,
+          "end": 24945
         }
       ]
     },
@@ -98,43 +98,43 @@
       "kind": "chapter",
       "label": "III",
       "title": "Rights And Duties Of Data Principal",
-      "start": 26146,
-      "end": 30783,
+      "start": 24947,
+      "end": 29379,
       "children": [
         {
           "kind": "section",
           "label": "11",
-          "title": null,
-          "start": 26204,
-          "end": 27688
+          "title": "Right to access information about personal data",
+          "start": 25005,
+          "end": 26302
         },
         {
           "kind": "section",
           "label": "12",
-          "title": null,
-          "start": 27688,
-          "end": 28619
+          "title": "Right to correction and erasure of personal data",
+          "start": 26304,
+          "end": 27233
         },
         {
           "kind": "section",
           "label": "13",
-          "title": null,
-          "start": 28619,
-          "end": 29388
+          "title": "Right of grievance redressal",
+          "start": 27235,
+          "end": 28002
         },
         {
           "kind": "section",
           "label": "14",
-          "title": null,
-          "start": 29388,
-          "end": 29935
+          "title": "Right to nominate",
+          "start": 28004,
+          "end": 28549
         },
         {
           "kind": "section",
           "label": "15",
-          "title": null,
-          "start": 29935,
-          "end": 30783
+          "title": "Duties of Data Principal",
+          "start": 28551,
+          "end": 29379
         }
       ]
     },
@@ -142,22 +142,22 @@
       "kind": "chapter",
       "label": "IV",
       "title": "Special Provisions",
-      "start": 30783,
-      "end": 35842,
+      "start": 29381,
+      "end": 34219,
       "children": [
         {
           "kind": "section",
           "label": "16",
-          "title": null,
-          "start": 30824,
-          "end": 31337
+          "title": "Processing of personal data outside India",
+          "start": 29421,
+          "end": 29932
         },
         {
           "kind": "section",
           "label": "17",
-          "title": null,
-          "start": 31337,
-          "end": 35842
+          "title": "Exemptions",
+          "start": 29934,
+          "end": 34219
         }
       ]
     },
@@ -165,71 +165,71 @@
       "kind": "chapter",
       "label": "V",
       "title": "Data Protection Board Of India",
-      "start": 35842,
-      "end": 41636,
+      "start": 34221,
+      "end": 39659,
       "children": [
         {
           "kind": "section",
           "label": "18",
-          "title": null,
-          "start": 35893,
-          "end": 36490
+          "title": "Establishment of Board",
+          "start": 34272,
+          "end": 34867
         },
         {
           "kind": "section",
           "label": "19",
-          "title": null,
-          "start": 36490,
-          "end": 37279
+          "title": "Composition and qualifications for appointment of Chairperson and Members",
+          "start": 34869,
+          "end": 35656
         },
         {
           "kind": "section",
           "label": "20",
-          "title": null,
-          "start": 37279,
-          "end": 37625
+          "title": "Salary, allowances payable to and term of office",
+          "start": 35658,
+          "end": 35997
         },
         {
           "kind": "section",
           "label": "21",
-          "title": null,
-          "start": 37625,
-          "end": 38368
+          "title": "Disqualifications for appointment and continuation as Chairperson and Members of Board",
+          "start": 35999,
+          "end": 36727
         },
         {
           "kind": "section",
           "label": "22",
-          "title": null,
-          "start": 38368,
-          "end": 39447
+          "title": "Resignation by Members and filling of vacancy",
+          "start": 36729,
+          "end": 37806
         },
         {
           "kind": "section",
           "label": "23",
-          "title": null,
-          "start": 39447,
-          "end": 40280
+          "title": "Proceedings of Board",
+          "start": 37808,
+          "end": 38639
         },
         {
           "kind": "section",
           "label": "24",
-          "title": null,
-          "start": 40280,
-          "end": 40568
+          "title": "Officers and employees of Board",
+          "start": 38641,
+          "end": 38927
         },
         {
           "kind": "section",
           "label": "25",
-          "title": null,
-          "start": 40568,
-          "end": 41142
+          "title": "Members and officers to be public servants",
+          "start": 38929,
+          "end": 39165
         },
         {
           "kind": "section",
           "label": "26",
-          "title": null,
-          "start": 41142,
-          "end": 41636
+          "title": "Powers of Chairperson",
+          "start": 39167,
+          "end": 39659
         }
       ]
     },
@@ -237,22 +237,22 @@
       "kind": "chapter",
       "label": "VI",
       "title": "Powers, Functions And Procedure To Be Followed By Board",
-      "start": 41636,
-      "end": 46692,
+      "start": 39661,
+      "end": 44697,
       "children": [
         {
           "kind": "section",
           "label": "27",
-          "title": null,
-          "start": 41714,
-          "end": 43867
+          "title": "Powers and functions of Board",
+          "start": 39738,
+          "end": 41889
         },
         {
           "kind": "section",
           "label": "28",
-          "title": null,
-          "start": 43867,
-          "end": 46692
+          "title": "Procedure to be followed by Board",
+          "start": 41891,
+          "end": 44697
         }
       ]
     },
@@ -260,36 +260,36 @@
       "kind": "chapter",
       "label": "VII",
       "title": "Appeal And Alternate Dispute Resolution",
-      "start": 46692,
-      "end": 51009,
+      "start": 44699,
+      "end": 48845,
       "children": [
         {
           "kind": "section",
           "label": "29",
-          "title": null,
-          "start": 46755,
-          "end": 49095
+          "title": "Appeal to Appellate Tribunal",
+          "start": 44761,
+          "end": 46931
         },
         {
           "kind": "section",
           "label": "30",
-          "title": null,
-          "start": 49095,
-          "end": 49552
+          "title": "Orders passed by Appellate Tribunal to be executable as decree",
+          "start": 46933,
+          "end": 47388
         },
         {
           "kind": "section",
           "label": "31",
-          "title": null,
-          "start": 49552,
-          "end": 49861
+          "title": "Alternate dispute resolution",
+          "start": 47390,
+          "end": 47697
         },
         {
           "kind": "section",
           "label": "32",
-          "title": null,
-          "start": 49861,
-          "end": 51009
+          "title": "Voluntary undertaking",
+          "start": 47699,
+          "end": 48845
         }
       ]
     },
@@ -297,22 +297,22 @@
       "kind": "chapter",
       "label": "VIII",
       "title": "Penalties And Adjudication",
-      "start": 51009,
-      "end": 52336,
+      "start": 48847,
+      "end": 50126,
       "children": [
         {
           "kind": "section",
           "label": "33",
-          "title": null,
-          "start": 51060,
-          "end": 52203
+          "title": "Penalties",
+          "start": 48897,
+          "end": 49993
         },
         {
           "kind": "section",
           "label": "34",
-          "title": null,
-          "start": 52203,
-          "end": 52336
+          "title": "Crediting sums realised by way of penalties to Consolidated Fund of India",
+          "start": 49995,
+          "end": 50126
         }
       ]
     },
@@ -320,82 +320,82 @@
       "kind": "chapter",
       "label": "IX",
       "title": "Miscellaneous",
-      "start": 52336,
-      "end": 63143,
+      "start": 50128,
+      "end": 59163,
       "children": [
         {
           "kind": "section",
           "label": "35",
-          "title": null,
-          "start": 52371,
-          "end": 52664
+          "title": "Protection of action taken in good faith",
+          "start": 50163,
+          "end": 50454
         },
         {
           "kind": "section",
           "label": "36",
-          "title": null,
-          "start": 52664,
-          "end": 52832
+          "title": "Power to call for information",
+          "start": 50456,
+          "end": 50622
         },
         {
           "kind": "section",
           "label": "37",
-          "title": null,
-          "start": 52832,
-          "end": 54435
+          "title": "Power of Central Government to issue directions",
+          "start": 50624,
+          "end": 51945
         },
         {
           "kind": "section",
           "label": "38",
-          "title": null,
-          "start": 54435,
-          "end": 54763
+          "title": "Consistency with other laws",
+          "start": 51947,
+          "end": 52273
         },
         {
           "kind": "section",
           "label": "39",
-          "title": null,
-          "start": 54763,
-          "end": 55111
+          "title": "Bar of jurisdiction",
+          "start": 52275,
+          "end": 52621
         },
         {
           "kind": "section",
           "label": "40",
-          "title": null,
-          "start": 55111,
-          "end": 58788
+          "title": "Power to make rules",
+          "start": 52623,
+          "end": 56280
         },
         {
           "kind": "section",
           "label": "41",
-          "title": null,
-          "start": 58788,
-          "end": 59646
+          "title": "Laying of rules and certain notifications",
+          "start": 56282,
+          "end": 57138
         },
         {
           "kind": "section",
           "label": "42",
-          "title": null,
-          "start": 59646,
-          "end": 60077
+          "title": "Power to amend Schedule",
+          "start": 57140,
+          "end": 57569
         },
         {
           "kind": "section",
           "label": "43",
-          "title": null,
-          "start": 60077,
-          "end": 60641
+          "title": "Power to remove difficulties",
+          "start": 57571,
+          "end": 58133
         },
         {
           "kind": "section",
           "label": "44",
-          "title": null,
-          "start": 60641,
-          "end": 63143
+          "title": "Amendments to certain Acts",
+          "start": 58135,
+          "end": 59163
         }
       ]
     }
   ],
-  "title_status": "unresolved",
-  "title_note": "Marginal notes in the Gazette PDF are interleaved with body text by the extraction layer, so official section headings are not recovered automatically. Section numbers, text and offsets are reliable; titles require a curation pass against the printed Gazette."
+  "title_status": "resolved",
+  "title_note": "Official section headings recovered directly from Gazette PDF marginal notes using column geometry; full sub-provision tree is stored in statute_tree.json."
 }
