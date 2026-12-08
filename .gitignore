@@ -23,6 +23,7 @@ htmlcov/
 # Secrets and local configuration
 .env
 .env.*
+!.env.example
 
 # Editors and operating systems
 .DS_Store
