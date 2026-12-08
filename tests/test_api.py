@@ -147,3 +147,33 @@ def test_unknown_corpus_slug_returns_404(client: TestClient) -> None:
     response = client.post("/v1/analyses/corpus/not-a-source")
 
     assert response.status_code == 404
+
+
+def test_text_analysis_returns_traceable_report(client: TestClient) -> None:
+    response = client.post(
+        "/v1/analyses/text",
+        json={
+            "title": "Sample App Policy",
+            "publisher": "Sample Pvt Ltd",
+            "text": (
+                "# Sample App Privacy Policy\n\n"
+                "Last updated on July 25, 2025.\n\n"
+                "We collect your email address and precise location data.\n\n"
+                "We share personal data with third party advertising partners."
+            ),
+        },
+    )
+
+    assert response.status_code == 201
+    body = response.json()
+    assert body["metadata"]["source_type"] == "text_input"
+    assert body["metadata"]["title"] == "Sample App Policy"
+    assert body["metadata"]["publisher"] == "Sample Pvt Ltd"
+    assert body["metadata"]["effective_date"] == "July 25, 2025"
+    assert body["observations"]
+
+
+def test_text_analysis_rejects_whitespace_only(client: TestClient) -> None:
+    response = client.post("/v1/analyses/text", json={"text": "   \n  "})
+
+    assert response.status_code == 422

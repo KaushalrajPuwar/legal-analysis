@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.corpus import list_entries, load_document
 from app.domain import AnalysisReport
-from app.ingestion import fetch_url, read_pdf_upload
+from app.ingestion import fetch_url, ingest_plain_text, read_pdf_upload
 from app.service import analyse_document
 from app.store import AnalysisStore
 
@@ -21,6 +21,12 @@ DEFAULT_RETENTION_HOURS = 24
 
 class URLAnalysisRequest(BaseModel):
     url: str = Field(min_length=8, max_length=2048)
+
+
+class TextAnalysisRequest(BaseModel):
+    text: str = Field(min_length=1)
+    title: str | None = Field(default=None, max_length=300)
+    publisher: str | None = Field(default=None, max_length=300)
 
 
 def _store_from_environment() -> AnalysisStore:
@@ -80,6 +86,16 @@ def create_app(store: AnalysisStore | None = None) -> FastAPI:
     @app.post("/v1/analyses/pdf", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     async def analyse_pdf(file: UploadFile = File(...)) -> AnalysisReport:
         document = await read_pdf_upload(file)
+        store: AnalysisStore = app.state.store
+        return analyse_document(document, store=store, retention_hours=store.retention_hours)
+
+    @app.post("/v1/analyses/text", response_model=AnalysisReport, status_code=201, tags=["analyses"])
+    def analyse_text(request: TextAnalysisRequest) -> AnalysisReport:
+        document = ingest_plain_text(
+            request.text,
+            title=request.title,
+            publisher=request.publisher,
+        )
         store: AnalysisStore = app.state.store
         return analyse_document(document, store=store, retention_hours=store.retention_hours)
 

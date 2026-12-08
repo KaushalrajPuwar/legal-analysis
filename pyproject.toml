@@ -11,6 +11,7 @@ dependencies = [
     "pydantic>=2.8,<3",
     "pymupdf>=1.25,<2",
     "python-multipart>=0.0.9,<1",
+    "trafilatura>=2.4.0",
     "uvicorn[standard]>=0.30,<1",
 ]
 

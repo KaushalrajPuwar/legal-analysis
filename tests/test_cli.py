@@ -26,3 +26,19 @@ def test_cli_rejects_missing_file(tmp_path: Path, capsys) -> None:
 
     assert exit_code == 2
     assert "No such file" in capsys.readouterr().err
+
+
+def test_cli_analyses_plain_text_file(tmp_path: Path, capsys) -> None:
+    policy = tmp_path / "policy.md"
+    policy.write_text(
+        "# Privacy Policy\n\nLast updated: July 25, 2025.\n\nWe collect your personal information.\n",
+        encoding="utf-8",
+    )
+
+    exit_code = main(["--text", "--no-store", str(policy)])
+    output = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 0
+    assert output["metadata"]["source_type"] == "text_input"
+    assert output["metadata"]["effective_date"] == "July 25, 2025"
+    assert output["observations"]

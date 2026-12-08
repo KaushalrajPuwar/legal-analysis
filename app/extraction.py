@@ -88,7 +88,9 @@ PRACTICE_CUES: list[tuple[PracticeType, re.Pattern[str]]] = [
     ),
 ]
 
-SENTENCE_PATTERN = re.compile(r"[^.!?]+(?:[.!?]+|$)")
+# Split on terminal punctuation OR blank-line (\n\n) block boundaries so
+# unpunctuated list items and table cells never merge into the next block.
+SENTENCE_PATTERN = re.compile(r"(?:[^\n.!?]|\n(?!\n))+(?:[.!?]+|(?=\n\n)|$)")
 ABBREVIATIONS = (
     "e.g.",
     "i.e.",

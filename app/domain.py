@@ -26,6 +26,14 @@ class DocumentKind(StrEnum):
     UNKNOWN = "unknown"
 
 
+class BlockKind(StrEnum):
+    HEADING = "heading"
+    PARAGRAPH = "paragraph"
+    LIST_ITEM = "list_item"
+    TABLE_CELL = "table_cell"
+    DEFINITION = "definition"
+
+
 class PracticeType(StrEnum):
     DATA_COLLECTION = "data_collection"
     DATA_USE = "data_use"
@@ -91,6 +99,7 @@ class DocumentMetadata(BaseModel):
     retrieved_at: str
     title: str | None = None
     publisher: str | None = None
+    effective_date: str | None = None
     content_sha256: str
     document_kind: DocumentKind
     page_count: int | None = Field(default=None, ge=1)

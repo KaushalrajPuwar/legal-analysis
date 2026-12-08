@@ -38,6 +38,7 @@ def analyse_document(
             retrieved_at=document.retrieved_at,
             title=document.title,
             publisher=document.publisher,
+            effective_date=document.effective_date,
             content_sha256=document.content_sha256,
             document_kind=kind,
             page_count=document.page_count,
