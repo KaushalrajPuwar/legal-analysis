@@ -103,8 +103,8 @@ Configuration (via `.env` or environment variables — see `.env.example`):
 | `CLAUSE_MERGE_THRESHOLD` | `0.55` | Calibrated `P(continue_same_clause)` threshold |
 | `CLAUSE_MAX_UNITS` | `8` | Upper bound on merged units per clause |
 | `CLAUSE_WINDOW_UNITS` | `12` | Sliding window size for Pass 3A boundary calls |
-| `MAP_SECTION_THRESHOLD` | `0.45` | Stage 5A coarse DPDP section routing threshold |
-| `MAP_LEAF_THRESHOLD` | `0.50` | Stage 5B leaf pinning threshold |
+| `MAP_SECTION_THRESHOLD` | `0.40` | Stage 5A coarse DPDP section routing threshold |
+| `MAP_LEAF_THRESHOLD` | `0.40` | Stage 5B leaf pinning threshold |
 | `MAP_VERIFY_THRESHOLD` | `0.45` | Stage 5C leaf-centric clause verification threshold |
 | `MAP_ABSTAIN_THRESHOLD` | `0.35` | Stage 5C minimum confidence before forcing `unclear_abstain` |
 

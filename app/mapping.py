@@ -44,8 +44,8 @@ from app.domain import (
 )
 from app.statute import StatuteNode, StatuteNodeKind, StatuteTree
 
-DEFAULT_SECTION_THRESHOLD = 0.45
-DEFAULT_LEAF_THRESHOLD = 0.50
+DEFAULT_SECTION_THRESHOLD = 0.40
+DEFAULT_LEAF_THRESHOLD = 0.40
 DEFAULT_VERIFY_THRESHOLD = 0.45
 DEFAULT_ABSTAIN_THRESHOLD = 0.35
 DEFAULT_SKIP_SCOPE_THRESHOLD = 0.45
@@ -260,23 +260,20 @@ def _build_leaf_questions(
 ) -> dict[str, DecisionQuestion]:
     """Build packed Pass 5B leaf-pinning questions for leaves in triggered sections."""
     questions: dict[str, DecisionQuestion] = {}
-    for sec, leaf in triggered_leaves:
-        rule_text = _truncate(leaf.resolved_text, 440)
+    for _sec, leaf in triggered_leaves:
+        rule_text = _truncate(leaf.resolved_text, 240)
         def_hint = ""
         if "child" in leaf.defined_terms and "child" in tree.definitions:
-            def_hint = " [DPDP s2(f): child = individual under 18 years.]"
-        elif "personal data breach" in leaf.defined_terms:
-            def_hint = " [DPDP s2(u): personal data breach = unauthorised processing or accidental disclosure/loss.]"
+            def_hint = " (child = under 18)"
 
         questions[f"leaf_{leaf.node_id}"] = DecisionQuestion(
             type="noul",
             instructions=(
-                f"Does this policy clause address, touch on, or potentially conflict with DPDP Act "
-                f"{leaf.citation} ({sec.title or sec.citation}): {rule_text}{def_hint}"
+                f"Does this policy clause relate to DPDP {leaf.citation}: {rule_text}{def_hint}"
             ),
             criteria={
-                "true": f"Policy clause relates directly to, addresses, or contradicts {leaf.citation}.",
-                "false": f"Policy clause is about a different rule and does not apply to {leaf.citation}.",
+                "true": f"Clause addresses, touches, or conflicts with {leaf.citation}.",
+                "false": f"Clause is unrelated to {leaf.citation}.",
             },
         )
     return questions

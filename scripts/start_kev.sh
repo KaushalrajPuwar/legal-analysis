@@ -16,9 +16,10 @@ fi
 KEV_RUN_ID="${KEV_RUN_ID:-jaredpalmer/kev-0.8b}"
 KEV_PORT="${KEV_PORT:-8009}"
 
-if [[ ! -d "${KEV_DIR}/.git" ]]; then
+if [[ ! -d "${KEV_DIR}/kev" ]]; then
   mkdir -p "${ROOT_DIR}/.tools"
   git clone --depth 1 https://github.com/jaredpalmer/kev.git "${KEV_DIR}"
+  rm -rf "${KEV_DIR}/runs" "${KEV_DIR}/evals" "${KEV_DIR}/.git" "${KEV_DIR}/playground" "${KEV_DIR}/space" "${KEV_DIR}/experiments"
 fi
 
 cd "${KEV_DIR}"
