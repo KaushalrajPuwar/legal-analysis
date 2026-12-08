@@ -96,21 +96,19 @@ MULTI_DOT_ABBREV_RE = re.compile(r"(?:^|[\s(\[\"'])(?:[A-Za-z]\.){1,4}[A-Za-z]$"
 PUNCT_BOUNDARY_RE = re.compile(r"([.!?]+)([\"'”’\)\]]*)(?=\s|$)")
 
 SCOPE_CRITERIA: dict[str, str] = {
-    ClauseScope.APPLICABLE.value: (
-        "Active privacy disclosure, data practice, user right, or legal obligation "
-        "applying to Indian or global users of this service."
+    ClauseScope.FOREIGN_JURISDICTION.value: (
+        "Jurisdiction-specific addendum or notice restricted to users in a country or region "
+        "outside India (e.g., Australia, EU/EEA, UK, US states, Brazil, Japan), even if it states a rule."
     ),
     ClauseScope.DEFINITION.value: (
-        "Pure glossary entry or term definition explaining what a word or phrase means, "
-        "rather than stating an active company data practice."
-    ),
-    ClauseScope.FOREIGN_JURISDICTION.value: (
-        "Jurisdiction-specific supplemental notice applying strictly to users outside India "
-        "(for example Australia, Japan, South Africa, EU/EEA, UK, Brazil, or US states)."
+        "Glossary or key-terms entry defining what a word, phrase, or technical concept means."
     ),
     ClauseScope.BOILERPLATE.value: (
-        "Navigation link, UI prompt, promotional banner, or generic non-substantive filler "
-        "with no concrete legal or data-practice rule."
+        "Navigation link, 'Learn more' pointer, UI prompt, or generic filler stating no substantive rule."
+    ),
+    ClauseScope.APPLICABLE.value: (
+        "Substantive privacy or legal rule, data practice, consent requirement, or user right "
+        "applying generally or to users in India."
     ),
 }
 
@@ -303,6 +301,10 @@ def _boundary_probabilities(
                     f"or data practice as [U{local_i}] (including an elaboration or bullet item "
                     f"continuing [U{local_i}]), rather than starting a distinct clause?"
                 ),
+                criteria={
+                    "true": "Same legal rule, data practice, or direct elaboration/list item of the previous unit.",
+                    "false": "Starts a separate rule, obligation, right, or distinct data-practice topic.",
+                },
             )
 
         response = client.decide(state=state, questions=questions)
@@ -364,8 +366,8 @@ def _classify_scope(
             "scope": DecisionQuestion(
                 type="choice",
                 instructions=(
-                    "Classify the scope of this clause for evaluating privacy and data-protection "
-                    "practices for an Indian user."
+                    "Classify this clause into one mutually exclusive scope using both "
+                    "its Section path and Clause text."
                 ),
                 criteria=SCOPE_CRITERIA,
             )

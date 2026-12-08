@@ -3,46 +3,47 @@
 Evidence-preserving analysis of privacy policies and terms documents under India's
 Digital Personal Data Protection Act, 2023.
 
-The system reads a policy supplied as a public URL, a PDF, or a curated corpus source,
-preserves exact source locations, extracts structured data-practice statements, assigns
-a transparent user-impact severity, and returns a report that can be audited line by
-line.
+The system ingests a policy supplied as a public URL, a PDF upload, pasted plain text,
+or a curated corpus source; builds a publisher-agnostic section hierarchy; forms
+verbatim-anchored logical clauses and tags their scope using a local System One
+decision model (**Kev**); and returns an auditable report.
 
 The corpus contains the DPDP Act 2023 and three real privacy policies: Google, Eternal
 (formerly Zomato) and TikTok. See [`corpus/README.md`](corpus/README.md).
 
-![Core runtime architecture](docs/diagrams/architecture.png)
-
-The full architecture, the UML class model and the design rationale are in
-[`docs/architecture.md`](docs/architecture.md).
-
-It deliberately does **not** issue legal conclusions. The official DPDP corpus and
-evidence-linking layer are the next milestone; until they exist, every observation
-carries `legal_mapping_status: "not_available"`.
+It deliberately does **not** issue legal verdicts. Indexing the DPDP Act into its
+statutory leaf tree and mapping policy clauses onto DPDP provisions are the next
+milestones; until they exist, every clause carries
+`legal_mapping_status: "not_available"`.
 
 ## What is implemented
 
 | Capability | Status |
 |---|---|
-| Curated corpus with structural indices | Implemented: 1 statute, 3 policies |
-| Public URL ingestion (HTML and PDF) | Implemented, SSRF guarded |
-| PDF upload ingestion | Implemented |
-| Canonical text with page, section and character offsets | Implemented |
-| Deterministic sentence-level practice extraction | Implemented |
-| Data-category detection | Implemented |
-| User-impact severity rubric with factors | Implemented |
-| Evidence-strength heuristic | Implemented |
-| Ephemeral analysis storage and expiry | Implemented, SQLite |
-| Report API with create/read/delete | Implemented |
-| Official DPDP corpus retrieval | Not yet |
-| Legal evidence linking | Not yet |
-| Model-based extraction | Not yet |
-| Frontend | Not yet |
-| OCR for scanned PDFs | Not yet |
+| Stage 1 — URL (`trafilatura` + BeautifulSoup fallback, SSRF guarded), PDF (`PyMuPDF`), plain text, and corpus ingestion | Implemented |
+| Stage 1 — Unified `\n\n` canonical text, `BlockKind`, `heading_level`, `effective_date` extraction | Implemented |
+| Stage 2 — Universal stack-based `SectionNode` tree, `section_path` breadcrumbs, `DocumentKind` classification | Implemented |
+| Stage 3 — Abbreviation-safe atomic unit splitter + Kev (`/v1/systemone`) clause formation & scope tagging | Implemented |
+| Ephemeral analysis storage and expiry | Implemented, SQLite WAL |
+| Report API (`corpus`, `url`, `pdf`, `text`, `get`, `delete`) & CLI | Implemented |
+| DPDP Act 2023 statutory leaf tree (Sections 4–17) | Next |
+| Bidirectional clause ↔ DPDP retrieval, linking & abstention | Planned |
+| Tree roll-up, citizen impact summary & Frontend UI | Planned |
+| OCR for scanned PDFs | Deferred |
 
 ## Quickstart
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+1. Copy `.env.example` to `.env` (defaults to `jaredpalmer/kev-0.8b` on port `8009`;
+   swap `KEV_BASE_URL` / `KEV_RUN_ID` when moving to a lab GPU with `kev-4b` or `kev-9b`).
+2. Start the local Kev decision-model server in one terminal:
+
+```bash
+bash scripts/start_kev.sh
+```
+
+3. Start the Legal Analysis API in another terminal:
 
 ```bash
 uv sync
@@ -59,14 +60,13 @@ curl -s http://127.0.0.1:8000/v1/corpus
 curl -s -X POST http://127.0.0.1:8000/v1/analyses/corpus/zomato-privacy
 ```
 
-Run the command-line analyser without starting the server:
+Run a fast Stage 3 smoke test against a live Kev server:
 
 ```bash
-uv run python -m app.cli --list-corpus
-uv run python -m app.cli --corpus zomato-privacy --no-store
+uv run python scripts/smoke_kev.py --corpus zomato-privacy --max-sections 3
 ```
 
-Run the checks:
+Run the checks (offline — uses injected `StubDecisionClient`):
 
 ```bash
 uv run pytest
@@ -82,108 +82,59 @@ uv run ruff check .
 | `POST` | `/v1/analyses/corpus/{slug}` | Analyse a corpus source |
 | `POST` | `/v1/analyses/pdf` | Analyse an uploaded PDF |
 | `POST` | `/v1/analyses/url` | Analyse a public policy URL |
+| `POST` | `/v1/analyses/text` | Analyse pasted policy text or Markdown |
 | `GET` | `/v1/analyses/{id}` | Retrieve a report |
 | `DELETE` | `/v1/analyses/{id}` | Delete a report immediately |
 
-Configuration:
+Configuration (via `.env` or environment variables — see `.env.example`):
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `LEGAL_ANALYSIS_DB` | `./legal_analysis.sqlite3` | Analysis store path |
 | `ANALYSIS_RETENTION_HOURS` | `24` | Report lifetime |
+| `KEV_BASE_URL` | `http://127.0.0.1:8009` | Kev `/v1/systemone` server URL |
+| `KEV_MODEL` | `kev-latest` | Model name sent to `/v1/systemone` |
+| `KEV_RUN_ID` | `jaredpalmer/kev-0.8b` | Checkpoint loaded by `scripts/start_kev.sh` |
+| `KEV_TIMEOUT_SECONDS` | `60` | HTTP timeout for Kev requests |
+| `CLAUSE_MERGE_THRESHOLD` | `0.55` | Calibrated `P(continue_same_clause)` threshold |
+| `CLAUSE_MAX_UNITS` | `8` | Upper bound on merged units per clause |
+| `CLAUSE_WINDOW_UNITS` | `12` | Sliding window size for Pass 3A boundary calls |
 
-## How a report is produced
+## Pipeline
 
 ```text
-URL, PDF or corpus source
+URL, PDF, plain text or corpus source
    |
    v
-ingestion      canonical text + blocks (page, section, heading flag, offsets)
+Stage 1 (ingestion)   canonical text + typed DocumentBlocks (block_kind, heading_level, offsets)
    |
    v
-extraction     one dominant practice per sentence, with a verbatim quote
+Stage 2 (structure)   nested SectionNode tree + section_path breadcrumbs + DocumentKind
    |
    v
-severity       rule-based user-impact level + factors
+Stage 3 (clauses)     abbreviation-safe atomic units -> Kev Pass 3A (clause boundaries)
+                      -> Kev Pass 3B (scope: applicable | definition | foreign | boilerplate)
    |
    v
-report         persisted, expiry-bound, source-traceable
+report                verbatim-checked (text[start:end] == quote), persisted, 24h expiry
 ```
-
-Three invariants are enforced in code and tests:
-
-1. Every observation contains at least one source span.
-2. Every source span is an exact substring of the canonical document text.
-3. Heading blocks never become observations, and document text is never treated as
-   an instruction.
-
-## Design decisions
-
-**Sentence-level decision list instead of token windows.** A policy sentence usually
-describes one practice. Classifying each sentence by a prioritised cue list avoids
-reporting a sharing clause as data collection merely because it contains the word
-"process". The quote is the whole sentence, so a reviewer can verify it directly.
-
-**User-impact severity is separate from legal analysis.** Severity answers "how much
-could this practice matter to a person", not "is this lawful". The rubric is a small
-set of explicit rules, so every score can be explained and corrected.
-
-**Evidence strength is a separate field.** It describes how much context the extracted
-statement provides. It is not a probability and not a legal sufficiency measure.
-
-**Ephemeral by default.** Reports carry an expiry timestamp, expired rows are removed
-at startup and on demand, and deletion is immediate. Document text is not written to
-logs.
-
-**SQLite behind a narrow store interface.** The prototype needs no infrastructure.
-The interface is small enough to replace with PostgreSQL and `pgvector` when the
-official corpus and retrieval layer arrive.
-
-**URL fetching is treated as hostile input.** Only HTTP(S), no credentials, standard
-ports, public DNS results and public peer addresses, bounded redirects, bounded size
-and timeouts.
 
 ## Layout
 
 ```text
 app/
-  corpus.py       load curated sources into the pipeline
-  domain.py       report and observation models
-  ingestion.py    URL and PDF ingestion, offsets, headings
-  extraction.py   sentence classification and observation building
-  severity.py     category detection and the user-impact rubric
-  service.py      composition, span invariant, optional persistence
-  store.py        SQLite store with retention
-  main.py         FastAPI application factory
+  domain.py       clause, span, metadata and report models
+  security.py     SSRF URL validation
+  ingestion.py    URL (trafilatura + BS4), PDF (PyMuPDF) and plain-text ingestion
+  corpus.py       curated corpus loader
+  structure.py    Stage 2 SectionNode tree and DocumentKind classification
+  decision.py     Kev (/v1/systemone) HTTP client and test stub
+  clauses.py      Stage 3 atomic unit splitter, Pass 3A clause formation, Pass 3B scope
+  service.py      pipeline composition, span invariant gate, optional persistence
+  store.py        SQLite WAL store with retention
+  main.py         FastAPI application factory (returns 503 if Kev is unavailable)
   cli.py          local analysis command
-corpus/           DPDP Act and three real privacy policies, with indices
-docs/
-  architecture.md complete architecture and implementation record
-  diagrams/       architecture and UML images with their Mermaid sources
-scripts/          sample PDF generator
-tests/            ingestion, extraction, severity, security, storage, API
+corpus/           DPDP Act 2023 and three real privacy policies, with indices
+scripts/          corpus builder, Kev launcher and live smoke test
+tests/            ingestion, fetch, security, structure, decision, clauses, store, API, CLI
 ```
-
-## Known limitations
-
-- Pattern-based extraction misses paraphrases, negation subtleties and cross-sentence
-  context. The next step is a schema-constrained model extractor behind the same
-  output contract, evaluated against a labelled set.
-- One practice is assigned per sentence. A sentence covering both collection and use
-  is reported once, under the higher-priority practice.
-- Scanned PDFs require OCR, which is not enabled.
-- Severity is a product heuristic, not legal advice.
-- Extraction precision on real policies is unmeasured. Noun forms and coordinated verbs
-  still produce false positives; the evaluation set is the next milestone.
-- The official DPDP Act, rules and guidance are not yet indexed, so no observation is
-  linked to a statutory provision.
-
-## Next milestones
-
-1. Curated, versioned official DPDP corpus with legal-unit chunking and a source
-   registry.
-2. Hybrid lexical and vector retrieval with a cross-encoder reranker.
-3. Evidence linking with abstention when support is insufficient.
-4. Labelled evaluation sets for extraction, retrieval, linking and end-to-end reports.
-5. Model-based extraction behind the existing schema, with the deterministic
-   extractor retained as a baseline.

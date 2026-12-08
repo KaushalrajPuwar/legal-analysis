@@ -15,6 +15,7 @@ import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -157,6 +158,9 @@ class KevHttpClient:
             "questions": {qid: q.to_payload() for qid, q in questions.items()},
         }
         client_kwargs: dict[str, object] = {"timeout": self.timeout_seconds}
+        host = (urlsplit(self.base_url).hostname or "").lower()
+        if host in {"127.0.0.1", "localhost", "::1"}:
+            client_kwargs["trust_env"] = False
         if self._transport is not None:
             client_kwargs["transport"] = self._transport
 
@@ -194,6 +198,25 @@ class KevHttpClient:
             model=str(body.get("model", self.model)),
             latency_ms=float(latency) if latency is not None else None,
         )
+
+    def health(self) -> dict[str, object]:
+        """Query ``GET /v1/models`` to verify the Kev server and active checkpoint."""
+        endpoint = f"{self.base_url}/v1/models"
+        client_kwargs: dict[str, object] = {"timeout": min(self.timeout_seconds, 10.0)}
+        host = (urlsplit(self.base_url).hostname or "").lower()
+        if host in {"127.0.0.1", "localhost", "::1"}:
+            client_kwargs["trust_env"] = False
+        if self._transport is not None:
+            client_kwargs["transport"] = self._transport
+        try:
+            with httpx.Client(**client_kwargs) as client:
+                response = client.get(endpoint)
+                response.raise_for_status()
+                return dict(response.json())
+        except (httpx.HTTPError, ValueError) as exc:
+            raise DecisionServiceUnavailableError(
+                f"Decision model server (Kev) is unavailable at {endpoint}: {type(exc).__name__}"
+            ) from exc
 
 
 class StubDecisionClient:

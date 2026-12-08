@@ -19,6 +19,7 @@ htmlcov/
 *.sqlite3-shm
 *.sqlite3-wal
 *.log
+.tools/
 
 # Secrets and local configuration
 .env

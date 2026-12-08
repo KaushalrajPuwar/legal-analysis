@@ -130,3 +130,14 @@ def test_stub_decision_client_handles_noul_and_choice() -> None:
     assert response.answers["q2"].choice == "a"
     assert response.answers["q2"].calibrated_confidence == 0.85
     assert len(stub.calls) == 1
+
+
+def test_kev_http_client_health_check() -> None:
+    client = KevHttpClient(
+        base_url="http://127.0.0.1:8009",
+        transport=httpx.MockTransport(
+            lambda req: httpx.Response(200, json={"models": [{"name": "kev-latest"}]})
+        ),
+    )
+    info = client.health()
+    assert info["models"] == [{"name": "kev-latest"}]
