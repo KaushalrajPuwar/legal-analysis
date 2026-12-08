@@ -55,6 +55,16 @@ uv run uvicorn app.main:app --reload
 
 Interactive API documentation is then at <http://127.0.0.1:8000/docs>.
 
+Start the web workbench (React 19 + TypeScript + Vite + Tailwind CSS v4) in a separate terminal:
+
+```bash
+cd frontend
+pnpm install
+pnpm dev
+```
+
+The UI is served at <http://localhost:5173> and proxies `/v1` and `/health` to `http://127.0.0.1:8000`. The standalone DPDP Act 2023 tree (`/statute`) works immediately even if Kev is stopped.
+
 List the corpus and analyse a real policy:
 
 ```bash
@@ -81,14 +91,18 @@ uv run ruff check .
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/health` | Liveness |
-| `GET` | `/v1/corpus` | List curated corpus sources |
+| `GET` | `/v1/system/status` | API health, Kev reachability, and loaded statute metadata |
+| `GET` | `/v1/corpus` | List curated corpus sources (with scope notes) |
 | `GET` | `/v1/statutes/{slug}` | Retrieve a full verified statutory tree (`dpdp-act-2023`) |
 | `GET` | `/v1/statutes/{slug}/leaves` | List mappable statutory leaves (filterable by `obligation_kind`) |
 | `GET` | `/v1/statutes/{slug}/nodes/{node_id}` | Retrieve a single statutory provision node by canonical ID |
-| `POST` | `/v1/analyses/corpus/{slug}` | Analyse a corpus source |
-| `POST` | `/v1/analyses/pdf` | Analyse an uploaded PDF |
-| `POST` | `/v1/analyses/url` | Analyse a public policy URL |
-| `POST` | `/v1/analyses/text` | Analyse pasted policy text or Markdown |
+| `POST` | `/v1/analyses/corpus/{slug}` | Analyse a corpus source synchronously |
+| `POST` | `/v1/analyses/pdf` | Analyse an uploaded PDF synchronously |
+| `POST` | `/v1/analyses/url` | Analyse a public policy URL synchronously |
+| `POST` | `/v1/analyses/text` | Analyse pasted policy text or Markdown synchronously |
+| `POST` | `/v1/jobs/{corpus\|url\|pdf\|text}` | Start an async analysis job with Stage 1–6 progress tracking |
+| `GET` | `/v1/jobs/{job_id}` | Poll live Stage 1–6 progress and resulting `analysis_id` |
+| `GET` | `/v1/analyses` | List recent non-expired analysis summaries |
 | `GET` | `/v1/analyses/{id}` | Retrieve a report (JSON with `rollup`) |
 | `GET` | `/v1/analyses/{id}/markdown` | Retrieve a citizen-readable Markdown report |
 | `DELETE` | `/v1/analyses/{id}` | Delete a report immediately |
@@ -99,6 +113,7 @@ Configuration (via `.env` or environment variables — see `.env.example`):
 |---|---|---|
 | `LEGAL_ANALYSIS_DB` | `./legal_analysis.sqlite3` | Analysis store path |
 | `ANALYSIS_RETENTION_HOURS` | `24` | Report lifetime |
+| `CORS_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed browser origins |
 | `KEV_BASE_URL` | `http://127.0.0.1:8009` | Kev `/v1/systemone` server URL |
 | `KEV_MODEL` | `kev-latest` | Model name sent to `/v1/systemone` |
 | `KEV_RUN_ID` | `jaredpalmer/kev-0.8b` | Checkpoint loaded by `scripts/start_kev.sh` |

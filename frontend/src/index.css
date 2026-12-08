@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ground: #f7f9f8;
+  --color-surface: #ebf0ee;
+  --color-panel: #ffffff;
+  --color-line: #d7e0de;
+  --color-line-strong: #bccac7;
+
+  --color-ink: #111819;
+  --color-ink-2: #3b4b4e;
+  --color-ink-muted: #55676b;
+
+  --color-accent: #06525c;
+  --color-accent-hover: #044149;
+  --color-accent-soft: #e6f2f3;
+
+  /* Validated dataviz status marks (OKLCH L/C, CVD-safe, >=3:1 vs #fff & #f7f9f8) */
+  --color-st-addressed: #048a7a;
+  --color-st-addressed-bg: #e6f5f2;
+  --color-st-addressed-fg: #055c52;
+
+  --color-st-partial: #cc7700;
+  --color-st-partial-bg: #fcf3e3;
+  --color-st-partial-fg: #854b00;
+
+  --color-st-conflict: #c93135;
+  --color-st-conflict-bg: #fcebeb;
+  --color-st-conflict-fg: #961e21;
+
+  --color-st-unclear: #245cb8;
+  --color-st-unclear-bg: #eaf1fc;
+  --color-st-unclear-fg: #1b448a;
+
+  --color-st-notfound: #cbd6d3;
+  --color-st-notfound-bg: #eef2f1;
+  --color-st-notfound-fg: #4a5c60;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hatch-notfound {
+  background-color: #dce4e2;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(74, 92, 96, 0.18) 4px,
+    rgba(74, 92, 96, 0.18) 6px
+  );
+}
+
+/* Subtle custom scrollbars for split-pane workbench */
+.pane-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb {
+  background-color: #c8d3d0;
+  border-radius: 999px;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #9db0ac;
+}
