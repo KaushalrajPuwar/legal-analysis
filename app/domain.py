@@ -23,6 +23,7 @@ class DocumentKind(StrEnum):
     PRIVACY_POLICY = "privacy_policy"
     TERMS = "terms"
     COMBINED = "combined"
+    STATUTE = "statute"
     UNKNOWN = "unknown"
 
 
@@ -67,6 +68,7 @@ class SourceSpan(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     section: str | None = None
+    section_path: list[str] = Field(default_factory=list)
     page: int | None = Field(default=None, ge=1)
     start: int = Field(ge=0)
     end: int = Field(gt=0)

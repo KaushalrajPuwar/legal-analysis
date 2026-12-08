@@ -6,9 +6,10 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 from app.domain import AnalysisReport, DocumentMetadata
-from app.extraction import classify_document, extract_observations, make_summary
+from app.extraction import extract_observations, make_summary
 from app.ingestion import IngestedDocument
 from app.store import AnalysisStore
+from app.structure import build_structure
 
 LIMITATIONS = [
     "Practice extraction uses deterministic patterns and will miss paraphrases and context.",
@@ -25,8 +26,9 @@ def analyse_document(
     retention_hours: int = 24,
 ) -> AnalysisReport:
     created_at = datetime.now(UTC)
-    kind = classify_document(document.text)
-    observations = extract_observations(document)
+    structured = build_structure(document)
+    kind = structured.document_kind
+    observations = extract_observations(document, structured=structured)
 
     report = AnalysisReport(
         analysis_id=str(uuid.uuid4()),
@@ -42,7 +44,7 @@ def analyse_document(
             content_sha256=document.content_sha256,
             document_kind=kind,
             page_count=document.page_count,
-            warnings=document.warnings,
+            warnings=[*document.warnings, *structured.warnings],
         ),
         summary=make_summary(kind, len(observations)),
         observations=observations,

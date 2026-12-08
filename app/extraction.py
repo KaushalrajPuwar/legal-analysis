@@ -18,6 +18,7 @@ import re
 from app.domain import DocumentKind, PracticeObservation, PracticeType, SourceSpan
 from app.ingestion import DocumentBlock, IngestedDocument
 from app.severity import assess_evidence_strength, assess_severity, confidence_for, detect_categories
+from app.structure import StructuredDocument, build_structure, classify_document
 
 DATA_NOUN = (
     r"(?:personal\s+|sensitive\s+|non-personal\s+)?"
@@ -129,23 +130,11 @@ CONTROL_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 
-def classify_document(text: str) -> DocumentKind:
-    lower = text.lower()
-    has_privacy = any(
-        term in lower
-        for term in ("privacy policy", "personal data", "personal information", "data we collect")
-    )
-    has_terms = any(
-        term in lower
-        for term in ("terms and conditions", "terms of service", "terms of use", "governing law")
-    )
-    if has_privacy and has_terms:
-        return DocumentKind.COMBINED
-    if has_privacy:
-        return DocumentKind.PRIVACY_POLICY
-    if has_terms:
-        return DocumentKind.TERMS
-    return DocumentKind.UNKNOWN
+__all__ = [
+    "classify_document",
+    "extract_observations",
+    "make_summary",
+]
 
 
 def _sentences(text: str) -> list[tuple[str, int, int]]:
@@ -208,11 +197,11 @@ def _runs(document: IngestedDocument) -> list[tuple[int, str]]:
     return runs
 
 
-def _block_at(blocks: list[DocumentBlock], offset: int) -> DocumentBlock:
-    for block in blocks:
+def _block_at(blocks: list[DocumentBlock], offset: int) -> tuple[int, DocumentBlock]:
+    for index, block in enumerate(blocks):
         if block.start <= offset < block.end:
-            return block
-    return blocks[-1]
+            return index, block
+    return len(blocks) - 1, blocks[-1]
 
 
 def _classify_sentence(text: str) -> PracticeType | None:
@@ -230,7 +219,11 @@ def _controls(text: str) -> list[str]:
     return [label for label, pattern in CONTROL_PATTERNS.items() if pattern.search(text)]
 
 
-def extract_observations(document: IngestedDocument) -> list[PracticeObservation]:
+def extract_observations(
+    document: IngestedDocument,
+    structured: StructuredDocument | None = None,
+) -> list[PracticeObservation]:
+    structure = structured or build_structure(document)
     observations: list[PracticeObservation] = []
     seen: set[tuple[PracticeType, int]] = set()
 
@@ -246,9 +239,11 @@ def extract_observations(document: IngestedDocument) -> list[PracticeObservation
                 continue
             seen.add(dedupe_key)
 
-            block = _block_at(document.blocks, absolute_start)
+            block_index, block = _block_at(document.blocks, absolute_start)
+            section_path = list(structure.block_paths.get(block_index, ()))
             span = SourceSpan(
                 section=block.section,
+                section_path=section_path,
                 page=block.page,
                 start=absolute_start,
                 end=run_start + end,

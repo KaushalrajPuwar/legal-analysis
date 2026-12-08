@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import re
-import statistics
 from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -474,7 +473,7 @@ def _raw_pdf_page_lines(
     page_dict = page.get_text("dict", sort=True)
     raw_blocks = [block for block in page_dict.get("blocks", []) if block.get("type") == 0]
 
-    sizes: list[float] = []
+    size_weights: Counter[float] = Counter()
     lines: list[_PdfLine] = []
     for block_index, block in enumerate(raw_blocks):
         bbox = block.get("bbox")
@@ -489,7 +488,9 @@ def _raw_pdf_page_lines(
             if not spans:
                 continue
             for span in spans:
-                sizes.append(float(span.get("size", 0)))
+                span_text = clean_text(span.get("text", ""))
+                rounded_size = round(float(span.get("size", 0)) * 2) / 2.0
+                size_weights[rounded_size] += len(span_text)
             text = clean_text("".join(span.get("text", "") for span in spans))
             if not text:
                 continue
@@ -508,7 +509,7 @@ def _raw_pdf_page_lines(
                 )
             )
 
-    body_size = statistics.median(sizes) if sizes else 0.0
+    body_size = size_weights.most_common(1)[0][0] if size_weights else 0.0
     return lines, body_size
 
 
