@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import pymupdf
 
+from app.clauses import extract_clauses
 from app.corpus import load_document
+from app.decision import StubDecisionClient
 from app.domain import DocumentKind
-from app.extraction import extract_observations
 from app.ingestion import ingest_pdf_bytes, ingest_plain_text
 from app.service import analyse_document
 from app.structure import build_structure, classify_document
@@ -50,9 +51,9 @@ def test_combined_and_terms_documents_classify_accurately() -> None:
 def test_stack_tree_builds_nested_section_paths_and_handles_skipped_levels() -> None:
     raw = (
         "## Intro Before H1\n\n"
-        "Opening note.\n\n"
+        "Opening note about this policy.\n\n"
         "# Information We Collect\n\n"
-        "Overview paragraph.\n\n"
+        "Overview paragraph describing data practices.\n\n"
         "### Device Information\n\n"
         "We collect device information including IP address.\n\n"
         "## Sharing\n\n"
@@ -70,8 +71,8 @@ def test_stack_tree_builds_nested_section_paths_and_handles_skipped_levels() -> 
     assert collect_node.children[0].path == ("Information We Collect", "Device Information")
     assert collect_node.end >= collect_node.children[-1].end
 
-    observations = extract_observations(doc, structured=structured)
-    paths = [obs.source_spans[0].section_path for obs in observations]
+    clauses = extract_clauses(structured, client=StubDecisionClient())
+    paths = [clause.source_span.section_path for clause in clauses]
     assert ["Information We Collect", "Device Information"] in paths
     assert ["Information We Collect", "Sharing"] in paths
 
@@ -89,10 +90,10 @@ def test_flat_headingless_document_degrades_gracefully_with_warning() -> None:
     assert structured.warnings
     assert "No section headings detected" in structured.warnings[0]
 
-    report = analyse_document(doc)
+    report = analyse_document(doc, decision_client=StubDecisionClient())
     assert any("No section headings detected" in w for w in report.metadata.warnings)
-    assert report.observations
-    assert all(obs.source_spans[0].section_path == ["Flat Policy"] for obs in report.observations)
+    assert report.clauses
+    assert all(clause.source_span.section_path == ["Flat Policy"] for clause in report.clauses)
 
 
 def test_pdf_heading_font_tiers_build_nested_tree() -> None:
@@ -122,18 +123,20 @@ def test_pdf_heading_font_tiers_build_nested_tree() -> None:
     assert root.children[1].path == ("Privacy Policy", "Sharing")
 
 
-def test_real_corpus_observations_carry_hierarchical_breadcrumbs() -> None:
+def test_real_corpus_clauses_carry_hierarchical_breadcrumbs() -> None:
+    stub = StubDecisionClient()
+
     tiktok = load_document("tiktok-privacy")
-    tiktok_obs = extract_observations(tiktok)
-    tiktok_paths = [obs.source_spans[0].section_path for obs in tiktok_obs]
+    tiktok_clauses = extract_clauses(build_structure(tiktok), client=stub)
+    tiktok_paths = [c.source_span.section_path for c in tiktok_clauses]
     assert any(
         len(path) >= 2 and path[0] == "Supplemental Terms – Jurisdiction-Specific"
         for path in tiktok_paths
     )
 
     google = load_document("google-privacy")
-    google_obs = extract_observations(google)
-    google_paths = [obs.source_spans[0].section_path for obs in google_obs]
+    google_clauses = extract_clauses(build_structure(google), client=stub)
+    google_paths = [c.source_span.section_path for c in google_clauses]
     assert any(len(path) >= 3 for path in google_paths)
 
 

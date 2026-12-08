@@ -4,8 +4,10 @@ from pathlib import Path
 
 import pytest
 
+from app.clauses import extract_clauses
 from app.corpus import DEFAULT_CORPUS_ROOT, get_entry, list_entries, load_document
-from app.extraction import classify_document, extract_observations
+from app.decision import StubDecisionClient
+from app.structure import build_structure
 
 CORPUS = DEFAULT_CORPUS_ROOT
 
@@ -80,17 +82,16 @@ def test_policy_structure_has_headings() -> None:
 def test_corpus_document_is_classified_as_a_policy() -> None:
     document = load_document("zomato-privacy", CORPUS)
 
-    assert classify_document(document.text).value in {"privacy_policy", "combined"}
+    assert build_structure(document).document_kind.value == "privacy_policy"
 
 
-def test_corpus_extraction_produces_traceable_observations() -> None:
+def test_corpus_extraction_produces_traceable_clauses() -> None:
     document = load_document("zomato-privacy", CORPUS)
-    observations = extract_observations(document)
+    clauses = extract_clauses(build_structure(document), client=StubDecisionClient())
 
-    assert observations
-    for observation in observations:
-        for span in observation.source_spans:
-            assert span.matches(document.text), span.quote[:80]
+    assert clauses
+    for clause in clauses:
+        assert clause.source_span.matches(document.text), clause.source_span.quote[:80]
 
 
 def test_tiktok_carries_its_blocking_provenance() -> None:

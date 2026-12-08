@@ -6,6 +6,7 @@ import pymupdf
 import pytest
 
 from app.corpus import load_document
+from app.decision import StubDecisionClient
 from app.ingestion import IngestedDocument
 from app.store import AnalysisStore
 
@@ -51,6 +52,11 @@ def sample_pdf_bytes() -> bytes:
 @pytest.fixture
 def store(tmp_path: Path) -> AnalysisStore:
     return AnalysisStore(tmp_path / "analyses.sqlite3", retention_hours=24)
+
+
+@pytest.fixture
+def decision_client() -> StubDecisionClient:
+    return StubDecisionClient()
 
 
 @pytest.fixture

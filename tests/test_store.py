@@ -5,15 +5,18 @@ from pathlib import Path
 
 import pytest
 
+from app.clauses import count_by_scope, extract_clauses, make_summary
+from app.decision import StubDecisionClient
 from app.domain import AnalysisReport, DocumentMetadata
-from app.extraction import classify_document, extract_observations, make_summary
 from app.ingestion import IngestedDocument
 from app.service import analyse_document
 from app.store import AnalysisStore
+from app.structure import build_structure
 
 
 def _report(document: IngestedDocument, expires_at: str) -> AnalysisReport:
-    kind = classify_document(document.text)
+    structured = build_structure(document)
+    clauses = extract_clauses(structured, client=StubDecisionClient())
     return AnalysisReport(
         analysis_id="analysis-1",
         created_at=datetime.now(UTC).isoformat(),
@@ -24,12 +27,14 @@ def _report(document: IngestedDocument, expires_at: str) -> AnalysisReport:
             retrieved_at=document.retrieved_at,
             title=document.title,
             publisher=document.publisher,
+            effective_date=document.effective_date,
             content_sha256=document.content_sha256,
-            document_kind=kind,
+            document_kind=structured.document_kind,
             page_count=document.page_count,
         ),
-        summary=make_summary(kind, 0),
-        observations=extract_observations(document),
+        summary=make_summary(structured.document_kind, clauses),
+        clauses=clauses,
+        clause_counts_by_scope=count_by_scope(clauses),
         limitations=[],
     )
 
@@ -43,7 +48,7 @@ def test_save_get_and_delete(tmp_path: Path, sample_document: IngestedDocument) 
 
     assert loaded is not None
     assert loaded.analysis_id == report.analysis_id
-    assert loaded.observations
+    assert loaded.clauses
 
     assert store.delete(report.analysis_id) is True
     assert store.get(report.analysis_id) is None
@@ -75,12 +80,17 @@ def test_retention_must_be_positive(tmp_path: Path) -> None:
 
 
 def test_service_persists_and_returns_traceable_report(
-    store: AnalysisStore, sample_document: IngestedDocument
+    store: AnalysisStore,
+    sample_document: IngestedDocument,
+    decision_client: StubDecisionClient,
 ) -> None:
-    report = analyse_document(sample_document, store=store, retention_hours=store.retention_hours)
+    report = analyse_document(
+        sample_document,
+        decision_client=decision_client,
+        store=store,
+    )
 
     assert store.get(report.analysis_id) is not None
     assert report.expires_at > report.created_at
-    for observation in report.observations:
-        for span in observation.source_spans:
-            assert span.matches(sample_document.text)
+    for clause in report.clauses:
+        assert clause.source_span.matches(sample_document.text)

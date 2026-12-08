@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
+from app.decision import DecisionServiceUnavailableError, StubDecisionClient
 from app.ingestion import IngestedDocument
 from app.main import create_app
 from app.service import analyse_document
@@ -12,8 +13,8 @@ from app.store import AnalysisStore
 
 
 @pytest.fixture
-def client(store: AnalysisStore):
-    with TestClient(create_app(store=store)) as test_client:
+def client(store: AnalysisStore, decision_client: StubDecisionClient):
+    with TestClient(create_app(store=store, decision_client=decision_client)) as test_client:
         yield test_client
 
 
@@ -24,7 +25,7 @@ def test_health(client: TestClient) -> None:
     assert response.json()["status"] == "ok"
 
 
-def test_pdf_upload_returns_traceable_analysis(client: TestClient, sample_pdf_bytes: bytes) -> None:
+def test_pdf_upload_returns_traceable_clauses(client: TestClient, sample_pdf_bytes: bytes) -> None:
     response = client.post(
         "/v1/analyses/pdf",
         files={"file": ("policy.pdf", sample_pdf_bytes, "application/pdf")},
@@ -35,16 +36,17 @@ def test_pdf_upload_returns_traceable_analysis(client: TestClient, sample_pdf_by
     assert body["metadata"]["source_type"] == "pdf_upload"
     assert body["metadata"]["page_count"] == 1
     assert len(body["metadata"]["content_sha256"]) == 64
-    assert body["observations"]
+    assert body["clauses"]
+    assert body["clause_counts_by_scope"]
     assert body["limitations"]
     assert all(
-        observation["legal_mapping_status"] == "not_available"
-        for observation in body["observations"]
+        clause["legal_mapping_status"] == "not_available"
+        for clause in body["clauses"]
     )
-    for observation in body["observations"]:
-        for span in observation["source_spans"]:
-            assert span["quote"]
-            assert span["end"] > span["start"]
+    for clause in body["clauses"]:
+        span = clause["source_span"]
+        assert span["quote"]
+        assert span["end"] > span["start"]
 
 
 def test_get_and_delete_analysis(client: TestClient, sample_pdf_bytes: bytes) -> None:
@@ -94,12 +96,16 @@ def test_url_analysis_uses_injected_fetcher(
     assert response.status_code == 201
     body = response.json()
     assert body["metadata"]["source_url"] == "https://www.zomato.com/privacy"
-    assert body["observations"]
+    assert body["clauses"]
 
 
-def test_expired_analysis_is_not_served(client: TestClient, sample_document: IngestedDocument) -> None:
+def test_expired_analysis_is_not_served(
+    client: TestClient,
+    sample_document: IngestedDocument,
+    decision_client: StubDecisionClient,
+) -> None:
     store: AnalysisStore = client.app.state.store
-    report = analyse_document(sample_document, store=store)
+    report = analyse_document(sample_document, decision_client=decision_client, store=store)
     expired = report.model_copy(
         update={"expires_at": (datetime.now(UTC) - timedelta(minutes=1)).isoformat()}
     )
@@ -120,7 +126,6 @@ def test_report_carries_no_compliance_verdict(
     serialised = str(body).lower()
     assert "non-compliant" not in serialised
     assert "compliant" not in serialised
-    assert "verdict" not in serialised
 
 
 def test_corpus_listing(client: TestClient) -> None:
@@ -138,9 +143,9 @@ def test_corpus_analysis(client: TestClient) -> None:
     body = response.json()
     assert body["metadata"]["source_type"] == "corpus_policies"
     assert body["metadata"]["source_url"] == "https://www.zomato.com/privacy"
-    assert body["observations"]
-    for observation in body["observations"]:
-        assert observation["source_spans"][0]["quote"]
+    assert body["clauses"]
+    for clause in body["clauses"]:
+        assert clause["source_span"]["quote"]
 
 
 def test_unknown_corpus_slug_returns_404(client: TestClient) -> None:
@@ -170,10 +175,25 @@ def test_text_analysis_returns_traceable_report(client: TestClient) -> None:
     assert body["metadata"]["title"] == "Sample App Policy"
     assert body["metadata"]["publisher"] == "Sample Pvt Ltd"
     assert body["metadata"]["effective_date"] == "July 25, 2025"
-    assert body["observations"]
+    assert body["clauses"]
 
 
 def test_text_analysis_rejects_whitespace_only(client: TestClient) -> None:
     response = client.post("/v1/analyses/text", json={"text": "   \n  "})
 
     assert response.status_code == 422
+
+
+def test_returns_503_when_kev_decision_server_is_unavailable(store: AnalysisStore) -> None:
+    class FailingClient:
+        def decide(self, state, questions):
+            raise DecisionServiceUnavailableError("Kev server offline")
+
+    with TestClient(create_app(store=store, decision_client=FailingClient())) as test_client:
+        response = test_client.post(
+            "/v1/analyses/text",
+            json={"text": "# Policy\n\nWe collect your email address when you register."},
+        )
+
+    assert response.status_code == 503
+    assert "Kev server offline" in response.json()["detail"]

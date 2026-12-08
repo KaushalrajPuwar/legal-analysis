@@ -1,4 +1,4 @@
-"""FastAPI application for the policy analysis vertical slice."""
+"""FastAPI application for the legal analysis backend."""
 
 from __future__ import annotations
 
@@ -6,14 +6,19 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from dotenv import load_dotenv
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.corpus import list_entries, load_document
+from app.decision import DecisionClient, DecisionServiceUnavailableError, KevHttpClient
 from app.domain import AnalysisReport
 from app.ingestion import fetch_url, ingest_plain_text, read_pdf_upload
 from app.service import analyse_document
 from app.store import AnalysisStore
+
+load_dotenv()
 
 DEFAULT_DB_PATH = Path("./legal_analysis.sqlite3")
 DEFAULT_RETENTION_HOURS = 24
@@ -35,24 +40,34 @@ def _store_from_environment() -> AnalysisStore:
     return AnalysisStore(db_path, retention_hours=retention)
 
 
-def create_app(store: AnalysisStore | None = None) -> FastAPI:
-    """Build the app. Tests inject a temporary store instead of using the default file."""
+def create_app(
+    store: AnalysisStore | None = None,
+    decision_client: DecisionClient | None = None,
+) -> FastAPI:
+    """Build the app. Tests inject a temporary store and stub decision client."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = store or _store_from_environment()
+        app.state.decision_client = decision_client or KevHttpClient.from_environment()
         app.state.store.purge_expired()
         yield
 
     app = FastAPI(
         title="Legal Analysis API",
-        version="0.1.0",
+        version="0.2.0",
         description=(
-            "Evidence-preserving analysis of privacy policies and terms. "
-            "Returns document observations and user-impact heuristics, not legal conclusions."
+            "Evidence-preserving policy clause analysis under India's DPDP Act 2023. "
+            "Returns verbatim-anchored logical clauses and scope tags, not legal verdicts."
         ),
         lifespan=lifespan,
     )
+
+    @app.exception_handler(DecisionServiceUnavailableError)
+    async def decision_unavailable_handler(
+        request: Request, exc: DecisionServiceUnavailableError
+    ) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:
@@ -74,20 +89,35 @@ def create_app(store: AnalysisStore | None = None) -> FastAPI:
     @app.post("/v1/analyses/corpus/{slug}", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     def analyse_corpus(slug: str) -> AnalysisReport:
         document = load_document(slug)
-        store: AnalysisStore = app.state.store
-        return analyse_document(document, store=store, retention_hours=store.retention_hours)
+        store_inst: AnalysisStore = app.state.store
+        return analyse_document(
+            document,
+            decision_client=app.state.decision_client,
+            store=store_inst,
+            retention_hours=store_inst.retention_hours,
+        )
 
     @app.post("/v1/analyses/url", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     def analyse_url(request: URLAnalysisRequest) -> AnalysisReport:
         document = fetch_url(request.url)
-        store: AnalysisStore = app.state.store
-        return analyse_document(document, store=store, retention_hours=store.retention_hours)
+        store_inst: AnalysisStore = app.state.store
+        return analyse_document(
+            document,
+            decision_client=app.state.decision_client,
+            store=store_inst,
+            retention_hours=store_inst.retention_hours,
+        )
 
     @app.post("/v1/analyses/pdf", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     async def analyse_pdf(file: UploadFile = File(...)) -> AnalysisReport:
         document = await read_pdf_upload(file)
-        store: AnalysisStore = app.state.store
-        return analyse_document(document, store=store, retention_hours=store.retention_hours)
+        store_inst: AnalysisStore = app.state.store
+        return analyse_document(
+            document,
+            decision_client=app.state.decision_client,
+            store=store_inst,
+            retention_hours=store_inst.retention_hours,
+        )
 
     @app.post("/v1/analyses/text", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     def analyse_text(request: TextAnalysisRequest) -> AnalysisReport:
@@ -96,8 +126,13 @@ def create_app(store: AnalysisStore | None = None) -> FastAPI:
             title=request.title,
             publisher=request.publisher,
         )
-        store: AnalysisStore = app.state.store
-        return analyse_document(document, store=store, retention_hours=store.retention_hours)
+        store_inst: AnalysisStore = app.state.store
+        return analyse_document(
+            document,
+            decision_client=app.state.decision_client,
+            store=store_inst,
+            retention_hours=store_inst.retention_hours,
+        )
 
     @app.get("/v1/analyses/{analysis_id}", response_model=AnalysisReport, tags=["analyses"])
     def get_analysis(analysis_id: str) -> AnalysisReport:

@@ -1,9 +1,10 @@
-"""Command-line entry point for analysing a corpus source, a local PDF or a URL.
+"""Command-line entry point for analysing a corpus source, a local PDF, plain text or a URL.
 
 Usage:
     python -m app.cli --corpus zomato-privacy
     python -m app.cli --corpus dpdp-act-2023 --no-store
     python -m app.cli policy.pdf
+    python -m app.cli --text policy.md --no-store
     python -m app.cli --url https://example.com/privacy
     python -m app.cli --list-corpus
 """
@@ -15,10 +16,15 @@ import json
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from app.corpus import list_entries, load_document
+from app.decision import DecisionClient, DecisionServiceUnavailableError, KevHttpClient
 from app.ingestion import fetch_url, ingest_pdf_bytes, ingest_plain_text
 from app.service import analyse_document
 from app.store import AnalysisStore
+
+load_dotenv()
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -28,12 +34,16 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--text", action="store_true", help="Treat the source path as a plain-text or Markdown file")
     parser.add_argument("--corpus", metavar="SLUG", help="Analyse a curated corpus source by slug")
     parser.add_argument("--list-corpus", action="store_true", help="List corpus sources and exit")
+    parser.add_argument("--kev-url", help="Override KEV_BASE_URL for the Kev decision server")
     parser.add_argument("--db", default="./legal_analysis.sqlite3", help="Analysis store path")
     parser.add_argument("--no-store", action="store_true", help="Analyse without persisting the report")
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    decision_client: DecisionClient | None = None,
+) -> int:
     args = _parser().parse_args(argv)
 
     if args.list_corpus:
@@ -59,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         document = ingest_plain_text(path.read_text(encoding="utf-8"), title=path.name)
     else:
         if not args.source:
-            print("A PDF path, --url or --corpus is required", file=sys.stderr)
+            print("A PDF path, --url, --text or --corpus is required", file=sys.stderr)
             return 2
         path = Path(args.source)
         if not path.is_file():
@@ -67,12 +77,24 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         document = ingest_pdf_bytes(path.read_bytes(), path.name)
 
+    client = decision_client
+    if client is None:
+        if args.kev_url:
+            client = KevHttpClient(base_url=args.kev_url)
+        else:
+            client = KevHttpClient.from_environment()
+
     store = None if args.no_store else AnalysisStore(Path(args.db))
-    report = analyse_document(
-        document,
-        store=store,
-        retention_hours=store.retention_hours if store else 24,
-    )
+    try:
+        report = analyse_document(
+            document,
+            decision_client=client,
+            store=store,
+            retention_hours=store.retention_hours if store else 24,
+        )
+    except DecisionServiceUnavailableError as exc:
+        print(str(exc), file=sys.stderr)
+        return 3
 
     print(json.dumps(json.loads(report.model_dump_json()), indent=2))
     return 0

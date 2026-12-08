@@ -1,15 +1,10 @@
-"""Domain model for policy observations and analysis reports.
+"""Domain model for evidence-preserving policy clauses and analysis reports.
 
-The domain deliberately separates four things that a naive implementation would
-blend together:
-
-1. what the analysed document says (``SourceSpan``),
-2. what the system inferred from it (``PracticeObservation``),
-3. how serious that may be for a person (``Severity``),
-4. how well the inference is supported (``EvidenceStrength``).
-
-Legal conclusions are not part of this model yet. ``legal_mapping_status``
-exists so the missing evidence layer is explicit rather than implied.
+Every extracted clause is anchored to an exact verbatim ``SourceSpan`` in the
+canonical document text (``document.text[start:end] == quote``). Legal mapping
+against India's DPDP Act 2023 is explicit rather than implied: until the DPDP
+statutory tree and clause-mapping stages are built, every clause carries
+``legal_mapping_status: "not_available"``.
 """
 
 from __future__ import annotations
@@ -35,31 +30,11 @@ class BlockKind(StrEnum):
     DEFINITION = "definition"
 
 
-class PracticeType(StrEnum):
-    DATA_COLLECTION = "data_collection"
-    DATA_USE = "data_use"
-    DATA_SHARING = "data_sharing"
-    DATA_RETENTION = "data_retention"
-    USER_CONTROL = "user_control"
-    CHILDREN = "children"
-    SECURITY = "security"
-
-
-class ObservationStatus(StrEnum):
-    DISCLOSED_IN_DOCUMENT = "disclosed_in_document"
-
-
-class EvidenceStrength(StrEnum):
-    STRONG = "strong"
-    MODERATE = "moderate"
-    WEAK = "weak"
-
-
-class Severity(StrEnum):
-    LOW = "low"
-    MEDIUM = "medium"
-    HIGH = "high"
-    UNABLE_TO_ASSESS = "unable_to_assess"
+class ClauseScope(StrEnum):
+    APPLICABLE = "applicable_disclosure"
+    DEFINITION = "definition_or_glossary"
+    FOREIGN_JURISDICTION = "foreign_jurisdiction_only"
+    BOILERPLATE = "boilerplate_or_navigation"
 
 
 class SourceSpan(BaseModel):
@@ -78,20 +53,16 @@ class SourceSpan(BaseModel):
         return document_text[self.start : self.end] == self.quote
 
 
-class PracticeObservation(BaseModel):
-    practice_type: PracticeType
-    status: ObservationStatus = ObservationStatus.DISCLOSED_IN_DOCUMENT
-    data_categories: list[str] = Field(default_factory=list)
-    purpose: str | None = None
-    recipients: list[str] = Field(default_factory=list)
-    retention: str | None = None
-    user_controls: list[str] = Field(default_factory=list)
-    source_spans: list[SourceSpan] = Field(min_length=1)
+class PolicyClause(BaseModel):
+    """One logical, verbatim-anchored policy clause produced by Stage 3."""
+
+    clause_id: str
+    source_span: SourceSpan
+    unit_count: int = Field(ge=1)
+    merge_confidences: list[float] = Field(default_factory=list)
+    scope: ClauseScope
+    scope_confidence: float = Field(ge=0.0, le=1.0)
     extraction_method: str
-    confidence: float = Field(ge=0, le=1)
-    severity: Severity
-    severity_factors: list[str] = Field(default_factory=list)
-    evidence_strength: EvidenceStrength
     legal_mapping_status: str = "not_available"
 
 
@@ -114,5 +85,6 @@ class AnalysisReport(BaseModel):
     expires_at: str
     metadata: DocumentMetadata
     summary: str
-    observations: list[PracticeObservation]
+    clauses: list[PolicyClause]
+    clause_counts_by_scope: dict[str, int] = Field(default_factory=dict)
     limitations: list[str]

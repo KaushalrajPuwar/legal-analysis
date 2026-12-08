@@ -4,8 +4,8 @@ import pymupdf
 import pytest
 from fastapi import HTTPException
 
+from app.clauses import split_atomic_units
 from app.domain import BlockKind
-from app.extraction import extract_observations
 from app.ingestion import (
     BLOCK_SEPARATOR,
     _fragments_from_bs4,
@@ -14,6 +14,7 @@ from app.ingestion import (
     ingest_pdf_bytes,
     ingest_plain_text,
 )
+from app.structure import build_structure
 
 SAMPLE_HTML = b"""<!doctype html>
 <html><head><title>Acme Privacy Policy</title>
@@ -138,11 +139,10 @@ def test_unpunctuated_bullets_do_not_merge_into_one_sentence() -> None:
         "- We share personal data with advertising partners\n"
     )
 
-    observations = extract_observations(doc)
-    quotes = [obs.source_spans[0].quote for obs in observations]
-    assert "We collect your personal information" in quotes
-    assert "We share personal data with advertising partners" in quotes
-    assert all("\n\n" not in quote for quote in quotes)
+    units = [u.text for group in split_atomic_units(build_structure(doc)) for u in group]
+    assert "We collect your personal information" in units
+    assert "We share personal data with advertising partners" in units
+    assert all("\n\n" not in unit for unit in units)
 
 
 def test_html_detects_javascript_spa_shell() -> None:

@@ -5,30 +5,38 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, datetime, timedelta
 
+from app.clauses import ClauseConfig, count_by_scope, extract_clauses, make_summary
+from app.decision import DecisionClient, KevHttpClient
 from app.domain import AnalysisReport, DocumentMetadata
-from app.extraction import extract_observations, make_summary
 from app.ingestion import IngestedDocument
 from app.store import AnalysisStore
 from app.structure import build_structure
 
 LIMITATIONS = [
-    "Practice extraction uses deterministic patterns and will miss paraphrases and context.",
-    "Severity is a preliminary user-impact heuristic, not a legal or compliance score.",
-    "No DPDP Act, notified-rule or official-guidance retrieval is connected yet.",
+    (
+        "Stage 3 forms logical clauses and tags scope using a System One decision model (Kev); "
+        "accuracy depends on the configured checkpoint."
+    ),
+    "DPDP Act 2023 statutory tree indexing and clause-to-statute mapping are not connected yet.",
     "Scanned PDFs are not OCR processed; pages without embedded text are reported as warnings.",
-    "Absence of an observation does not establish that the practice is absent from the document.",
+    (
+        "No compliance verdict is issued; every clause carries legal_mapping_status 'not_available' "
+        "until official DPDP linking exists."
+    ),
 ]
 
 
 def analyse_document(
     document: IngestedDocument,
+    decision_client: DecisionClient | None = None,
     store: AnalysisStore | None = None,
     retention_hours: int = 24,
+    clause_config: ClauseConfig | None = None,
 ) -> AnalysisReport:
     created_at = datetime.now(UTC)
     structured = build_structure(document)
-    kind = structured.document_kind
-    observations = extract_observations(document, structured=structured)
+    client = decision_client or KevHttpClient.from_environment()
+    clauses = extract_clauses(structured, client=client, config=clause_config)
 
     report = AnalysisReport(
         analysis_id=str(uuid.uuid4()),
@@ -42,12 +50,13 @@ def analyse_document(
             publisher=document.publisher,
             effective_date=document.effective_date,
             content_sha256=document.content_sha256,
-            document_kind=kind,
+            document_kind=structured.document_kind,
             page_count=document.page_count,
             warnings=[*document.warnings, *structured.warnings],
         ),
-        summary=make_summary(kind, len(observations)),
-        observations=observations,
+        summary=make_summary(structured.document_kind, clauses),
+        clauses=clauses,
+        clause_counts_by_scope=count_by_scope(clauses),
         limitations=LIMITATIONS,
     )
 
@@ -59,9 +68,8 @@ def analyse_document(
 
 def _assert_spans_resolve(report: AnalysisReport, text: str) -> None:
     """Guarantee the core invariant before anything is returned or persisted."""
-    for observation in report.observations:
-        for span in observation.source_spans:
-            if not span.matches(text):
-                raise ValueError(
-                    f"Source span does not match the document for {observation.practice_type}"
-                )
+    for clause in report.clauses:
+        if not clause.source_span.matches(text):
+            raise ValueError(
+                f"Source span does not match the document for {clause.clause_id}"
+            )
