@@ -98,6 +98,18 @@ def _flatten_structure(structure: dict) -> list[dict]:
     return flat
 
 
+def _heading_level_from_node(node: dict, first_line: str) -> int:
+    kind = str(node.get("kind") or "").lower()
+    if len(kind) == 2 and kind[0] == "h" and kind[1].isdigit():
+        return int(kind[1])
+    if kind == "chapter":
+        return 1
+    if kind == "section":
+        return 2
+    stripped = first_line.lstrip()
+    if stripped.startswith("#"):
+        return min(len(stripped) - len(stripped.lstrip("#")), 6)
+    return 2
 def _append_paragraph_blocks(
     blocks: list[DocumentBlock],
     text: str,
@@ -121,6 +133,9 @@ def _append_paragraph_blocks(
             else:
                 in_toc = False
                 is_heading = stripped.lstrip().startswith("#")
+                heading_level = (
+                    min(len(stripped) - len(stripped.lstrip("#")), 6) if is_heading else None
+                )
                 leading = len(raw_chunk) - len(raw_chunk.lstrip())
                 start = cursor + leading
                 end = start + len(stripped)
@@ -132,6 +147,7 @@ def _append_paragraph_blocks(
                         section=section,
                         is_heading=is_heading,
                         block_kind=BlockKind.HEADING if is_heading else BlockKind.PARAGRAPH,
+                        heading_level=heading_level,
                     )
                 )
         if match is None:
@@ -226,6 +242,7 @@ def load_document(slug: str, root: Path = DEFAULT_CORPUS_ROOT) -> IngestedDocume
                         section=section,
                         is_heading=True,
                         block_kind=BlockKind.HEADING,
+                        heading_level=_heading_level_from_node(node, first_line),
                     )
                 )
             body_start = start + len(first_line) + (1 if "\n" in raw else 0)

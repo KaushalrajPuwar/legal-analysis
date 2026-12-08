@@ -89,6 +89,7 @@ class DocumentBlock:
     section: str | None = None
     is_heading: bool = False
     block_kind: BlockKind = BlockKind.PARAGRAPH
+    heading_level: int | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,7 @@ class _Fragment:
     page: int | None
     section: str | None
     block_kind: BlockKind
+    heading_level: int | None = None
 
     @property
     def is_heading(self) -> bool:
@@ -176,6 +178,7 @@ def _pack(fragments: list[_Fragment]) -> tuple[str, list[DocumentBlock]]:
                 section=section,
                 is_heading=fragment.is_heading,
                 block_kind=fragment.block_kind,
+                heading_level=fragment.heading_level,
             )
         )
     return "".join(parts), blocks
@@ -195,8 +198,10 @@ def _walk_trafilatura_node(
     if tag == "head":
         text = _elem_text(node)
         if text:
+            rend = (node.get("rend") or "").lower()
+            level = int(rend[1]) if len(rend) == 2 and rend[0] == "h" and rend[1].isdigit() else 2
             section_ref[0] = text
-            fragments.append(_Fragment(text, None, text, BlockKind.HEADING))
+            fragments.append(_Fragment(text, None, text, BlockKind.HEADING, heading_level=level))
         return
 
     if tag in {"p", "quote"}:
@@ -352,9 +357,11 @@ def _fragments_from_bs4(content: bytes) -> list[_Fragment]:
         value = clean_text(" ".join(node.stripped_strings))
         if not value:
             continue
+        heading_level = None
         if kind is BlockKind.HEADING:
             section = value
-        fragments.append(_Fragment(value, None, section, kind))
+            heading_level = int(node.name[1])
+        fragments.append(_Fragment(value, None, section, kind, heading_level=heading_level))
 
     return fragments
 
@@ -526,12 +533,40 @@ def _filter_chrome(
     return kept
 
 
+def _pdf_heading_tiers(
+    pages_lines: list[list[_PdfLine]], pages_body_sizes: list[float]
+) -> list[float]:
+    """Return sorted descending distinct font-size tiers for PDF headings."""
+    heading_sizes: set[float] = set()
+    for lines, body_size in zip(pages_lines, pages_body_sizes, strict=True):
+        for line in lines:
+            large = body_size > 0 and line.max_size >= body_size * HEADING_SIZE_RATIO
+            short = len(line.text.split()) <= MAX_HEADING_WORDS
+            if (
+                short
+                and not line.is_bullet
+                and not line.text.endswith(TERMINAL_PUNCTUATION)
+                and (large or line.all_bold)
+            ):
+                heading_sizes.add(round(line.max_size, 1))
+    return sorted(heading_sizes, reverse=True)
+
+
+def _heading_level_for_size(size: float, tiers: list[float]) -> int:
+    rounded = round(size, 1)
+    for index, tier in enumerate(tiers, start=1):
+        if rounded >= tier - 0.1:
+            return min(index, 6)
+    return min(len(tiers) + 1, 6)
+
+
 def _collect_pdf_page_fragments(
     lines: list[_PdfLine],
     tables: list[tuple[pymupdf.Rect, list[str]]],
     page_number: int,
     body_size: float,
     section: str | None,
+    heading_tiers: list[float],
 ) -> tuple[list[_Fragment], str | None]:
     """Convert one filtered PDF page's lines and tables into typed fragments."""
     fragments: list[_Fragment] = []
@@ -570,7 +605,10 @@ def _collect_pdf_page_fragments(
         if is_heading:
             flush_paragraph()
             section = line.text
-            fragments.append(_Fragment(line.text, page_number, section, BlockKind.HEADING))
+            level = _heading_level_for_size(line.max_size, heading_tiers)
+            fragments.append(
+                _Fragment(line.text, page_number, section, BlockKind.HEADING, heading_level=level)
+            )
             current_block_index = line.block_index
             continue
 
@@ -621,19 +659,21 @@ def _extract_pdf(content: bytes) -> tuple[str, list[DocumentBlock], int, list[st
         document.close()
 
     top_chrome, bottom_chrome = _detect_repeating_chrome(pages_lines)
+    filtered_pages = [_filter_chrome(raw_lines, top_chrome, bottom_chrome) for raw_lines in pages_lines]
+    heading_tiers = _pdf_heading_tiers(filtered_pages, pages_body_sizes)
 
     fragments: list[_Fragment] = []
     # Carry active section across pages so multi-page sections do not reset to None.
     section: str | None = None
 
-    for page_index, raw_lines in enumerate(pages_lines):
-        filtered_lines = _filter_chrome(raw_lines, top_chrome, bottom_chrome)
+    for page_index, filtered_lines in enumerate(filtered_pages):
         page_fragments, section = _collect_pdf_page_fragments(
             lines=filtered_lines,
             tables=pages_tables[page_index],
             page_number=page_index + 1,
             body_size=pages_body_sizes[page_index],
             section=section,
+            heading_tiers=heading_tiers,
         )
         fragments.extend(page_fragments)
 
@@ -806,7 +846,15 @@ def ingest_plain_text(
             heading_text = clean_text(heading_match.group(2))
             if heading_text:
                 section = heading_text
-                fragments.append(_Fragment(heading_text, None, section, BlockKind.HEADING))
+                fragments.append(
+                    _Fragment(
+                        heading_text,
+                        None,
+                        section,
+                        BlockKind.HEADING,
+                        heading_level=len(heading_match.group(1)),
+                    )
+                )
             continue
 
         if BULLET_RE.match(line):

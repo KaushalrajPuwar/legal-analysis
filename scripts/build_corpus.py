@@ -182,8 +182,10 @@ def build_act_structure(text: str) -> dict:
         chapter.end = chapters[position + 1].start if position + 1 < len(chapters) else len(text)
 
     for position, section in enumerate(sections):
-        section.end = sections[position + 1].start if position + 1 < len(sections) else len(text)
+        next_section_start = sections[position + 1].start if position + 1 < len(sections) else len(text)
         chapter = next((c for c in chapters if c.start <= section.start < c.end), None)
+        # Keep each section inside its chapter so the next chapter's header does not bleed into it.
+        section.end = min(next_section_start, chapter.end) if chapter is not None else next_section_start
         if chapter is not None:
             chapter.children.append(section)
 
