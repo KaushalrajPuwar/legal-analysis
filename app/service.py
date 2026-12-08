@@ -17,7 +17,7 @@ LIMITATIONS = [
         "Stage 3 forms logical clauses and tags scope using a System One decision model (Kev); "
         "accuracy depends on the configured checkpoint."
     ),
-    "DPDP Act 2023 statutory tree indexing and clause-to-statute mapping are not connected yet.",
+    "The DPDP Act 2023 statutory tree is indexed, but Stage 5 policy-clause-to-statute mapping is not connected yet.",
     "Scanned PDFs are not OCR processed; pages without embedded text are reported as warnings.",
     (
         "No compliance verdict is issued; every clause carries legal_mapping_status 'not_available' "

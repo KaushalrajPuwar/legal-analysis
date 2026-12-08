@@ -7,6 +7,7 @@ Usage:
     python -m app.cli --text policy.md --no-store
     python -m app.cli --url https://example.com/privacy
     python -m app.cli --list-corpus
+    python -m app.cli --statute-leaves
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from app.corpus import list_entries, load_document
 from app.decision import DecisionClient, DecisionServiceUnavailableError, KevHttpClient
 from app.ingestion import fetch_url, ingest_pdf_bytes, ingest_plain_text
 from app.service import analyse_document
+from app.statute import DPDP_SLUG, load_statute_tree
 from app.store import AnalysisStore
 
 load_dotenv()
@@ -34,6 +36,11 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--text", action="store_true", help="Treat the source path as a plain-text or Markdown file")
     parser.add_argument("--corpus", metavar="SLUG", help="Analyse a curated corpus source by slug")
     parser.add_argument("--list-corpus", action="store_true", help="List corpus sources and exit")
+    parser.add_argument(
+        "--statute-leaves",
+        action="store_true",
+        help="List mappable DPDP Act 2023 statutory leaves with obligation kind and Schedule penalty",
+    )
     parser.add_argument("--kev-url", help="Override KEV_BASE_URL for the Kev decision server")
     parser.add_argument("--db", default="./legal_analysis.sqlite3", help="Analysis store path")
     parser.add_argument("--no-store", action="store_true", help="Analyse without persisting the report")
@@ -49,6 +56,18 @@ def main(
     if args.list_corpus:
         for entry in list_entries():
             print(f"{entry.slug:20} {entry.kind:9} {entry.title}")
+        return 0
+
+    if args.statute_leaves:
+        tree = load_statute_tree(DPDP_SLUG)
+        for leaf in tree.mappable_leaves():
+            penalty = (
+                f"INR {leaf.schedule_penalty.max_penalty_inr:,}"
+                if leaf.schedule_penalty and leaf.schedule_penalty.max_penalty_inr is not None
+                else "-"
+            )
+            rules_tag = "rules" if leaf.depends_on_rules else "-"
+            print(f"{leaf.node_id:16} {leaf.obligation_kind.value:32} {rules_tag:5} {penalty:18} {leaf.citation}")
         return 0
 
     if args.corpus:

@@ -16,6 +16,7 @@ from app.decision import DecisionClient, DecisionServiceUnavailableError, KevHtt
 from app.domain import AnalysisReport
 from app.ingestion import fetch_url, ingest_plain_text, read_pdf_upload
 from app.service import analyse_document
+from app.statute import ObligationKind, StatuteNode, StatuteTree, load_statute_tree
 from app.store import AnalysisStore
 
 load_dotenv()
@@ -85,6 +86,37 @@ def create_app(
             }
             for entry in list_entries()
         ]
+
+    @app.get("/v1/statutes/{slug}", response_model=StatuteTree, tags=["statutes"])
+    def get_statute(slug: str) -> StatuteTree:
+        try:
+            return load_statute_tree(slug)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=f"Unknown statute tree: {slug}") from exc
+
+    @app.get("/v1/statutes/{slug}/leaves", response_model=list[StatuteNode], tags=["statutes"])
+    def get_statute_leaves(
+        slug: str,
+        obligation_kind: ObligationKind | None = None,
+    ) -> list[StatuteNode]:
+        try:
+            tree = load_statute_tree(slug)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=f"Unknown statute tree: {slug}") from exc
+        if obligation_kind is not None:
+            return tree.leaves_by_obligation_kind(obligation_kind)
+        return tree.mappable_leaves()
+
+    @app.get("/v1/statutes/{slug}/nodes/{node_id:path}", response_model=StatuteNode, tags=["statutes"])
+    def get_statute_node(slug: str, node_id: str) -> StatuteNode:
+        try:
+            tree = load_statute_tree(slug)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=f"Unknown statute tree: {slug}") from exc
+        node = tree.get_node(node_id)
+        if node is None:
+            raise HTTPException(status_code=404, detail=f"Unknown statute node: {node_id}")
+        return node
 
     @app.post("/v1/analyses/corpus/{slug}", response_model=AnalysisReport, status_code=201, tags=["analyses"])
     def analyse_corpus(slug: str) -> AnalysisReport:

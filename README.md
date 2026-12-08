@@ -11,10 +11,10 @@ decision model (**Kev**); and returns an auditable report.
 The corpus contains the DPDP Act 2023 and three real privacy policies: Google, Eternal
 (formerly Zomato) and TikTok. See [`corpus/README.md`](corpus/README.md).
 
-It deliberately does **not** issue legal verdicts. Indexing the DPDP Act into its
-statutory leaf tree and mapping policy clauses onto DPDP provisions are the next
-milestones; until they exist, every clause carries
-`legal_mapping_status: "not_available"`.
+It deliberately does **not** issue legal verdicts. The DPDP Act 2023 is indexed into a
+verbatim-anchored statutory leaf tree (`corpus/legal/dpdp-act-2023/structure/statute_tree.json`),
+and Stage 5 bidirectional mapping of policy clauses onto DPDP leaves is the next milestone;
+until Stage 5 exists, every clause carries `legal_mapping_status: "not_available"`.
 
 ## What is implemented
 
@@ -24,11 +24,11 @@ milestones; until they exist, every clause carries
 | Stage 1 — Unified `\n\n` canonical text, `BlockKind`, `heading_level`, `effective_date` extraction | Implemented |
 | Stage 2 — Universal stack-based `SectionNode` tree, `section_path` breadcrumbs, `DocumentKind` classification | Implemented |
 | Stage 3 — Abbreviation-safe atomic unit splitter + Kev (`/v1/systemone`) clause formation & scope tagging | Implemented |
+| Stage 4 — Official DPDP Act 2023 Gazette PDF extractor & statutory AST tree (44 titles, 62 mappable leaves, 28 Sec 2 definitions, 196 cross-refs, Sec 40 rules links, Schedule penalties) | Implemented |
 | Ephemeral analysis storage and expiry | Implemented, SQLite WAL |
-| Report API (`corpus`, `url`, `pdf`, `text`, `get`, `delete`) & CLI | Implemented |
-| DPDP Act 2023 statutory leaf tree (Sections 4–17) | Next |
-| Bidirectional clause ↔ DPDP retrieval, linking & abstention | Planned |
-| Tree roll-up, citizen impact summary & Frontend UI | Planned |
+| Report & Statute API (`corpus`, `statutes`, `url`, `pdf`, `text`, `get`, `delete`) & CLI | Implemented |
+| Stage 5 — Bidirectional clause ↔ DPDP leaf mapping (retrieval + Kev) & abstention | Next |
+| Stage 6 — Tree roll-up, statutory impact summary & Frontend UI | Planned |
 | OCR for scanned PDFs | Deferred |
 
 ## Quickstart
@@ -79,6 +79,9 @@ uv run ruff check .
 |---|---|---|
 | `GET` | `/health` | Liveness |
 | `GET` | `/v1/corpus` | List curated corpus sources |
+| `GET` | `/v1/statutes/{slug}` | Retrieve a full verified statutory tree (`dpdp-act-2023`) |
+| `GET` | `/v1/statutes/{slug}/leaves` | List mappable statutory leaves (filterable by `obligation_kind`) |
+| `GET` | `/v1/statutes/{slug}/nodes/{node_id}` | Retrieve a single statutory provision node by canonical ID |
 | `POST` | `/v1/analyses/corpus/{slug}` | Analyse a corpus source |
 | `POST` | `/v1/analyses/pdf` | Analyse an uploaded PDF |
 | `POST` | `/v1/analyses/url` | Analyse a public policy URL |
@@ -130,6 +133,7 @@ app/
   structure.py    Stage 2 SectionNode tree and DocumentKind classification
   decision.py     Kev (/v1/systemone) HTTP client and test stub
   clauses.py      Stage 3 atomic unit splitter, Pass 3A clause formation, Pass 3B scope
+  statute.py      Stage 4 Gazette PDF extractor, DPDP Act 2023 AST tree, enrichment & loader
   service.py      pipeline composition, span invariant gate, optional persistence
   store.py        SQLite WAL store with retention
   main.py         FastAPI application factory (returns 503 if Kev is unavailable)
