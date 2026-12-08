@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from app.decision import DecisionClient, DecisionQuestion
@@ -386,14 +387,24 @@ def extract_clauses(
     structured: StructuredDocument,
     client: DecisionClient,
     config: ClauseConfig | None = None,
+    on_progress: Callable[[int, int, str], None] | None = None,
 ) -> list[PolicyClause]:
     """Run Stage 3: form logical clauses (Pass 3A) and classify their scope (Pass 3B)."""
     cfg = config or ClauseConfig.from_environment()
     document = structured.document
     clauses: list[PolicyClause] = []
     counter = 1
+    section_groups = split_atomic_units(structured)
+    total_groups = max(len(section_groups), 1)
 
-    for section_units in split_atomic_units(structured):
+    for group_idx, section_units in enumerate(section_groups, start=1):
+        if on_progress is not None:
+            sec_name = section_units[0].section or f"Section {group_idx}"
+            on_progress(
+                group_idx - 1,
+                total_groups,
+                f"Segmenting & scope-tagging section {group_idx}/{len(section_groups)}: {sec_name[:48]}",
+            )
         merge_probs = _boundary_probabilities(section_units, client, cfg.window_units)
         for unit_group, group_probs in _group_units_into_clauses(section_units, merge_probs, cfg):
             start = unit_group[0].start
@@ -422,6 +433,9 @@ def extract_clauses(
                 )
             )
             counter += 1
+
+    if on_progress is not None:
+        on_progress(total_groups, total_groups, f"Extracted {len(clauses)} verbatim-anchored clauses")
 
     return clauses
 

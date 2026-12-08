@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 
 from app.clauses import ClauseConfig, count_by_scope, extract_clauses, make_summary
@@ -75,6 +76,9 @@ def _build_report_summary(
     )
 
 
+ProgressCallback = Callable[[int, str, str, float], None]
+
+
 def analyse_document(
     document: IngestedDocument,
     decision_client: DecisionClient | None = None,
@@ -84,16 +88,46 @@ def analyse_document(
     mapping_config: MappingConfig | None = None,
     statute_tree: StatuteTree | None = None,
     enable_statutory_mapping: bool = True,
+    on_progress: ProgressCallback | None = None,
 ) -> AnalysisReport:
+    def _emit(stage: int, label: str, detail: str, progress: float) -> None:
+        if on_progress is not None:
+            on_progress(stage, label, detail, min(max(progress, 0.0), 1.0))
+
     created_at = datetime.now(UTC)
+    _emit(2, "Structure extraction", "Building document heading tree and breadcrumbs", 0.12)
     structured = build_structure(document)
+    _emit(
+        2,
+        "Structure extraction",
+        f"Parsed {len(document.blocks)} blocks ({structured.document_kind.value.replace('_', ' ')})",
+        0.18,
+    )
+
     client = decision_client or KevHttpClient.from_environment()
-    clauses = extract_clauses(structured, client=client, config=clause_config)
+    _emit(3, "Clause formation & scope", "Running Kev Pass 3A/3B across policy sections", 0.20)
+    clauses = extract_clauses(
+        structured,
+        client=client,
+        config=clause_config,
+        on_progress=(
+            lambda done, total, msg: _emit(
+                3,
+                "Clause formation & scope",
+                msg,
+                0.20 + 0.30 * (done / max(total, 1)),
+            )
+            if on_progress is not None
+            else None
+        ),
+    )
 
     mapping_result: MappingResult | None = None
     active_tree: StatuteTree | None = None
     if enable_statutory_mapping:
+        _emit(4, "Statutory tree", "Loading official DPDP Act, 2023 statutory tree (62 leaves)", 0.52)
         active_tree = statute_tree or get_dpdp_tree()
+        _emit(5, "DPDP tree mapping", "Running hierarchical Pass 5A/5B/5C against DPDP Act, 2023", 0.55)
         mapping_result = map_clauses_to_statute(
             clauses,
             active_tree,
@@ -101,11 +135,22 @@ def analyse_document(
             document_kind=structured.document_kind,
             document_title=document.title,
             config=mapping_config,
+            on_progress=(
+                lambda done, total, msg: _emit(
+                    5,
+                    "DPDP tree mapping",
+                    msg,
+                    0.55 + 0.35 * (done / max(total, 1)),
+                )
+                if on_progress is not None
+                else None
+            ),
         )
         clauses = mapping_result.clauses
 
     rollup: ReportRollup | None = None
     if mapping_result is not None and active_tree is not None and mapping_result.leaf_assessments:
+        _emit(6, "Tree roll-up & highlights", "Computing polarity roll-up and Schedule review highlights", 0.94)
         rollup = build_report_rollup(
             clauses,
             mapping_result.clause_links,

@@ -245,3 +245,43 @@ class AnalysisReport(BaseModel):
     leaf_counts_by_status: dict[str, int] = Field(default_factory=dict)
     rollup: ReportRollup | None = None
     limitations: list[str]
+
+
+class AnalysisSummary(BaseModel):
+    """Lightweight summary row for recent-analyses listing without transferring full payloads."""
+
+    analysis_id: str
+    created_at: str
+    expires_at: str
+    title: str | None = None
+    publisher: str | None = None
+    source_type: str
+    source_url: str | None = None
+    document_kind: DocumentKind
+    effective_date: str | None = None
+    clause_count: int = Field(ge=0)
+    applicable_clause_count: int = Field(ge=0)
+    link_count: int = Field(ge=0)
+    mandatory_addressed: int = Field(default=0, ge=0)
+    mandatory_partial: int = Field(default=0, ge=0)
+    mandatory_conflict: int = Field(default=0, ge=0)
+    mandatory_not_found: int = Field(default=0, ge=0)
+    mandatory_total: int = Field(default=0, ge=0)
+    review_highlight_count: int = Field(default=0, ge=0)
+
+
+class AnalysisJobStatus(BaseModel):
+    """Live progress state for an asynchronous analysis job (Stages 1-6)."""
+
+    job_id: str
+    status: str  # "queued" | "running" | "completed" | "failed"
+    source_label: str
+    stage: int = Field(ge=1, le=6)
+    stage_label: str
+    detail: str
+    progress: float = Field(ge=0.0, le=1.0)
+    created_at: str
+    updated_at: str
+    analysis_id: str | None = None
+    error: str | None = None
+    error_status_code: int | None = None

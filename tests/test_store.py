@@ -94,3 +94,27 @@ def test_service_persists_and_returns_traceable_report(
     assert report.expires_at > report.created_at
     for clause in report.clauses:
         assert clause.source_span.matches(sample_document.text)
+
+
+def test_list_recent_returns_non_expired_newest_first(
+    tmp_path: Path, sample_document: IngestedDocument
+) -> None:
+    store = AnalysisStore(tmp_path / "db.sqlite3")
+    now = datetime.now(UTC)
+    older = _report(sample_document, (now + timedelta(hours=1)).isoformat()).model_copy(
+        update={"analysis_id": "older-1", "created_at": (now - timedelta(minutes=5)).isoformat()}
+    )
+    newer = _report(sample_document, (now + timedelta(hours=1)).isoformat()).model_copy(
+        update={"analysis_id": "newer-2", "created_at": now.isoformat()}
+    )
+    expired = _report(sample_document, (now - timedelta(minutes=1)).isoformat()).model_copy(
+        update={"analysis_id": "expired-3", "created_at": (now + timedelta(seconds=5)).isoformat()}
+    )
+
+    store.save(older)
+    store.save(newer)
+    store.save(expired)
+
+    recent = store.list_recent(limit=10, now=now)
+    assert [row.analysis_id for row in recent] == ["newer-2", "older-1"]
+    assert recent[0].clause_count == len(newer.clauses)

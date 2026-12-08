@@ -8,13 +8,14 @@ PostgreSQL without touching the service layer.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from app.domain import AnalysisReport
+from app.domain import AnalysisReport, AnalysisSummary, ClauseScope, DocumentKind
 
 DEFAULT_RETENTION_HOURS = 24
 
@@ -81,6 +82,56 @@ class AnalysisStore:
         if row is None:
             return None
         return AnalysisReport.model_validate_json(row["report_json"])
+
+    def list_recent(
+        self,
+        limit: int = 30,
+        now: datetime | None = None,
+    ) -> list[AnalysisSummary]:
+        current = (now or datetime.now(UTC)).isoformat()
+        safe_limit = max(1, min(limit, 100))
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT report_json FROM analyses WHERE expires_at > ? "
+                "ORDER BY created_at DESC LIMIT ?",
+                (current, safe_limit),
+            ).fetchall()
+
+        summaries: list[AnalysisSummary] = []
+        for row in rows:
+            data = json.loads(row["report_json"])
+            meta = data.get("metadata") or {}
+            scope_counts = data.get("clause_counts_by_scope") or {}
+            rollup = data.get("rollup") or {}
+            mandatory = rollup.get("mandatory") or {}
+            highlights = rollup.get("review_highlights") or []
+            try:
+                doc_kind = DocumentKind(meta.get("document_kind", DocumentKind.UNKNOWN.value))
+            except ValueError:
+                doc_kind = DocumentKind.UNKNOWN
+            summaries.append(
+                AnalysisSummary(
+                    analysis_id=data["analysis_id"],
+                    created_at=data["created_at"],
+                    expires_at=data["expires_at"],
+                    title=meta.get("title"),
+                    publisher=meta.get("publisher"),
+                    source_type=meta.get("source_type", "unknown"),
+                    source_url=meta.get("source_url"),
+                    document_kind=doc_kind,
+                    effective_date=meta.get("effective_date"),
+                    clause_count=len(data.get("clauses") or []),
+                    applicable_clause_count=int(scope_counts.get(ClauseScope.APPLICABLE.value, 0)),
+                    link_count=len(data.get("clause_links") or []),
+                    mandatory_addressed=int(mandatory.get("addressed", 0)),
+                    mandatory_partial=int(mandatory.get("partially_addressed", 0)),
+                    mandatory_conflict=int(mandatory.get("potential_conflict", 0)),
+                    mandatory_not_found=int(mandatory.get("not_found_in_document", 0)),
+                    mandatory_total=int(mandatory.get("total", 0)),
+                    review_highlight_count=len(highlights),
+                )
+            )
+        return summaries
 
     def delete(self, analysis_id: str) -> bool:
         with self._connect() as connection:

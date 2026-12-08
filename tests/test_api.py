@@ -200,3 +200,120 @@ def test_returns_503_when_kev_decision_server_is_unavailable(store: AnalysisStor
 
     assert response.status_code == 503
     assert "Kev server offline" in response.json()["detail"]
+
+
+def test_system_status_and_cors_headers(client: TestClient) -> None:
+    response = client.get("/v1/system/status", headers={"Origin": "http://localhost:5173"})
+
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["statute_slug"] == "dpdp-act-2023"
+    assert body["mappable_leaves"] == 62
+
+
+def test_list_analyses_returns_created_reports(client: TestClient) -> None:
+    first = client.post(
+        "/v1/analyses/text",
+        json={"title": "Policy A", "text": "# Privacy\n\nWe collect your email address for login."},
+    ).json()
+    second = client.post(
+        "/v1/analyses/text",
+        json={"title": "Policy B", "text": "# Privacy\n\nWe retain your account data for 30 days."},
+    ).json()
+
+    listed = client.get("/v1/analyses")
+    assert listed.status_code == 200
+    items = listed.json()
+    assert [item["analysis_id"] for item in items[:2]] == [
+        second["analysis_id"],
+        first["analysis_id"],
+    ]
+    assert items[0]["title"] == "Policy B"
+    assert items[0]["mandatory_total"] == 30
+
+
+def test_async_job_text_completes_and_persists_report(client: TestClient) -> None:
+    import time
+
+    started = client.post(
+        "/v1/jobs/text",
+        json={
+            "title": "Async Policy",
+            "publisher": "Async Co",
+            "text": "# Privacy\n\nWe collect your phone number to verify your account.",
+        },
+    )
+    assert started.status_code == 202
+    job_id = started.json()["job_id"]
+
+    status = started.json()
+    for _ in range(100):
+        poll = client.get(f"/v1/jobs/{job_id}")
+        assert poll.status_code == 200
+        status = poll.json()
+        if status["status"] in {"completed", "failed"}:
+            break
+        time.sleep(0.02)
+
+    assert status["status"] == "completed"
+    assert status["progress"] == 1.0
+    assert status["analysis_id"]
+    report = client.get(f"/v1/analyses/{status['analysis_id']}")
+    assert report.status_code == 200
+    assert report.json()["metadata"]["title"] == "Async Policy"
+
+
+def test_async_job_corpus_and_validation_errors(client: TestClient, sample_pdf_bytes: bytes) -> None:
+    import time
+
+    assert client.post("/v1/jobs/corpus/does-not-exist").status_code == 404
+    assert client.get("/v1/jobs/non-existent-job-id").status_code == 404
+    assert (
+        client.post(
+            "/v1/jobs/pdf",
+            files={"file": ("not-pdf.txt", b"hello", "text/plain")},
+        ).status_code
+        == 415
+    )
+
+    started = client.post(
+        "/v1/jobs/pdf",
+        files={"file": ("policy.pdf", sample_pdf_bytes, "application/pdf")},
+    )
+    assert started.status_code == 202
+    job_id = started.json()["job_id"]
+    for _ in range(100):
+        status = client.get(f"/v1/jobs/{job_id}").json()
+        if status["status"] in {"completed", "failed"}:
+            break
+        time.sleep(0.02)
+    assert status["status"] == "completed"
+    assert status["analysis_id"]
+
+
+def test_async_job_reports_kev_unavailable_failure(store: AnalysisStore) -> None:
+    import time
+
+    class FailingClient:
+        def decide(self, state, questions):
+            raise DecisionServiceUnavailableError("Kev down during job")
+
+    with TestClient(create_app(store=store, decision_client=FailingClient())) as test_client:
+        started = test_client.post(
+            "/v1/jobs/text",
+            json={"text": "# Privacy\n\nWe collect device identifiers when you open the app."},
+        )
+        assert started.status_code == 202
+        job_id = started.json()["job_id"]
+        status = started.json()
+        for _ in range(100):
+            status = test_client.get(f"/v1/jobs/{job_id}").json()
+            if status["status"] in {"completed", "failed"}:
+                break
+            time.sleep(0.02)
+
+    assert status["status"] == "failed"
+    assert status["error_status_code"] == 503
+    assert "Kev down during job" in (status["error"] or "")

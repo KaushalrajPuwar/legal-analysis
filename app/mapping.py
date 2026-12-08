@@ -31,6 +31,7 @@ Output:
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from app.decision import DecisionClient, DecisionQuestion
@@ -460,6 +461,7 @@ def map_clauses_to_statute(
     document_kind: DocumentKind,
     document_title: str | None = None,
     config: MappingConfig | None = None,
+    on_progress: Callable[[int, int, str], None] | None = None,
 ) -> MappingResult:
     """Run Stage 5 (Pass 5A -> 5B -> 5C) to pin policy clauses onto DPDP Act 2023 leaves."""
     if document_kind is DocumentKind.STATUTE:
@@ -479,12 +481,26 @@ def map_clauses_to_statute(
         leaf.node_id: [] for _sec, leaves in mappable_sections for leaf in leaves
     }
     skipped_clause_ids: set[str] = set()
+    applicable_clauses = [c for c in clauses if not _should_skip_clause(c, cfg)]
+    total_work = max(len(applicable_clauses), 1)
+    done_clauses = 0
 
     # Pass 5A (coarse routing) + Pass 5B (fine leaf pinning on identical cached state).
     for clause in clauses:
         if _should_skip_clause(clause, cfg):
             skipped_clause_ids.add(clause.clause_id)
             continue
+
+        done_clauses += 1
+        if on_progress is not None:
+            on_progress(
+                done_clauses,
+                total_work * 2,
+                (
+                    f"Pass 5A/5B: routing clause {done_clauses}/{len(applicable_clauses)} "
+                    f"({clause.clause_id}) across 14 DPDP sections"
+                ),
+            )
 
         state = _clause_state(clause, document_title)
         sec_response = client.decide(state=state, questions=section_questions)
@@ -532,13 +548,23 @@ def map_clauses_to_statute(
     leaf_assessments: list[StatuteLeafAssessment] = []
     all_links: list[ClauseStatuteLink] = []
     mapped_clause_ids: set[str] = set()
+    active_leaves = sum(1 for cands in candidates_by_leaf.values() if cands)
+    verified_active = 0
 
     for sec, sec_leaves in mappable_sections:
         for leaf in sec_leaves:
+            cands = candidates_by_leaf[leaf.node_id]
+            if cands and on_progress is not None:
+                verified_active += 1
+                on_progress(
+                    total_work + int((verified_active / max(active_leaves, 1)) * total_work),
+                    total_work * 2,
+                    f"Pass 5C: verifying {leaf.citation} ({verified_active}/{active_leaves} candidate leaves)",
+                )
             assessment, verified_links = _assess_leaf(
                 sec=sec,
                 leaf=leaf,
-                candidates=candidates_by_leaf[leaf.node_id],
+                candidates=cands,
                 tree=tree,
                 client=client,
                 cfg=cfg,
