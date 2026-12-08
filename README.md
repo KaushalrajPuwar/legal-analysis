@@ -13,8 +13,9 @@ The corpus contains the DPDP Act 2023 and three real privacy policies: Google, E
 
 It deliberately does **not** issue legal verdicts. The DPDP Act 2023 is indexed into a
 verbatim-anchored statutory leaf tree (`corpus/legal/dpdp-act-2023/structure/statute_tree.json`),
-and Stage 5 bidirectional mapping of policy clauses onto DPDP leaves is the next milestone;
-until Stage 5 exists, every clause carries `legal_mapping_status: "not_available"`.
+and Stage 5 pins applicable policy clauses many-to-many onto DPDP leaves with calibrated
+evidence-backed assessments (`addressed`, `partially_addressed`, `potential_conflict`,
+`unclear_abstain`, or `not_found_in_document`).
 
 ## What is implemented
 
@@ -25,10 +26,10 @@ until Stage 5 exists, every clause carries `legal_mapping_status: "not_available
 | Stage 2 — Universal stack-based `SectionNode` tree, `section_path` breadcrumbs, `DocumentKind` classification | Implemented |
 | Stage 3 — Abbreviation-safe atomic unit splitter + Kev (`/v1/systemone`) clause formation & scope tagging | Implemented |
 | Stage 4 — Official DPDP Act 2023 Gazette PDF extractor & statutory AST tree (44 titles, 62 mappable leaves, 28 Sec 2 definitions, 196 cross-refs, Sec 40 rules links, Schedule penalties) | Implemented |
+| Stage 5 — Hierarchical Tree Descent (5A section routing → 5B prefix-cached leaf pinning) + 5C leaf-centric verification & posture assessment | Implemented |
 | Ephemeral analysis storage and expiry | Implemented, SQLite WAL |
 | Report & Statute API (`corpus`, `statutes`, `url`, `pdf`, `text`, `get`, `delete`) & CLI | Implemented |
-| Stage 5 — Bidirectional clause ↔ DPDP leaf mapping (retrieval + Kev) & abstention | Next |
-| Stage 6 — Tree roll-up, statutory impact summary & Frontend UI | Planned |
+| Stage 6 — Tree roll-up, statutory impact summary & Frontend UI | Next |
 | OCR for scanned PDFs | Deferred |
 
 ## Quickstart
@@ -102,6 +103,10 @@ Configuration (via `.env` or environment variables — see `.env.example`):
 | `CLAUSE_MERGE_THRESHOLD` | `0.55` | Calibrated `P(continue_same_clause)` threshold |
 | `CLAUSE_MAX_UNITS` | `8` | Upper bound on merged units per clause |
 | `CLAUSE_WINDOW_UNITS` | `12` | Sliding window size for Pass 3A boundary calls |
+| `MAP_SECTION_THRESHOLD` | `0.45` | Stage 5A coarse DPDP section routing threshold |
+| `MAP_LEAF_THRESHOLD` | `0.50` | Stage 5B leaf pinning threshold |
+| `MAP_VERIFY_THRESHOLD` | `0.45` | Stage 5C leaf-centric clause verification threshold |
+| `MAP_ABSTAIN_THRESHOLD` | `0.35` | Stage 5C minimum confidence before forcing `unclear_abstain` |
 
 ## Pipeline
 
@@ -119,7 +124,11 @@ Stage 3 (clauses)     abbreviation-safe atomic units -> Kev Pass 3A (clause boun
                       -> Kev Pass 3B (scope: applicable | definition | foreign | boilerplate)
    |
    v
-report                verbatim-checked (text[start:end] == quote), persisted, 24h expiry
+Stage 5 (mapping)     Pass 5A (14 DPDP sections) -> Pass 5B (prefix-cached leaf pinning)
+                      -> Pass 5C (leaf-centric verification + coverage posture across 62 Stage 4 leaves)
+   |
+   v
+report                verbatim-checked spans + referential link integrity, persisted, 24h expiry
 ```
 
 ## Layout
@@ -134,7 +143,8 @@ app/
   decision.py     Kev (/v1/systemone) HTTP client and test stub
   clauses.py      Stage 3 atomic unit splitter, Pass 3A clause formation, Pass 3B scope
   statute.py      Stage 4 Gazette PDF extractor, DPDP Act 2023 AST tree, enrichment & loader
-  service.py      pipeline composition, span invariant gate, optional persistence
+  mapping.py      Stage 5 hierarchical tree descent (5A/5B) & leaf-centric assessment (5C)
+  service.py      pipeline composition, span + link integrity gates, optional persistence
   store.py        SQLite WAL store with retention
   main.py         FastAPI application factory (returns 503 if Kev is unavailable)
   cli.py          local analysis command

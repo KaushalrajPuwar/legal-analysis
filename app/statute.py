@@ -221,6 +221,28 @@ class StatuteTree(BaseModel):
     def leaves_by_obligation_kind(self, kind: ObligationKind) -> list[StatuteNode]:
         return [leaf for leaf in self.mappable_leaves() if leaf.obligation_kind is kind]
 
+    def mappable_sections(self) -> list[tuple[StatuteNode, list[StatuteNode]]]:
+        """Return each statutory section that owns mappable leaves, paired with those leaves."""
+        grouped: list[tuple[StatuteNode, list[StatuteNode]]] = []
+
+        def _collect_leaves(node: StatuteNode, out: list[StatuteNode]) -> None:
+            if node.is_mappable_leaf:
+                out.append(node)
+            for child in node.children:
+                _collect_leaves(child, out)
+
+        for ch in self.root.children:
+            if ch.kind is not StatuteNodeKind.CHAPTER:
+                continue
+            for sec in ch.children:
+                if sec.kind is not StatuteNodeKind.SECTION:
+                    continue
+                leaves: list[StatuteNode] = []
+                _collect_leaves(sec, leaves)
+                if leaves:
+                    grouped.append((sec, leaves))
+        return grouped
+
     def verify_spans(self, canonical_text: str) -> None:
         """Guarantee every single statutory node quotes ``canonical_text`` verbatim."""
         for node in self.iter_nodes():

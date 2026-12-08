@@ -42,6 +42,11 @@ def _parser() -> argparse.ArgumentParser:
         help="List mappable DPDP Act 2023 statutory leaves with obligation kind and Schedule penalty",
     )
     parser.add_argument("--kev-url", help="Override KEV_BASE_URL for the Kev decision server")
+    parser.add_argument(
+        "--skip-mapping",
+        action="store_true",
+        help="Run Stages 1-3 only and skip Stage 5 DPDP statutory mapping",
+    )
     parser.add_argument("--db", default="./legal_analysis.sqlite3", help="Analysis store path")
     parser.add_argument("--no-store", action="store_true", help="Analyse without persisting the report")
     return parser
@@ -110,6 +115,7 @@ def main(
             decision_client=client,
             store=store,
             retention_hours=store.retention_hours if store else 24,
+            enable_statutory_mapping=not args.skip_mapping,
         )
     except DecisionServiceUnavailableError as exc:
         print(str(exc), file=sys.stderr)

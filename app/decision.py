@@ -251,7 +251,7 @@ class StubDecisionClient:
                     options = list(question.criteria)
                 else:
                     options = ["unknown"]
-                chosen = options[0]
+                chosen = "applicable_disclosure" if "applicable_disclosure" in options else options[0]
                 remainder = round((1.0 - 0.85) / max(len(options) - 1, 1), 4)
                 probs = {opt: (0.85 if opt == chosen else remainder) for opt in options}
                 answers[qid] = DecisionAnswer(

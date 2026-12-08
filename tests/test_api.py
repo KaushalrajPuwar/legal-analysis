@@ -38,9 +38,12 @@ def test_pdf_upload_returns_traceable_clauses(client: TestClient, sample_pdf_byt
     assert len(body["metadata"]["content_sha256"]) == 64
     assert body["clauses"]
     assert body["clause_counts_by_scope"]
+    assert body["statute_slug"] == "dpdp-act-2023"
+    assert len(body["leaf_assessments"]) == 62
+    assert body["leaf_counts_by_status"]
     assert body["limitations"]
     assert all(
-        clause["legal_mapping_status"] == "not_available"
+        clause["legal_mapping_status"] in {"mapped", "no_statutory_match", "skipped_out_of_scope"}
         for clause in body["clauses"]
     )
     for clause in body["clauses"]:
